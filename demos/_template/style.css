@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--fb);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
 .work{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:zoom-in}
 .work .pic{aspect-ratio:1;display:block;width:100%;object-fit:cover}

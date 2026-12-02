@@ -55,7 +55,7 @@ ${sec(has(C.masters), `<section class="band" id="team"><div class="wrap"><h2>${e
 ${sec(has(C.steps), `<section class="band blush"><div class="wrap"><h2>Стерильно — без компромісів</h2><p class="lead">Ось що відбувається з інструментом між клієнтками.</p><div class="steps" id="steps"></div></div></section>`)}
 ${sec(has(C.reviews), `<section class="band" id="reviews"><div class="wrap"><h2>Відгуки</h2><div class="rev" id="rev" tabindex="0" aria-label="Відгуки"></div>
   <div class="arrows"><button class="btn ghost sm" type="button" id="prev" aria-label="Попередній">←</button><button class="btn ghost sm" type="button" id="next" aria-label="Наступний">→</button></div></div></section>`)}
-${sec(has(C.promos), `<section class="band blush"><div class="wrap"><h2>Акції та сертифікати</h2><div class="promo" id="promos"></div></div></section>`)}
+${sec(has(C.promos), `<section class="band blush"><div class="wrap"><h2>${esc(C.promoTitle || "Акції та сертифікати")}</h2><div class="promo" id="promos"></div></div></section>`)}
 <section class="band" id="book"><div class="wrap book"><div>
   <h2>Запис онлайн</h2><p class="lead">Залиште заявку — ми передзвонимо в робочий час і підтвердимо день та годину.</p><p class="fine" id="bookAlt"></p></div>
   <form id="form" novalidate>
