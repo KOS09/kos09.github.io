@@ -7,7 +7,7 @@ const T = Object.assign({accent:"#8e1b3a", accentInk:"#fff", blush:"#f6e3e0", li
   ink:"#241417", soft:"#6d5a5d", fontDisplay:"Cormorant Garamond", fontDisplayWeight:600, fontBody:"Manrope",
   palette:["#f3ddd5","#e9c2ba","#d99a92","#c4626a","#8e1b3a","#5e1026","#b3122e","#e8b7b5","#f7ece6"]}, C.theme || {});
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = n => typeof n === "number" ? n.toLocaleString("uk-UA") + " грн" : esc(n) + " грн";
+const money = n => n == null || n === "" ? "—" : typeof n === "number" ? n.toLocaleString("uk-UA") + " грн" : esc(n) + " грн";
 const fmtPhone = p => p.replace(/^\+?380(\d{2})(\d{3})(\d{2})(\d{2})$/, "+380 $1 $2 $3 $4");
 const has = a => Array.isArray(a) && a.length > 0;
 const L = Object.assign({master:"Майстер", top:"Топ-майстер"}, C.levels || {});
@@ -28,7 +28,7 @@ const nav = [["#works","Роботи",has(C.gallery)],["#prices","Прайс",ha
 document.body.insertAdjacentHTML("afterbegin", `
 ${sec(C.demoNote, `<p class="demo">${esc(C.demoNote)}</p>`)}
 <header><div class="nav">
-  <a class="logo" href="#top">${C.logo ? `<img src="${esc(C.logo)}" alt="${esc(C.name)}">` : `<svg width="16" height="22" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 38C4 14 10 2 16 2s12 12 12 36z" fill="var(--acc)"/></svg>${esc(C.name)}`}</a>
+  <a class="logo" href="#top">${C.logo ? `<img src="${esc(C.logo)}" alt="${esc(C.name)}">${C.logoText ? esc(C.logoText) : ""}` : `<svg width="16" height="22" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 38C4 14 10 2 16 2s12 12 12 36z" fill="var(--acc)"/></svg>${esc(C.name)}`}</a>
   <nav aria-label="Розділи">${nav.filter(n => n[2]).map(n => `<a href="${n[0]}">${n[1]}</a>`).join("")}</nav>
   <a class="btn sm" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись</a>
 </div></header>
