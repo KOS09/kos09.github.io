@@ -30,14 +30,14 @@ ${sec(C.demoNote, `<p class="demo">${esc(C.demoNote)}</p>`)}
 <header><div class="nav">
   <a class="logo" href="#top">${C.logo ? `<img src="${esc(C.logo)}" alt="${esc(C.name)}">` : `<svg width="16" height="22" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 38C4 14 10 2 16 2s12 12 12 36z" fill="var(--acc)"/></svg>${esc(C.name)}`}</a>
   <nav aria-label="Розділи">${nav.filter(n => n[2]).map(n => `<a href="${n[0]}">${n[1]}</a>`).join("")}</nav>
-  <a class="btn sm" href="#book">Записатись</a>
+  <a class="btn sm" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись</a>
 </div></header>
 <main id="top">
 <section class="hero"><div>
   <div class="status"><i class="dot" id="dot"></i><span id="status"></span></div>
   <h1>${esc(C.title)}</h1>
   <p class="sub">${esc(C.slogan)}</p>
-  <div class="cta"><a class="btn" href="#book">Записатись онлайн</a>${sec(has(C.gallery), `<a class="btn ghost" href="#works">Подивитись роботи</a>`)}</div>
+  <div class="cta"><a class="btn" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись онлайн</a>${sec(has(C.gallery), `<a class="btn ghost" href="#works">Подивитись роботи</a>`)}</div>
   ${sec(has(C.facts), `<div class="facts">${(C.facts||[]).map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}</div>`)}
 </div><div class="fan" aria-hidden="true">${C.logoFull ? `<div class="badge"><img src="${esc(C.logoFull)}" alt=""></div>` : ""}${C.heroImg ? `<img src="${esc(C.heroImg)}" alt="">` : `<svg id="fan" viewBox="0 0 500 400"></svg>`}</div></section>
 ${sec(has(C.gallery), `<section class="band blush" id="works"><div class="wrap">
@@ -57,7 +57,7 @@ ${sec(has(C.reviews), `<section class="band" id="reviews"><div class="wrap"><h2>
   <div class="arrows"><button class="btn ghost sm" type="button" id="prev" aria-label="Попередній">←</button><button class="btn ghost sm" type="button" id="next" aria-label="Наступний">→</button></div></div></section>`)}
 ${sec(has(C.promos), `<section class="band blush"><div class="wrap"><h2>${esc(C.promoTitle || "Акції та сертифікати")}</h2><div class="promo" id="promos"></div></div></section>`)}
 <section class="band" id="book"><div class="wrap book"><div>
-  <h2>Запис онлайн</h2><p class="lead">Залиште заявку — ми передзвонимо в робочий час і підтвердимо день та годину.</p><p class="fine" id="bookAlt"></p></div>
+  <h2>Запис онлайн</h2><p class="lead">Залиште заявку — ми передзвонимо в робочий час і підтвердимо день та годину.</p>${C.bookingUrl ? `<p style="margin-bottom:16px"><a class="btn" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener">Обрати майстра й час онлайн</a></p>` : ""}<p class="fine" id="bookAlt"></p></div>
   <form id="form" novalidate>
     <div class="row2"><label class="f">Ім'я<input id="fName" autocomplete="name" required><span class="err" id="eName"></span></label>
     <label class="f">Телефон<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required><span class="err" id="ePhone"></span></label></div>
@@ -111,33 +111,43 @@ $("lbClose").addEventListener("click", closeLb);
 $("lb").addEventListener("click", e => { if (e.target === $("lb")) closeLb(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
 
-/* ---- прайс: [назва, опис, ціна, ціна топ-майстра] ---- */
+/* ---- рівні майстрів: CONFIG.levelList (напр. ["Молодший","Майстер","Топ","Преміум"]) або 2 рівні з levels ---- */
+const LV = has(C.levelList) ? C.levelList : [L.master, L.top];
+// ціна для рівня i: [назва, ціна] / [назва, ціна, ціна топ] / [назва, [ціни по рівнях]]
+const priceAt = (a, b, i) => Array.isArray(a) ? (a[i] ?? a[a.length - 1]) : (i > 0 && b != null ? b : a);
+
+/* ---- прайс: [назва, опис, ціна, ціна топ] або [назва, опис, [ціни по рівнях]] ---- */
 if (has(C.prices)) {
   let cur = 0;
   const render = () => {
-    const cat = C.prices[cur], two = cat.items.some(i => i[3] != null);
+    const cat = C.prices[cur], vals = it => Array.isArray(it[2]) ? it[2] : (it[3] != null ? [it[2], it[3]] : null);
+    const multi = cat.items.some(vals), n = multi ? Math.max(...cat.items.map(it => (vals(it) || []).length)) : 1;
     $("tabs").innerHTML = C.prices.map((p, i) => `<button class="chip" role="tab" type="button" data-t="${i}" aria-selected="${i === cur}" aria-pressed="${i === cur}">${esc(p.cat)}</button>`).join("");
-    $("priceList").className = "price" + (two ? "" : " one");
-    $("priceList").innerHTML = (two ? `<li class="head"><span></span><span class="cost">${esc(L.master)}</span><span class="cost">${esc(L.top)}</span><span></span></li>` : "") +
-      cat.items.map(([n, d, p, t]) => `<li><div>${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</div>${two && t == null ? `<span class="cost span2">${money(p)}</span>` : `<span class="cost">${money(p)}</span>${two ? `<span class="cost top">${money(t)}</span>` : ""}`}<button class="btn ghost sm" type="button" data-book="${esc(n)}">Записатись</button></li>`).join("");
+    const ul = $("priceList"); ul.className = "price" + (multi ? "" : " one"); ul.style.setProperty("--n", n);
+    ul.innerHTML = (multi ? `<li class="head"><span></span><div class="costs">${LV.slice(0, n).map(l => `<span class="cost">${esc(l)}</span>`).join("")}</div><span></span></li>` : "") +
+      cat.items.map(it => { const v = vals(it);
+        const costs = v ? v.map((x, i) => `<span class="cost" data-l="${esc(LV[i] || "")}">${money(x)}</span>`).join("") : `<span class="cost${multi ? " span2" : ""}">${money(it[2])}</span>`;
+        return `<li><div>${esc(it[0])}${it[1] ? `<small>${esc(it[1])}</small>` : ""}</div><div class="costs">${costs}</div><button class="btn ghost sm" type="button" data-book="${esc(it[0])}">Записатись</button></li>`; }).join("");
   };
   $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { cur = +b.dataset.t; render(); } });
   $("priceList").addEventListener("click", e => { const b = e.target.closest("[data-book]"); if (b) goBook(b.dataset.book); });
   render();
 }
 
-/* ---- калькулятор: групи [назва, ціна, ціна топ] + перемикач рівня майстра ---- */
+/* ---- калькулятор: групи [назва, ціна, ціна топ] або [назва, [ціни по рівнях]] + перемикач рівня ---- */
 let calcText = "";
 if (C.calc) {
   const G = C.calc.groups.slice();
-  if (C.calc.topToggle) G.push({title:"Майстер", type:"radio", level:true, items:[[L.master,0],[L.top,0]]});
+  if (C.calc.topToggle || C.calc.levelToggle) G.push({title:"Рівень майстра", type:"radio", level:true, def:C.calc.levelDef || 0, items:LV.map(l => [l, 0])});
   $("opts").innerHTML = G.map((g, gi) => `<fieldset><legend>${esc(g.title)}</legend><div class="seg">${g.items.map((it, i) =>
-    `<label><input type="${g.type}" name="g${gi}" value="${i}" ${g.type === "radio" && i === (g.def || 0) ? "checked" : ""}><span>${esc(it[0])}${g.level ? "" : it[1] ? ` · ${gi === 0 ? "" : "+"}${it[1]}` : ""}</span></label>`).join("")}</div></fieldset>`).join("");
+    `<label><input type="${g.type}" name="g${gi}" value="${i}" ${g.type === "radio" && i === (g.def || 0) ? "checked" : ""}><span data-g="${gi}" data-i="${i}"></span></label>`).join("")}</div></fieldset>`).join("");
   const calc = () => {
-    const lvl = G.findIndex(g => g.level), top = lvl > -1 && document.querySelector(`input[name=g${lvl}]:checked`)?.value === "1";
+    const lg = G.findIndex(g => g.level), lvl = lg > -1 ? +(document.querySelector(`input[name=g${lg}]:checked`)?.value || 0) : 0;
     let sum = 0; const parts = [];
-    G.forEach((g, gi) => { if (g.level) { if (top) parts.push(L.top); return; }
-      document.querySelectorAll(`input[name=g${gi}]:checked`).forEach(inp => { const it = g.items[+inp.value], p = top && it[2] != null ? it[2] : it[1]; sum += p; if (p || gi === 0) parts.push(it[0]); }); });
+    document.querySelectorAll("#opts span[data-g]").forEach(sp => { const g = G[+sp.dataset.g], it = g.items[+sp.dataset.i], p = priceAt(it[1], it[2], lvl);
+      sp.textContent = it[0] + (g.level ? "" : p ? ` · ${+sp.dataset.g === 0 ? "" : "+"}${p}` : ""); });
+    G.forEach((g, gi) => { if (g.level) { if (lg > -1 && G.length) parts.push(LV[lvl]); return; }
+      document.querySelectorAll(`input[name=g${gi}]:checked`).forEach(inp => { const it = g.items[+inp.value], p = priceAt(it[1], it[2], lvl); sum += p; if (p || gi === 0) parts.push(it[0]); }); });
     $("sum").textContent = money(sum);
     $("sumList").innerHTML = parts.map(p => `<li>${esc(p)}</li>`).join("");
     calcText = parts.join(", ") + ` (≈ ${money(sum)})`;
@@ -160,7 +170,7 @@ if (has(C.promos)) $("promos").innerHTML = C.promos.map(([h, p]) => `<div><h3>${
 /* ---- форма запису ---- */
 const services = (C.prices || []).flatMap(p => p.items.map(i => i[0]));
 $("fService").innerHTML = `<option>Підкажіть, будь ласка</option>` + services.map(s => `<option>${esc(s)}</option>`).join("");
-$("fMaster").innerHTML = `<option>Будь-який вільний</option>` + (has(C.masters) ? C.masters.filter(m => m.book !== false).map(m => `<option>${esc(m.name)} — ${esc(m.level)}</option>`) : [L.master, L.top].map(l => `<option>${esc(l)}</option>`)).join("");
+$("fMaster").innerHTML = `<option>Будь-який вільний</option>` + (has(C.masters) ? C.masters.filter(m => m.book !== false).map(m => `<option>${esc(m.name)} — ${esc(m.level)}</option>`) : LV.map(l => `<option>${esc(l)}</option>`)).join("");
 $("fDate").min = new Date().toISOString().slice(0, 10);
 function goBook(service) { if (service && services.includes(service)) $("fService").value = service; $("book").scrollIntoView({behavior: "smooth"}); setTimeout(() => $("fName").focus({preventScroll: true}), 500); }
 $("fPhone").addEventListener("focus", e => { if (!e.target.value) e.target.value = "+380 "; });
