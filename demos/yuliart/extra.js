@@ -169,9 +169,46 @@ if ("IntersectionObserver" in window) { const so = new IntersectionObserver(es =
 /* інтер'єр студії — фоном у кількох секціях */
 const bg = (sel, src, cls) => { const el = document.querySelector(sel); if (el && src) { el.style.setProperty("--bg-img", `url("${src}")`); el.classList.add("has-bg", cls); } };
 const P = Object.fromEntries(((C.studio || {}).photos || []).map(([src], i) => [i, src]));
-bg("#school", P[1], "bg-dark");      // місця для манікюру — під школою
-bg(".vac", P[0], "bg-light");        // зона очікування — під вакансією
-bg("#book", P[2], "bg-soft");        // рецепція з вивіскою — під записом
+/* сцени-ілюстрації: предмети студії обіграють блоки */
+const INK = "#2a1d20";
+const wall = el => { if (el) { el.style.setProperty("--bg-img", `url("img/studio/wall.svg")`); el.classList.add("has-bg", "bg-wall"); } };
+const vase = `<svg viewBox="-80 -130 160 250" aria-hidden="true">${[[-38,-70,26],[0,-95,28],[36,-68,25],[-18,-40,24],[22,-38,24],[-50,-30,20],[50,-28,20],[2,-58,22]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${["#eebcb8","#e3a19d","#f6d9d6"][i%3]}" stroke="${INK}" stroke-width="1.4"/>`).join("")}
+  <path d="M-30,0 L30,0 L24,110 L-24,110 Z" fill="rgba(255,255,255,.75)" stroke="${INK}" stroke-width="2.5"/><line x1="-6" y1="0" x2="-10" y2="105" stroke="#7a9a72" stroke-width="3"/><line x1="8" y1="0" x2="10" y2="105" stroke="#7a9a72" stroke-width="3"/></svg>`;
+const pampas = `<svg viewBox="-200 -130 400 140" aria-hidden="true">${Array.from({length:20},(_,i)=>{const a=(i/19)*160+10,r=a*Math.PI/180,L=90+((i*37)%60),ex=-Math.cos(r)*L,ey=-Math.sin(r)*L*.7;return `<path d="M0,0 Q${ex*.5},${ey-25} ${ex},${ey}" fill="none" stroke="${["#c9a27a","#e3a19d","#e8d3bf"][i%3]}" stroke-width="${9+i%4*2}" stroke-linecap="round" opacity=".9"/>`}).join("")}</svg>`;
+
+/* запис: форма стоїть на рецепції */
+const bookSec = document.getElementById("book");
+if (bookSec) {
+  wall(bookSec); bookSec.classList.add("bk-scene");
+  const form = document.getElementById("form");
+  const holder = document.createElement("div"); holder.className = "desk-wrap"; form.replaceWith(holder); holder.appendChild(form);
+  holder.insertAdjacentHTML("beforeend", `<div class="desk" aria-hidden="true"><svg viewBox="0 0 600 150" preserveAspectRatio="none"><rect x="0" y="0" width="600" height="18" rx="3" fill="#f6d9d6" stroke="${INK}" stroke-width="2.5"/><rect x="14" y="18" width="572" height="130" fill="#eebcb8" stroke="${INK}" stroke-width="2.5"/>${Array.from({length:44},(_,i)=>`<line x1="${28+i*13}" y1="22" x2="${28+i*13}" y2="146" stroke="${INK}" stroke-width="1" opacity=".3"/>`).join("")}<rect x="14" y="140" width="572" height="8" fill="#fff6d6" opacity=".9"/></svg></div>
+    <div class="desk-vase">${vase}</div><div class="desk-pampas">${pampas}</div>`);
+}
+
+/* вакансія: дзеркало-арка з підсвіткою */
+const vac = document.querySelector(".vac");
+if (vac) {
+  wall(vac);
+  vac.querySelector(".vac-in").insertAdjacentHTML("beforeend", `<div class="mirror" aria-hidden="true"><div class="mirror-in"><span>you</span></div><svg class="stool" viewBox="0 0 120 150"><ellipse cx="60" cy="22" rx="52" ry="18" fill="#e3a19d" stroke="${INK}" stroke-width="2.5"/><line x1="60" y1="40" x2="60" y2="138" stroke="${INK}" stroke-width="5"/><ellipse cx="60" cy="140" rx="36" ry="8" fill="${INK}"/></svg></div>`);
+}
+
+/* школа: лампа майстра світить на фото */
+const sch = document.getElementById("school");
+if (sch) {
+  const pic = sch.querySelector(".sch-pic");
+  if (pic) pic.insertAdjacentHTML("afterbegin", `<div class="lamp" aria-hidden="true"><svg viewBox="0 0 260 220"><path d="M250,0 L250,40 L150,95" fill="none" stroke="#f3e7e5" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="40" r="8" fill="#f3e7e5"/><circle cx="150" cy="95" r="8" fill="#f3e7e5"/><path d="M95,92 L165,68 L178,120 Z" fill="#f3e7e5" stroke="#f3e7e5" stroke-width="2" stroke-linejoin="round"/><ellipse cx="125" cy="108" rx="18" ry="9" fill="#fff6d6" transform="rotate(-20 125 108)"/></svg><i class="beam"></i></div>`);
+}
+
+/* прайс: лаки стоять на картці прайсу */
+const pl = document.getElementById("priceList");
+if (pl) {
+  let sd = 5; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  let s = "", x = 8; const cols = [INK, "#e3a19d", "#fff", "#eebcb8", "#b9566a", "#f6d9d6", "#c9a27a"];
+  for (let k = 0; k < 9; k++) { const h = 40 + r() * 26, c = cols[Math.floor(r() * cols.length)]; s += `<rect x="${x}" y="${90 - h}" width="20" height="${h}" rx="4" fill="${c}" stroke="${INK}" stroke-width="2"/><rect x="${x + 5}" y="${90 - h - 16}" width="10" height="16" rx="1.5" fill="${INK}"/>`; x += 27; }
+  pl.insertAdjacentHTML("beforebegin", `<div class="price-bottles" aria-hidden="true"><svg viewBox="0 0 ${x} 92">${s}</svg></div>`);
+  pl.parentElement.classList.add("price-wrap");
+}
 /* контакти: карта стоїть у шафі-вітрині як у рамці */
 {
   const ct = document.getElementById("contacts"), map = document.getElementById("map");
