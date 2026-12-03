@@ -2,8 +2,7 @@
 window.CONFIG = {
   demoNote: "Демо-концепт сайту для KISS NAILS STUDIO, підготовлений як пропозиція. Це не офіційний сайт студії.",
   name: "KISS NAILS STUDIO",
-  title: "KISS NAILS",
-  titleAccent: "studio",
+  title: "KISS NAILS STUDIO",
   slogan: "Найбільша студія манікюру в місті: манікюр, педикюр, нарощування й дизайн. Центр міста, щодня з 9:00 до 19:00.",
   city: "Біла Церква",
   address: "вул. Леся Курбаса, 5 (центр міста)",

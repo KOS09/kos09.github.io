@@ -2,8 +2,7 @@
 window.CONFIG = {
   demoNote: "Демо-концепт сайту для JOMS nail studio, підготовлений як пропозиція. Це не офіційний сайт студії.",
   name: "JOMS",
-  title: "JOMS",
-  titleAccent: "nail studio",
+  title: "JOMS nail studio",
   slogan: "Манікюр, педикюр, нарощування, брови й вії. Працюємо щодня з 9:00 до 21:00 — запишіться онлайн за хвилину.",
   city: "Житомир",
   address: "вул. Вітрука, 6В",
