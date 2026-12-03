@@ -91,6 +91,7 @@ window.CONFIG = {
     {cat:"Яскраві", title:"Кораловий — топ-майстер Ксенія", img:"img/coral-square.webp"},
     {cat:"Нюд", title:"Перлинна втирка — топ-майстер Ксенія", img:"img/pearl-ice.webp"},
     {cat:"Нюд", title:"Білий квадрат — майстер Анастасія", img:"img/white-square.webp"},
+    {cat:"Дизайн", title:"Леопард із блиском — топ-майстер Іра", img:"img/leopard-glitter.webp"},
     {cat:"Яскраві", title:"Класичний червоний — майстер Орися", img:"img/red-classic.webp"},
     {cat:"Дизайн", title:"Френч із сердечками — майстер Орися", img:"img/hearts-french.webp"},
     {cat:"Яскраві", title:"Сливовий квадрат — майстер Орися", img:"img/plum-square.webp"},
