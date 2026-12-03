@@ -27,9 +27,9 @@ def build(slug: str) -> Path:
     config = re.sub(r'demoNote:\s*"[^"]*"', 'demoNote: ""', config)
     html = re.sub(r'\s*<meta name="robots" content="noindex">.*', "", html)
 
-    html = html.replace(f'<link rel="stylesheet" href="../{tpl}/style.css">', f"<style>\n{css}</style>")
+    html = re.sub(rf'<link rel="stylesheet" href="\.\./{tpl}/style\.css(\?v=\d+)?">', lambda m: f"<style>\n{css}</style>", html)
     html = html.replace('<script src="config.js"></script>', f"<script>\n{config}</script>")
-    html = html.replace(f'<script src="../{tpl}/app.js"></script>', f"<script>\n{app}</script>")
+    html = re.sub(rf'<script src="\.\./{tpl}/app\.js(\?v=\d+)?"></script>', lambda m: f"<script>\n{app}</script>", html)
 
     out = ROOT / "dist" / slug
     if out.exists():
