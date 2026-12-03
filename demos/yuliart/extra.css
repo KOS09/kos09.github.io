@@ -90,3 +90,23 @@ html:has(body.ya){overflow-x:clip}
 .ya .hero::before{right:0}
 .ya .work .pic{aspect-ratio:5/6}
 .ya .facts>div{flex:1 1 0;min-width:120px}
+
+/* карусель робіт по колу */
+.ring{outline:none;margin-top:8px}
+.ring-stage{position:relative;height:clamp(380px,46vw,560px);perspective:1400px;touch-action:pan-y;user-select:none}
+.rcard{position:absolute;left:50%;top:0;margin:0 0 0 calc(clamp(240px,30vw,380px) / -2);width:clamp(240px,30vw,380px);height:100%;
+  border-radius:999px 999px 24px 24px;overflow:hidden;border:6px solid #fff;background:var(--blush);cursor:pointer;
+  box-shadow:0 30px 60px -30px rgba(70,30,35,.45);transition:transform .8s cubic-bezier(.22,.8,.24,1),opacity .8s,filter .8s;will-change:transform}
+.rcard.on{cursor:zoom-in}
+.rcard img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ring-ui{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px}
+.ring-btn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.ring-btn:hover{background:var(--ink);color:#fff}
+.ring-cap{text-align:center;min-width:min(60vw,360px)}
+.ring-cap b{display:block;font:italic 400 22px var(--fd)}
+.ring-cap span{font-size:12px;letter-spacing:.2em;color:var(--soft)}
+.ring-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.ring-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#dcc2bf;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.ring-dots button[aria-current=true]{width:26px;background:var(--ink)}
+@media(max-width:700px){.ring-stage{height:min(108vw,440px)}.rcard{width:62vw;margin-left:-31vw}.ring-ui{gap:12px}.ring-cap b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.rcard{transition:none}}
