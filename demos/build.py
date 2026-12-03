@@ -18,17 +18,18 @@ def build(slug: str) -> Path:
     if not (src / "config.js").exists():
         sys.exit(f"Немає папки {src} з config.js")
     html = (src / "index.html").read_text(encoding="utf-8")
-    css = (ROOT / "_template" / "style.css").read_text(encoding="utf-8")
-    app = (ROOT / "_template" / "app.js").read_text(encoding="utf-8")
+    tpl = "_template2" if "_template2/" in html else "_template"   # новий шаблон, якщо index.html посилається на нього
+    css = (ROOT / tpl / "style.css").read_text(encoding="utf-8")
+    app = (ROOT / tpl / "app.js").read_text(encoding="utf-8")
     config = (src / "config.js").read_text(encoding="utf-8")
 
     # прибрати демо-позначку
     config = re.sub(r'demoNote:\s*"[^"]*"', 'demoNote: ""', config)
     html = re.sub(r'\s*<meta name="robots" content="noindex">.*', "", html)
 
-    html = html.replace('<link rel="stylesheet" href="../_template/style.css">', f"<style>\n{css}</style>")
+    html = html.replace(f'<link rel="stylesheet" href="../{tpl}/style.css">', f"<style>\n{css}</style>")
     html = html.replace('<script src="config.js"></script>', f"<script>\n{config}</script>")
-    html = html.replace('<script src="../_template/app.js"></script>', f"<script>\n{app}</script>")
+    html = html.replace(f'<script src="../{tpl}/app.js"></script>', f"<script>\n{app}</script>")
 
     out = ROOT / "dist" / slug
     if out.exists():

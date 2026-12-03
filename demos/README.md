@@ -20,3 +20,10 @@ build.py     збирає готовий сайт для клієнта, яки�
 `python build.py joms` → папка `dist/joms/` з одним index.html та img.
 Демо-позначка й noindex прибираються самі. Додайте в config.js токен Telegram-бота
 (booking) і посилання карти (mapEmbed) перед збиранням.
+
+## Новий шаблон (v2)
+`_template2/` — оновлений шаблон: курсив у заголовку, номери секцій, верхня смужка з графіком,
+картки послуг, блок «Курси». Старі сайти лишаються на `_template/`.
+Для нової студії в її `index.html` пишіть `../_template2/` замість `../_template/`
+і додайте в config.js `titleAccent` (другий рядок курсивом) та за бажанням `courses`.
+Приклад: `_preview-v2/` → https://kos09.github.io/demos/_preview-v2/
