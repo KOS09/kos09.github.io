@@ -186,19 +186,8 @@ if (bookSec) {
     <div class="desk-vase">${vase}</div><div class="desk-pampas">${pampas}</div>`);
 }
 
-/* вакансія: дзеркало-арка з підсвіткою */
-const vac = document.querySelector(".vac");
-if (vac) {
-  wall(vac);
-  vac.querySelector(".vac-in").insertAdjacentHTML("beforeend", `<div class="mirror" aria-hidden="true"><div class="mirror-in"><span>you</span></div><svg class="stool" viewBox="0 0 120 150"><ellipse cx="60" cy="22" rx="52" ry="18" fill="#e3a19d" stroke="${INK}" stroke-width="2.5"/><line x1="60" y1="40" x2="60" y2="138" stroke="${INK}" stroke-width="5"/><ellipse cx="60" cy="140" rx="36" ry="8" fill="${INK}"/></svg></div>`);
-}
-
-/* школа: лампа майстра світить на фото */
-const sch = document.getElementById("school");
-if (sch) {
-  const pic = sch.querySelector(".sch-pic");
-  if (pic) pic.insertAdjacentHTML("afterbegin", `<div class="lamp" aria-hidden="true"><svg viewBox="0 0 260 220"><path d="M250,0 L250,40 L150,95" fill="none" stroke="#f3e7e5" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="40" r="8" fill="#f3e7e5"/><circle cx="150" cy="95" r="8" fill="#f3e7e5"/><path d="M95,92 L165,68 L178,120 Z" fill="#f3e7e5" stroke="#f3e7e5" stroke-width="2" stroke-linejoin="round"/><ellipse cx="125" cy="108" rx="18" ry="9" fill="#fff6d6" transform="rotate(-20 125 108)"/></svg><i class="beam"></i></div>`);
-}
+/* вакансія: лише фон стіни */
+wall(document.querySelector(".vac"));
 
 /* прайс: лаки стоять на картці прайсу */
 const pl = document.getElementById("priceList");
