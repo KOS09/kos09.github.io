@@ -118,19 +118,6 @@ html:has(body.ya){overflow-x:clip}
 .collage .a0{animation-delay:.25s}.collage .a1{animation-delay:.1s}.collage .a2{animation-delay:.4s}
 @keyframes archIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
 
-/* студія */
-.st-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
-.st-head .lead{margin:0}
-.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
-.bento figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--blush)}
-.bento .b0{grid-row:1/3;border-radius:999px 999px 22px 22px}
-.bento .b1{grid-column:2/4}
-.bento img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s ease}
-.bento figure:hover img{transform:scale(1.05)}
-.bento figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
-.st-addr{margin-top:18px;color:var(--soft);font-size:14px}
-@media(max-width:760px){.st-head{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}.bento figure{aspect-ratio:4/3}.bento .b0{grid-row:auto;grid-column:1/-1;aspect-ratio:1.1}.bento .b1{grid-column:1/-1}}
-
 /* вакансія */
 .vac{background:linear-gradient(120deg,#f8ebe8,#fdf6f4)}
 .vac-in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,48px);background:#fff}
@@ -155,3 +142,16 @@ html:has(body.ya){overflow-x:clip}
 /* липка кнопка на телефоні */
 .sticky-book{display:none}
 @media(max-width:760px){.sticky-book{display:flex;position:fixed;left:16px;right:88px;bottom:16px;z-index:30;height:52px;align-items:center;justify-content:center;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 13px var(--fb);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transform:translateY(90px);transition:transform .4s}.sticky-book.on{transform:none}}
+
+/* інтер'єр фоном */
+.has-bg{position:relative;isolation:isolate}
+.has-bg::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg-img) center/cover no-repeat}
+.has-bg::after{content:"";position:absolute;inset:0;z-index:-1}
+@media(min-width:900px) and (hover:hover){.has-bg::before{background-attachment:fixed}}
+.school.bg-dark{background:#1d1517}
+.school.bg-dark::before{opacity:.32;filter:grayscale(.3)}
+.school.bg-dark::after{background:linear-gradient(90deg,#1d1517 30%,rgba(29,21,23,.55))}
+.vac.bg-light::after{background:rgba(248,235,232,.55)}
+.vac.bg-light .vac-in{background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+.bg-soft::before{opacity:.16;filter:saturate(.6)}
+.bg-soft::after{background:linear-gradient(180deg,rgba(255,253,252,.7),rgba(248,235,232,.85))}

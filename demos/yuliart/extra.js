@@ -123,16 +123,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   wrap(h1);
 }
 
-/* студія */
-const ST = C.studio;
-if (ST && ST.photos) {
-  const anchor = document.getElementById("works") || document.querySelector(".marquee");
-  anchor.insertAdjacentHTML("afterend", `<section class="band studio" id="studio"><div class="wrap">
-    <div class="st-head"><div><span class="kicker">our space</span><h2>${esc(ST.title)}</h2></div><p class="lead">${esc(ST.text)}</p></div>
-    <div class="bento">${ST.photos.map(([src, cap], i) => `<figure class="b${i}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>
-    <p class="st-addr">📍 ${esc(C.city)}, ${esc(C.address)}</p></div></section>`);
-}
-
 /* вакансія */
 const V = C.vacancy;
 if (V) {
@@ -175,6 +165,14 @@ document.body.insertAdjacentHTML("beforeend", `<a class="sticky-book" href="#boo
 const sb = document.querySelector(".sticky-book"), hero = document.querySelector(".hero"), book = document.getElementById("book");
 const vis = new Set();
 if ("IntersectionObserver" in window) { const so = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); sb.classList.toggle("on", vis.size === 0); }); so.observe(hero); so.observe(book); }
+
+/* інтер'єр студії — фоном у кількох секціях */
+const bg = (sel, src, cls) => { const el = document.querySelector(sel); if (el && src) { el.style.setProperty("--bg-img", `url("${src}")`); el.classList.add("has-bg", cls); } };
+const P = Object.fromEntries(((C.studio || {}).photos || []).map(([src], i) => [i, src]));
+bg("#school", P[1], "bg-dark");      // місця для манікюру — під школою
+bg(".vac", P[2], "bg-light");        // зона очікування — під вакансією
+bg("#book", P[0], "bg-soft");        // рецепція з вивіскою — під записом
+bg("#contacts", P[3], "bg-soft");    // вхід — під контактами
 
 /* поява секцій при скролі */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
