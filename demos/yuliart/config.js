@@ -3,7 +3,7 @@ window.CONFIG = {
   demoNote: "Демо-концепт сайту для YuliArt, підготовлений як пропозиція. Це не офіційний сайт студії.",
   name: "YuliArt",
   title: "YuliArt",
-  slogan: "Манікюр, педикюр і брови в центрі Хмельницького. Команда з шести майстрів, топ- та арт-майстри — і власна школа манікюру.",
+  slogan: "Манікюр, педикюр і брови в центрі Хмельницького. Команда з семи майстрів, топ- та арт-майстри — і власна школа манікюру.",
   city: "Хмельницький",
   address: "вул. Свободи, 20/2",
   phone: "+380672947572",
@@ -21,7 +21,7 @@ window.CONFIG = {
     ink: "#1d1517", soft: "#7a6669", fontDisplay: "Cormorant Garamond", fontDisplayWeight: 500, fontBody: "Montserrat",
     palette: ["#f8ebe8","#f1d3d0","#e9b9b6","#d99a98","#9b3b45","#5e1a25","#2a2023","#bfb3b0","#fdf8f6"]
   },
-  facts: [["6 майстрів","з них 2 топ"],["14,7 тис.","підписниць в Instagram"],["Школа","навчання манікюру"]],
+  facts: [["7 майстрів","з них 3 топ"],["14,7 тис.","підписниць в Instagram"],["Школа","навчання манікюру"]],
   hours: {1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","20:00"],0:["10:00","18:00"]},
   levelList: ["Master","Top master","Art master"],
   priceNote: "Ціни в гривнях для кожного рівня майстра. Послуга 2 в 1 (манікюр і педикюр одночасно) — +100 грн.",
@@ -86,18 +86,22 @@ window.CONFIG = {
     {cat:"Яскраві", title:"Червоний квадрат — топ-майстер Анжела", img:"img/red-square.webp"},
     {cat:"Нюд", title:"Перлинний — топ-майстер Іра", img:"img/pearl-shimmer.webp"},
     {cat:"Дизайн", title:"Рожеве омбре з камінцями — топ-майстер Анжела", img:"img/ombre-stones.webp"},
-    {cat:"Нюд", title:"Ніжно-рожевий — майстер Настя", img:"img/pink-nude.webp"},
-    {cat:"Яскраві", title:"Бордо на короткі", img:"img/burgundy-short.webp"}
+    {cat:"Нюд", title:"Ніжно-рожевий — майстер Анастасія", img:"img/pink-nude.webp"},
+    {cat:"Френч", title:"Шоколадний френч — майстер Анастасія", img:"img/brown-french.webp"},
+    {cat:"Яскраві", title:"Кораловий — топ-майстер Ксенія", img:"img/coral-square.webp"},
+    {cat:"Нюд", title:"Перлинна втирка — топ-майстер Ксенія", img:"img/pearl-ice.webp"},
+    {cat:"Нюд", title:"Білий квадрат — майстер Анастасія", img:"img/white-square.webp"}
   ],
   teamTitle: "Майстри",
   teamNote: "Обирайте майстра за стилем робіт або записуйтесь до будь-кого вільного.",
   masters: [
     {name:"Ірина", level:"Top master", img:"img/team/iryna.webp", about:"Ніжні нюдові відтінки, перламутр і делікатний френч."},
+    {name:"Ксенія", level:"Top master", img:"img/team/kseniia.webp", about:"Яскраві літні кольори й перламутрові втирки."},
     {name:"Анжела", level:"Top master", img:"img/team/anzhela.webp", about:"Глибокі кольори, блиск і дизайн з камінцями."},
     {name:"Олександра", level:"Master", img:"img/team/oleksandra.webp", about:"Акуратний класичний френч і чисті форми."},
     {name:"Орися", level:"Master", img:"img/team/orysia.webp", about:""},
     {name:"Аня", level:"Master", img:"img/team/anya.webp", about:""},
-    {name:"Настя", level:"Master", about:"Ніжно-рожеві однотони на квадратну форму."}
+    {name:"Анастасія", level:"Master", img:"img/team/anastasia.webp", about:"Ніжні однотони, молочний і кольоровий френч на квадрат."}
   ],
   steps: [],
   reviews: [],
