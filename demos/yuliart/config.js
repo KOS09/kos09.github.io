@@ -90,6 +90,7 @@ window.CONFIG = {
     {cat:"Френч", title:"Шоколадний френч — майстер Анастасія", img:"img/brown-french.webp"},
     {cat:"Яскраві", title:"Кораловий — топ-майстер Ксенія", img:"img/coral-square.webp"},
     {cat:"Нюд", title:"Перлинна втирка — топ-майстер Ксенія", img:"img/pearl-ice.webp"},
+    {cat:"Дизайн", title:"Шампань із камінцями — топ-майстер Ксенія", img:"img/champagne-stones.webp"},
     {cat:"Нюд", title:"Білий квадрат — майстер Анастасія", img:"img/white-square.webp"},
     {cat:"Дизайн", title:"Леопард із блиском — топ-майстер Іра", img:"img/leopard-glitter.webp"},
     {cat:"Дизайн", title:"Матовий леопард — майстер Саша", img:"img/teal-leopard.webp"},
