@@ -132,7 +132,7 @@ window.CONFIG = {
   studio: {
     title: "Наша студія",
     text: "Світлий простір із рожевою рецепцією, м'якою зоною очікування й окремими місцями для манікюру та педикюру.",
-    photos: [["img/studio/sign.svg","Рецепція"],["img/studio/workplaces.svg","Місця для манікюру"],["img/studio/lounge.svg","Зона очікування"],["img/studio/entrance.svg","Вхід і вітрина"]]
+    photos: [["img/studio/sign.svg","Рецепція"],["img/studio/workplaces.svg","Місця для манікюру"],["img/studio/lounge.webp","Зона очікування"],["img/studio/entrance.svg","Вхід і вітрина"]]
   },
   vacancy: {
     title: "Запрошуємо майстрів манікюру",
