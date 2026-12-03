@@ -151,10 +151,10 @@ html:has(body.ya){overflow-x:clip}
 .school.bg-dark{background:#1d1517}
 .school.bg-dark::before{opacity:.38}
 .school.bg-dark::after{background:linear-gradient(90deg,#1d1517 30%,rgba(29,21,23,.55))}
-.vac.bg-light::after{background:rgba(248,235,232,.55)}
+.vac.bg-light::after{background:rgba(248,235,232,.2)}
 .vac.bg-light .vac-in{background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
-.bg-soft::before{opacity:.5;filter:saturate(.85)}
-.bg-soft::after{background:linear-gradient(90deg,rgba(255,253,252,.82) 0%,rgba(255,253,252,.45) 55%,rgba(255,253,252,.2) 100%)}
+.bg-soft::before{opacity:.75}
+.bg-soft::after{background:linear-gradient(90deg,rgba(255,253,252,.7) 0%,rgba(255,253,252,.25) 55%,rgba(255,253,252,0) 100%)}
 @media(max-width:760px){.bg-soft::after{background:rgba(255,253,252,.6)}}
 
 /* плавні переходи між секціями */
