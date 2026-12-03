@@ -31,6 +31,14 @@ def build(slug: str) -> Path:
     html = html.replace('<script src="config.js"></script>', f"<script>\n{config}</script>")
     html = re.sub(rf'<script src="\.\./{tpl}/app\.js(\?v=\d+)?"></script>', lambda m: f"<script>\n{app}</script>", html)
 
+    # додатковий дизайн-шар клієнта (extra.css / extra.js), якщо є
+    for name, tag in (("extra.css", "style"), ("extra.js", "script")):
+        f = src / name
+        if f.exists():
+            body = f.read_text(encoding="utf-8")
+            pat = rf'<link rel="stylesheet" href="{name}(\?v=\d+)?">' if tag == "style" else rf'<script src="{name}(\?v=\d+)?"></script>'
+            html = re.sub(pat, lambda m: f"<{tag}>\n{body}</{tag}>", html)
+
     out = ROOT / "dist" / slug
     if out.exists():
         shutil.rmtree(out)

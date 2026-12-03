@@ -1,0 +1,92 @@
+/* YuliArt — дизайнерський шар. Шаблон не чіпаємо. */
+.ya{--scr:"Pinyon Script",cursive;--pink:#e9b9b6;background:#fffdfc}
+.ya .scr{font-family:var(--scr);font-weight:400;color:#d9928f;font-size:1.05em;margin-left:-.02em;letter-spacing:0}
+.ya h1,.ya h2{letter-spacing:-.01em}
+.ya h2{font-style:italic}
+.ya .kicker{display:block;font:400 clamp(26px,3vw,34px)/1 var(--scr);color:#d9928f;margin-bottom:-4px}
+.ya .kicker.light{color:var(--pink)}
+
+/* шапка */
+.ya header{background:rgba(255,253,252,.86)}
+.ya .logo img{height:52px}
+.ya .nav nav a{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ya .btn{letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+
+/* hero */
+.ya .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:clamp(28px,4vw,56px);position:relative}
+.ya .hero::before{content:"";position:absolute;right:-10vw;top:-8vw;width:58vw;max-width:760px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f8e1de 0,#fdf3f1 55%,transparent 70%);z-index:-1}
+.ya .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.ya .hero h1{font-size:clamp(72px,11vw,148px);font-weight:400;line-height:.9}
+.ya .hero h1 .scr{font-size:1.02em;display:inline-block;transform:translateY(.06em)}
+.ya .hero p.sub{font-size:17px}
+.ya .facts{border-top:1px solid var(--line);padding-top:22px;gap:clamp(20px,4vw,44px)}
+.ya .facts b{font-size:32px;font-weight:500}
+.collage{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:center;width:100%}
+.arch{position:absolute;margin:0;overflow:hidden;border-radius:999px 999px 22px 22px;box-shadow:0 24px 50px -20px rgba(70,30,35,.35);background:var(--blush)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.arch:hover img{transform:scale(1.06)}
+.arch.a0{left:0;top:16%;width:40%;height:66%;border:6px solid #fff}
+.arch.a1{left:30%;top:0;width:44%;height:78%;z-index:2;border:6px solid #fff}
+.arch.a2{right:0;top:30%;width:36%;height:60%;border:6px solid #fff}
+.seal{position:absolute;z-index:3;left:4%;bottom:0;width:clamp(120px,30%,170px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 14px 30px -10px rgba(70,30,35,.3);display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal text{font:600 12.5px var(--fb);letter-spacing:.32em;text-transform:uppercase;fill:var(--ink)}
+.seal img{width:52%;height:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.ya .hero{grid-template-columns:1fr}.collage{order:-1;max-width:420px}.ya .hero h1{font-size:clamp(72px,22vw,110px)}}
+
+/* біжучий рядок */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee>div{display:inline-flex;gap:28px;animation:run 38s linear infinite;font:italic 400 clamp(20px,2.4vw,28px) var(--fd)}
+.marquee i{font-style:normal;color:var(--pink);font-size:.7em;align-self:center}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* галерея: арочні картки */
+.ya .work{border:0;background:transparent;border-radius:0}
+.ya .work .pic{aspect-ratio:4/5;border-radius:200px 200px 18px 18px;transition:transform .5s ease,filter .5s}
+.ya .work:hover .pic{transform:translateY(-6px);filter:saturate(1.08)}
+.ya .work figcaption{padding:10px 4px 0;font-size:13px;text-align:center}
+.ya .grid{gap:clamp(14px,2.4vw,28px)}
+.ya .chip{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+
+/* прайс */
+.ya .price{border-radius:28px;box-shadow:0 30px 60px -40px rgba(70,30,35,.35)}
+.ya .price .head .cost{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+
+/* команда: круглі фото з рожевим кільцем */
+.ya .team{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.ya .m{text-align:center;justify-items:center;background:transparent;border:0;padding:12px}
+.ya .m .photo,.ya .m .ava{width:150px;height:150px;aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;background:linear-gradient(135deg,#f3c9c5,#fff 50%,#e9b0ad);box-shadow:0 14px 30px -14px rgba(70,30,35,.35)}
+.ya .m .ava{font-size:56px;font-style:italic;color:#d9928f}
+.ya .m h3{font-size:26px;font-style:italic}
+.ya .m .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.ya .m p{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.ya .team{grid-template-columns:1fr 1fr}.ya .m .photo,.ya .m .ava{width:118px;height:118px}}
+
+/* школа */
+.school{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.school::after{content:"Art";position:absolute;right:-2vw;bottom:-8vw;font:400 clamp(200px,32vw,420px)/1 var(--scr);color:rgba(233,185,182,.08);pointer-events:none}
+.sch{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.school h2{color:#fff;font-size:clamp(40px,5vw,62px)}
+.school .lead{color:#d8c9ca}
+.school ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.school li{display:flex;gap:12px;align-items:center;font-size:15px}
+.school li::before{content:"✦";color:var(--pink)}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.ghost.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.sch-pic{margin:0;position:relative}
+.sch-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 24px 24px;display:block;border:6px solid rgba(255,255,255,.08)}
+.sch-pic figcaption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.sch{grid-template-columns:1fr}.sch-pic{max-width:320px}}
+
+/* правила */
+.ya .promo div{border-radius:24px;position:relative;padding-top:30px}
+.ya .promo div::before{content:"";position:absolute;left:24px;top:0;width:44px;height:3px;background:#d9928f}
+
+/* поява */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.seal svg,.marquee>div{animation:none}}
+html:has(body.ya){overflow-x:clip}
+.ya .hero::before{right:0}
+.ya .work .pic{aspect-ratio:5/6}
+.ya .facts>div{flex:1 1 0;min-width:120px}
