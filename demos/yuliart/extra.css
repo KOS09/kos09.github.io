@@ -149,7 +149,7 @@ html:has(body.ya){overflow-x:clip}
 .has-bg::after{content:"";position:absolute;inset:0;z-index:-1}
 
 .school.bg-dark{background:#1d1517}
-.school.bg-dark::before{opacity:.32;filter:grayscale(.3)}
+.school.bg-dark::before{opacity:.38}
 .school.bg-dark::after{background:linear-gradient(90deg,#1d1517 30%,rgba(29,21,23,.55))}
 .vac.bg-light::after{background:rgba(248,235,232,.55)}
 .vac.bg-light .vac-in{background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
