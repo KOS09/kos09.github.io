@@ -24,10 +24,10 @@ if (C.favicon) { const fi = document.createElement("link"); fi.rel = "icon"; fi.
 
 /* ---- розмітка ---- */
 const sec = (on, html) => on ? html : "";
-const nav = [["#works","Роботи",has(C.gallery)],["#prices","Прайс",has(C.prices)],["#calc","Калькулятор",!!C.calc],["#team",C.teamTitle || "Майстри",has(C.masters)],["#contacts","Контакти",true]];
+const nav = [["#works","Роботи",has(C.gallery)],["#prices","Прайс",has(C.prices)],["#calc","Калькулятор",!!C.calc],["#courses",(C.courses && C.courses.nav) || "Курси",!!C.courses],["#team",C.teamTitle || "Майстри",has(C.masters)],["#contacts","Контакти",true]];
 document.body.insertAdjacentHTML("afterbegin", `
 ${sec(C.demoNote, `<p class="demo">${esc(C.demoNote)}</p>`)}
-<header><div class="nav">
+<header>${sec(true, `<div class="topbar"><div class="wrap"><span id="todayHours"></span><a href="tel:${esc(C.phone)}">${esc(fmtPhone(C.phone))}</a>${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ""}</div></div>`)}<div class="nav">
   <a class="logo" href="#top">${C.logo ? `<img src="${esc(C.logo)}" alt="${esc(C.name)}">${C.logoText ? esc(C.logoText) : ""}` : `<svg width="16" height="22" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 38C4 14 10 2 16 2s12 12 12 36z" fill="var(--acc)"/></svg>${esc(C.name)}`}</a>
   <nav aria-label="Розділи">${nav.filter(n => n[2]).map(n => `<a href="${n[0]}">${n[1]}</a>`).join("")}</nav>
   <a class="btn sm" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись</a>
@@ -35,11 +35,12 @@ ${sec(C.demoNote, `<p class="demo">${esc(C.demoNote)}</p>`)}
 <main id="top">
 <section class="hero"><div>
   <div class="status"><i class="dot" id="dot"></i><span id="status"></span></div>
-  <h1>${esc(C.title)}</h1>
+  <h1>${esc(C.title)}${C.titleAccent ? `<em>${esc(C.titleAccent)}</em>` : ""}</h1>
   <p class="sub">${esc(C.slogan)}</p>
   <div class="cta"><a class="btn" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись онлайн</a>${sec(has(C.gallery), `<a class="btn ghost" href="#works">Подивитись роботи</a>`)}</div>
   ${sec(has(C.facts), `<div class="facts">${(C.facts||[]).map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}</div>`)}
 </div><div class="fan" aria-hidden="true">${C.logoFull ? `<div class="badge"><img src="${esc(C.logoFull)}" alt=""></div>` : ""}${C.heroImg ? `<img src="${esc(C.heroImg)}" alt="">` : `<svg id="fan" viewBox="0 0 500 400"></svg>`}</div></section>
+${sec(has(C.prices), `<section class="band" id="services"><div class="wrap"><h2>${esc(C.servicesTitle || "Послуги")}</h2><div class="svc" id="svc"></div></div></section>`)}
 ${sec(has(C.gallery), `<section class="band blush" id="works"><div class="wrap">
   <h2>Наші роботи</h2><p class="lead">Оберіть стиль, який подобається, і покажіть майстрині на записі.</p>
   <div class="chips" id="filters" role="group" aria-label="Фільтр робіт"></div><div class="grid" id="gallery"></div></div></section>`)}
@@ -55,6 +56,7 @@ ${sec(has(C.masters), `<section class="band" id="team"><div class="wrap"><h2>${e
 ${sec(has(C.steps), `<section class="band blush"><div class="wrap"><h2>Стерильно — без компромісів</h2><p class="lead">Ось що відбувається з інструментом між клієнтками.</p><div class="steps" id="steps"></div></div></section>`)}
 ${sec(has(C.reviews), `<section class="band" id="reviews"><div class="wrap"><h2>Відгуки</h2><div class="rev" id="rev" tabindex="0" aria-label="Відгуки"></div>
   <div class="arrows"><button class="btn ghost sm" type="button" id="prev" aria-label="Попередній">←</button><button class="btn ghost sm" type="button" id="next" aria-label="Наступний">→</button></div></div></section>`)}
+${sec(!!C.courses, `<section class="band" id="courses"><div class="wrap courses"><div><h2>${esc(C.courses?.title || "Курси")}</h2><p class="lead">${esc(C.courses?.text || "")}</p>${C.courses?.url ? `<a class="btn" href="${esc(C.courses.url)}" target="_blank" rel="noopener">${esc(C.courses.cta || "Дізнатись деталі")}</a>` : ""}</div><ol class="clist">${(C.courses?.items || []).map(i => `<li><h3>${esc(i[0])}</h3>${i[1] ? `<p>${esc(i[1])}</p>` : ""}</li>`).join("")}</ol></div></section>`)}
 ${sec(has(C.promos), `<section class="band blush"><div class="wrap"><h2>${esc(C.promoTitle || "Акції та сертифікати")}</h2><div class="promo" id="promos"></div></div></section>`)}
 <section class="band" id="book"><div class="wrap book"><div>
   <h2>Запис онлайн</h2><p class="lead">Залиште заявку — ми передзвонимо в робочий час і підтвердимо день та годину.</p>${C.bookingUrl ? `<p style="margin-bottom:16px"><a class="btn" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener">Обрати майстра й час онлайн</a></p>` : ""}<p class="fine" id="bookAlt"></p></div>
@@ -165,7 +167,7 @@ if (has(C.reviews)) {
   $("prev").addEventListener("click", () => slide(-1)); $("next").addEventListener("click", () => slide(1));
   $("rev").addEventListener("keydown", e => { if (e.key === "ArrowLeft") slide(-1); if (e.key === "ArrowRight") slide(1); });
 }
-if (has(C.promos)) $("promos").innerHTML = C.promos.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+if (has(C.promos)) $("promos").innerHTML = C.promos.map(([h, p], i) => `<div><span class="pnum">${String(i + 1).padStart(2, "0")}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
 
 /* ---- форма запису ---- */
 const services = (C.prices || []).flatMap(p => p.items.map(i => i[0]));
@@ -217,6 +219,17 @@ const ico = {
   ig: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 };
 $("float").innerHTML = (C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${ico.ig}</a>` : "") + `<a href="tel:${esc(C.phone)}" aria-label="Подзвонити">${ico.call}</a>`;
+
+/* ---- картки послуг (з прайсу) ---- */
+if (has(C.prices)) {
+  const nums = v => (Array.isArray(v) ? v : [v]).flatMap(x => typeof x === "number" ? [x] : String(x ?? "").match(/\d+/g)?.map(Number) || []);
+  $("svc").innerHTML = C.prices.map((p, i) => { const main = p.items.filter(it => Array.isArray(it[2]) || typeof it[2] === "number"), m = Math.min(...(main.length ? main : p.items).flatMap(it => nums(it[2])).filter(n => n >= 100));
+    return `<button class="svc-card" type="button" data-i="${i}"><span class="pnum">${String(i + 1).padStart(2, "0")}</span><h3>${esc(p.cat)}</h3><span>${isFinite(m) ? `від ${m.toLocaleString("uk-UA")} грн` : `${p.items.length} послуг`}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("");
+  $("svc").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; document.querySelector(`#tabs [data-t="${b.dataset.i}"]`)?.click(); $("prices").scrollIntoView({behavior: "smooth"}); });
+}
+/* ---- номери секцій ---- */
+document.querySelectorAll("main section.band h2").forEach((h, i) => h.insertAdjacentHTML("beforebegin", `<span class="sec-num">${String(i + 1).padStart(2, "0")}</span>`));
+$("todayHours").textContent = h ? `Сьогодні ${h[0]}–${h[1]}` : "Сьогодні вихідний";
 
 /* ---- SEO-розмітка ---- */
 const ld = {"@context":"https://schema.org","@type":"NailSalon",name:C.name,telephone:C.phone,address:{"@type":"PostalAddress",streetAddress:C.address,addressLocality:C.city,addressCountry:"UA"},sameAs:soc.map(s => s[1])};
