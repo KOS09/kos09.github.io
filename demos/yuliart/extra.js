@@ -112,6 +112,70 @@ if ((C.gallery || []).length) {
   build(); play();
 }
 
+
+/* заголовок по літерах */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let k = 0;
+  const wrap = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); [...n.textContent].forEach(ch => { const s = document.createElement("span"); s.className = "ltr"; s.style.animationDelay = (k++ * 70) + "ms"; s.textContent = ch; f.appendChild(s); }); n.replaceWith(f); }
+    else wrap(n);
+  });
+  wrap(h1);
+}
+
+/* студія */
+const ST = C.studio;
+if (ST && ST.photos) {
+  const anchor = document.getElementById("works") || document.querySelector(".marquee");
+  anchor.insertAdjacentHTML("afterend", `<section class="band studio" id="studio"><div class="wrap">
+    <div class="st-head"><div><span class="kicker">our space</span><h2>${esc(ST.title)}</h2></div><p class="lead">${esc(ST.text)}</p></div>
+    <div class="bento">${ST.photos.map(([src, cap], i) => `<figure class="b${i}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>
+    <p class="st-addr">📍 ${esc(C.city)}, ${esc(C.address)}</p></div></section>`);
+}
+
+/* вакансія */
+const V = C.vacancy;
+if (V) {
+  const after = document.getElementById("school") || document.getElementById("team");
+  after.insertAdjacentHTML("afterend", `<section class="band vac"><div class="wrap vac-in">
+    <div><span class="kicker">join us</span><h2>${esc(V.title)}</h2><p class="lead">${esc(V.text)}</p></div>
+    <div class="cta"><a class="btn" href="${esc(C.instagram)}" target="_blank" rel="noopener">${esc(V.cta)}</a><a class="btn ghost" href="tel:${esc(C.phone)}">Подзвонити</a></div></div></section>`);
+}
+
+/* картка майстра з роботами */
+const MW = C.masterWorks || {};
+document.body.insertAdjacentHTML("beforeend", `<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Майстер"><div class="mm-box" id="mmBox"></div></div>`);
+const mm = document.getElementById("mm"), mmBox = document.getElementById("mmBox");
+const closeMm = () => mm.classList.remove("on");
+mm.addEventListener("click", e => { if (e.target === mm || e.target.closest(".mm-x")) closeMm(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeMm(); });
+document.querySelectorAll("#masters .m").forEach((card, i) => {
+  const m = C.masters[i]; if (!m) return;
+  const key = MW[m.name], works = key ? (C.gallery || []).filter(g => g.title.includes(key)) : [];
+  card.tabIndex = 0; card.classList.add("click");
+  if (works.length) card.insertAdjacentHTML("beforeend", `<span class="m-more">Роботи (${works.length}) →</span>`);
+  const open = () => {
+    mmBox.innerHTML = `<button class="mm-x" type="button" aria-label="Закрити">×</button>
+      <div class="mm-top">${m.img ? `<img class="mm-ava" src="${esc(m.img)}" alt="">` : ""}<div><span class="kicker">${esc(m.level)}</span><h3>${esc(m.name)}</h3><p>${esc(m.about || "")}</p></div></div>
+      ${works.length ? `<div class="mm-works">${works.map(w => `<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">`).join("")}</div>` : `<p class="mm-empty">Роботи цієї майстрині — в Instagram студії.</p>`}
+      <a class="btn" href="#book" id="mmBook">Записатись до ${esc(m.name.replace(/а$/, "и").replace(/ія$/, "ії").replace(/я$/, "і"))}</a>`;
+    mm.classList.add("on");
+    document.getElementById("mmBook").onclick = () => {
+      closeMm(); const sel = document.getElementById("fMaster");
+      if (sel) { const o = [...sel.options].find(o => o.text.startsWith(m.name)); if (o) sel.value = o.value; }
+    };
+    mmBox.querySelector(".mm-x").focus();
+  };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+});
+
+/* липка кнопка запису на телефоні */
+document.body.insertAdjacentHTML("beforeend", `<a class="sticky-book" href="#book">Записатись онлайн</a>`);
+const sb = document.querySelector(".sticky-book"), hero = document.querySelector(".hero"), book = document.getElementById("book");
+const vis = new Set();
+if ("IntersectionObserver" in window) { const so = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); sb.classList.toggle("on", vis.size === 0); }); so.observe(hero); so.observe(book); }
+
 /* поява секцій при скролі */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});

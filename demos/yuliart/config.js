@@ -11,7 +11,7 @@ window.CONFIG = {
   telegram: "",
   viber: "+380672947572",
   mapLink: "https://www.google.com/maps/search/?api=1&query=YuliArt+%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8+20%2F2+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9",
-  mapEmbed: "",
+  mapEmbed: "https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8+20%2F2,+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9&output=embed",
   logo: "img/logo.png",
   logoFull: "img/logo.png",
   favicon: "img/favicon.png",
@@ -119,6 +119,17 @@ window.CONFIG = {
     url: "https://instagram.com/yuliya_perushko",
     cta: "Графік навчання"
   },
+  studio: {
+    title: "Наша студія",
+    text: "Світлий простір із рожевою рецепцією, м'якою зоною очікування й окремими місцями для манікюру та педикюру.",
+    photos: [["img/studio/sign.webp","Рецепція"],["img/studio/workplaces.webp","Місця для манікюру"],["img/studio/lounge.webp","Зона очікування"],["img/studio/entrance.webp","Вхід і вітрина"]]
+  },
+  vacancy: {
+    title: "Запрошуємо майстрів манікюру",
+    text: "Шукаємо майстрів манікюру в нашу команду YuliArt. Напишіть нам — розповімо про умови й графік.",
+    cta: "Написати про вакансію"
+  },
+  masterWorks: {"Ірина":"Іра","Олександра":"Саша","Анастасія":"Анастасія","Анжела":"Анжела","Ксенія":"Ксенія"},
   booking: { telegramToken:"", telegramChatId:"", formsubmitEmail:"" },
   footerNote: "nail studio & school"
 };

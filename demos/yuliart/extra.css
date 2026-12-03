@@ -110,3 +110,48 @@ html:has(body.ya){overflow-x:clip}
 .ring-dots button[aria-current=true]{width:26px;background:var(--ink)}
 @media(max-width:700px){.ring-stage{height:min(108vw,440px)}.rcard{width:62vw;margin-left:-31vw}.ring-ui{gap:12px}.ring-cap b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.rcard{transition:none}}
+
+/* заголовок по літерах */
+.ltr{display:inline-block;opacity:0;transform:translateY(.35em) rotate(4deg);animation:ltr .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ltr{to{opacity:1;transform:none}}
+.collage .arch{animation:archIn 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+.collage .a0{animation-delay:.25s}.collage .a1{animation-delay:.1s}.collage .a2{animation-delay:.4s}
+@keyframes archIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
+
+/* студія */
+.st-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
+.st-head .lead{margin:0}
+.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.bento figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--blush)}
+.bento .b0{grid-row:1/3;border-radius:999px 999px 22px 22px}
+.bento .b1{grid-column:2/4}
+.bento img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s ease}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.st-addr{margin-top:18px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.st-head{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}.bento figure{aspect-ratio:4/3}.bento .b0{grid-row:auto;grid-column:1/-1;aspect-ratio:1.1}.bento .b1{grid-column:1/-1}}
+
+/* вакансія */
+.vac{background:linear-gradient(120deg,#f8ebe8,#fdf6f4)}
+.vac-in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,48px);background:#fff}
+.vac-in .lead{margin-bottom:0}
+
+/* картка майстра */
+.ya .m.click{cursor:pointer;border-radius:24px;transition:background .3s,transform .3s}
+.ya .m.click:hover{background:#fff;transform:translateY(-4px)}
+.m-more{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c27c79;font-weight:600}
+.mm{position:fixed;inset:0;z-index:60;background:rgba(29,21,23,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mm.on{opacity:1;pointer-events:auto}
+.mm-box{position:relative;width:min(640px,100%);max-height:90vh;overflow:auto;background:#fffdfc;border-radius:28px;padding:clamp(20px,4vw,36px);display:grid;gap:20px;transform:translateY(20px);transition:transform .35s}
+.mm.on .mm-box{transform:none}
+.mm-x{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+.mm-top{display:flex;gap:18px;align-items:center}
+.mm-ava{width:110px;height:110px;border-radius:50%;object-fit:cover;padding:4px;background:linear-gradient(135deg,#f3c9c5,#fff 50%,#e9b0ad)}
+.mm-top h3{font-size:34px;font-style:italic}.mm-top p{color:var(--soft);font-size:14px;margin-top:4px}
+.mm-works{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mm-works img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:120px 120px 14px 14px}
+.mm-empty{color:var(--soft)}
+
+/* липка кнопка на телефоні */
+.sticky-book{display:none}
+@media(max-width:760px){.sticky-book{display:flex;position:fixed;left:16px;right:88px;bottom:16px;z-index:30;height:52px;align-items:center;justify-content:center;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 13px var(--fb);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transform:translateY(90px);transition:transform .4s}.sticky-book.on{transform:none}}
