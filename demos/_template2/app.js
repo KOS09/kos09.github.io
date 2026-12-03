@@ -33,13 +33,14 @@ ${sec(C.demoNote, `<p class="demo">${esc(C.demoNote)}</p>`)}
   <a class="btn sm" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись</a>
 </div></header>
 <main id="top">
-<section class="hero"><div>
+<section class="hero2" style="--hero:url('${esc(C.heroBg || (C.gallery || []).find(g => g.img)?.img || "")}')"><div class="hero2-in">
   <div class="status"><i class="dot" id="dot"></i><span id="status"></span></div>
   <h1>${esc(C.title)}${C.titleAccent ? `<em>${esc(C.titleAccent)}</em>` : ""}</h1>
   <p class="sub">${esc(C.slogan)}</p>
   <div class="cta"><a class="btn" href="${C.bookingUrl ? esc(C.bookingUrl) + '" target="_blank" rel="noopener' : "#book"}">Записатись онлайн</a>${sec(has(C.gallery), `<a class="btn ghost" href="#works">Подивитись роботи</a>`)}</div>
   ${sec(has(C.facts), `<div class="facts">${(C.facts||[]).map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}</div>`)}
-</div><div class="fan" aria-hidden="true">${C.logoFull ? `<div class="badge"><img src="${esc(C.logoFull)}" alt=""></div>` : ""}${C.heroImg ? `<img src="${esc(C.heroImg)}" alt="">` : `<svg id="fan" viewBox="0 0 500 400"></svg>`}</div></section>
+  ${C.address ? `<p class="hero2-addr">${esc(C.city)}, ${esc(C.address)}</p>` : ""}
+</div></section>
 ${sec(has(C.prices), `<section class="band" id="services"><div class="wrap"><h2>${esc(C.servicesTitle || "Послуги")}</h2><div class="svc" id="svc"></div></div></section>`)}
 ${sec(has(C.gallery), `<section class="band blush" id="works"><div class="wrap">
   <h2>Наші роботи</h2><p class="lead">Оберіть стиль, який подобається, і покажіть майстрині на записі.</p>
