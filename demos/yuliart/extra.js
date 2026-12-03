@@ -170,8 +170,8 @@ if ("IntersectionObserver" in window) { const so = new IntersectionObserver(es =
 const bg = (sel, src, cls) => { const el = document.querySelector(sel); if (el && src) { el.style.setProperty("--bg-img", `url("${src}")`); el.classList.add("has-bg", cls); } };
 const P = Object.fromEntries(((C.studio || {}).photos || []).map(([src], i) => [i, src]));
 bg("#school", P[1], "bg-dark");      // місця для манікюру — під школою
-bg(".vac", P[2], "bg-light");        // зона очікування — під вакансією
-bg("#book", P[0], "bg-soft");        // рецепція з вивіскою — під записом
+bg(".vac", P[0], "bg-light");        // зона очікування — під вакансією
+bg("#book", P[2], "bg-soft");        // рецепція з вивіскою — під записом
 bg("#contacts", P[3], "bg-soft");    // вхід — під контактами
 
 /* поява секцій при скролі */
