@@ -90,7 +90,13 @@ window.CONFIG = {
     {cat:"Френч", title:"Шоколадний френч — майстер Анастасія", img:"img/brown-french.webp"},
     {cat:"Яскраві", title:"Кораловий — топ-майстер Ксенія", img:"img/coral-square.webp"},
     {cat:"Нюд", title:"Перлинна втирка — топ-майстер Ксенія", img:"img/pearl-ice.webp"},
-    {cat:"Нюд", title:"Білий квадрат — майстер Анастасія", img:"img/white-square.webp"}
+    {cat:"Нюд", title:"Білий квадрат — майстер Анастасія", img:"img/white-square.webp"},
+    {cat:"Яскраві", title:"Класичний червоний — майстер Орися", img:"img/red-classic.webp"},
+    {cat:"Дизайн", title:"Френч із сердечками — майстер Орися", img:"img/hearts-french.webp"},
+    {cat:"Яскраві", title:"Сливовий квадрат — майстер Орися", img:"img/plum-square.webp"},
+    {cat:"Яскраві", title:"Цукерково-рожевий — майстер Аня", img:"img/candy-pink.webp"},
+    {cat:"Нюд", title:"Молочний на короткі — майстер Аня", img:"img/milk-short.webp"},
+    {cat:"Яскраві", title:"Чорна кава — майстер Аня", img:"img/black-coffee.webp"}
   ],
   teamTitle: "Майстри",
   teamNote: "Обирайте майстра за стилем робіт або записуйтесь до будь-кого вільного.",
@@ -99,8 +105,8 @@ window.CONFIG = {
     {name:"Ксенія", level:"Top master", img:"img/team/kseniia.webp", about:"Яскраві літні кольори й перламутрові втирки."},
     {name:"Анжела", level:"Top master", img:"img/team/anzhela.webp", about:"Глибокі кольори, блиск і дизайн з камінцями."},
     {name:"Олександра", level:"Master", img:"img/team/oleksandra.webp", about:"Акуратний класичний френч і чисті форми."},
-    {name:"Орися", level:"Master", img:"img/team/orysia.webp", about:""},
-    {name:"Аня", level:"Master", img:"img/team/anya.webp", about:""},
+    {name:"Орися", level:"Master", img:"img/team/orysia.webp", about:"Насичені кольори, класичний червоний і ніжний дизайн із сердечками."},
+    {name:"Аня", level:"Master", img:"img/team/anya.webp", about:"Від молочних і рожевих відтінків до глибокої «чорної кави»."},
     {name:"Анастасія", level:"Master", img:"img/team/anastasia.webp", about:"Ніжні однотони, молочний і кольоровий френч на квадрат."}
   ],
   steps: [],
@@ -129,7 +135,7 @@ window.CONFIG = {
     text: "Шукаємо майстрів манікюру в нашу команду YuliArt. Напишіть нам — розповімо про умови й графік.",
     cta: "Написати про вакансію"
   },
-  masterWorks: {"Ірина":"Іра","Олександра":"Саша","Анастасія":"Анастасія","Анжела":"Анжела","Ксенія":"Ксенія"},
+  masterWorks: {"Ірина":"Іра","Олександра":"Саша","Анастасія":"Анастасія","Анжела":"Анжела","Ксенія":"Ксенія","Орися":"Орися","Аня":"Аня"},
   booking: { telegramToken:"", telegramChatId:"", formsubmitEmail:"" },
   footerNote: "nail studio & school"
 };
