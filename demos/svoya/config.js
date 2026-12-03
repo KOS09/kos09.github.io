@@ -2,7 +2,7 @@
 window.CONFIG = {
   demoNote: "Демо-концепт сайту для SVOYA nail studio, підготовлений як пропозиція. Це не офіційний сайт студії.",
   name: "SVOYA nail studio",
-  title: "SVOYA nail studio у Тернополі",
+  title: "SVOYA nail studio",
   slogan: "Манікюр, педикюр, нарощування й брови. Ручки й ніжки одночасно, гарантія на покриття — і заряджаємо позитивом.",
   city: "Тернопіль",
   address: "провулок Тарнавського, 2",

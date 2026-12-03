@@ -2,7 +2,7 @@
 window.CONFIG = {
   demoNote: "Демо-концепт сайту для MK nails studio, підготовлений як пропозиція. Це не офіційний сайт студії.",
   name: "MK nails studio",
-  title: "MK nails studio у Житомирі",
+  title: "MK nails studio",
   slogan: "Манікюр, педикюр і нарощування в районі Глобал. Не просто нігті, а відпочинок та енергія.",
   city: "Житомир",
   address: "вул. Київська, 79 (ТРЦ Глобал)",
