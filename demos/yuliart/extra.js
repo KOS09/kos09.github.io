@@ -143,7 +143,7 @@ document.querySelectorAll("#masters .m").forEach((card, i) => {
   const m = C.masters[i]; if (!m) return;
   const key = MW[m.name], works = key ? (C.gallery || []).filter(g => g.title.includes(key)) : [];
   card.tabIndex = 0; card.classList.add("click");
-  if (works.length) card.insertAdjacentHTML("beforeend", `<span class="m-more">Роботи (${works.length}) →</span>`);
+  if (works.length) card.insertAdjacentHTML("beforeend", `<span class="m-more">Роботи →</span>`);
   const open = () => {
     mmBox.innerHTML = `<button class="mm-x" type="button" aria-label="Закрити">×</button>
       <div class="mm-top">${m.img ? `<img class="mm-ava" src="${esc(m.img)}" alt="">` : ""}<div><span class="kicker">${esc(m.level)}</span><h3>${esc(m.name)}</h3><p>${esc(m.about || "")}</p></div></div>
