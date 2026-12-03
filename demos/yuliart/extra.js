@@ -172,7 +172,31 @@ const P = Object.fromEntries(((C.studio || {}).photos || []).map(([src], i) => [
 bg("#school", P[1], "bg-dark");      // місця для манікюру — під школою
 bg(".vac", P[0], "bg-light");        // зона очікування — під вакансією
 bg("#book", P[2], "bg-soft");        // рецепція з вивіскою — під записом
-bg("#contacts", P[3], "bg-soft");    // вхід — під контактами
+/* контакти: карта стоїть у шафі-вітрині як у рамці */
+{
+  const ct = document.getElementById("contacts"), map = document.getElementById("map");
+  if (ct && map) {
+    ct.classList.add("ct-scene");
+    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const cols = ["#2a1d20", "#e3a19d", "#fff", "#eebcb8", "#b9566a", "#f6d9d6"];
+    const shelf = (w, h) => { let s = "", x = 14; while (x < w - 24) { const bh = 34 + rnd() * 30, c = cols[Math.floor(rnd() * cols.length)];
+      s += `<rect x="${x}" y="${h - 12 - bh}" width="16" height="${bh}" rx="3" fill="${c}" stroke="#2a1d20" stroke-width="1.6"/><rect x="${x + 4}" y="${h - 24 - bh}" width="8" height="12" rx="1" fill="#2a1d20"/>`; x += 22 + rnd() * 10; }
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${s}<rect x="0" y="${h - 12}" width="${w}" height="12" fill="#eebcb8" stroke="#2a1d20" stroke-width="2"/></svg>`; };
+    const plant = `<svg viewBox="-170 -200 340 300" aria-hidden="true">${Array.from({length: 8}, (_, i) => { const a = (-70 + i * 20 - 90) * Math.PI / 180, ex = Math.cos(a) * 150, ey = Math.sin(a) * 170;
+      return `<path d="M0,0 Q${ex * .3},${ey * .6} ${ex},${ey}" fill="none" stroke="#5e7a5a" stroke-width="3"/>` + [.45, .7, .9].map(t => `<ellipse cx="${ex * t + 9}" cy="${ey * t}" rx="15" ry="6" fill="#86a27f" transform="rotate(${-70 + i * 20} ${ex * t + 9} ${ey * t})"/><ellipse cx="${ex * t - 9}" cy="${ey * t}" rx="15" ry="6" fill="#86a27f" transform="rotate(${70 - i * 20} ${ex * t - 9} ${ey * t})"/>`).join(""); }).join("")}
+      <path d="M-42,0 L42,0 L32,95 L-32,95 Z" fill="#fff" stroke="#2a1d20" stroke-width="2.5"/></svg>`;
+    const base = `<svg viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="596" height="110" fill="#eebcb8" stroke="#2a1d20" stroke-width="2.5"/>
+      <line x1="300" y1="2" x2="300" y2="112" stroke="#2a1d20" stroke-width="2"/>${[0, 1].map(k => `<rect x="${280 + k * 30}" y="45" width="10" height="26" rx="2" fill="#2a1d20"/>`).join("")}
+      <line x1="40" y1="112" x2="40" y2="128" stroke="#2a1d20" stroke-width="5"/><line x1="560" y1="112" x2="560" y2="128" stroke="#2a1d20" stroke-width="5"/></svg>`;
+    const cab = document.createElement("div"); cab.className = "cab";
+    map.replaceWith(cab);
+    cab.innerHTML = `<div class="cab-shelf">${shelf(600, 90)}</div><div class="cab-shelf s2">${shelf(600, 90)}</div><div class="cab-frame"></div><div class="cab-base">${base}</div><div class="cab-plant">${plant}</div>`;
+    cab.querySelector(".cab-frame").appendChild(map);
+    const txt = ct.querySelector(".contacts > div");
+    if (txt) txt.insertAdjacentHTML("afterbegin", `<div class="neon" aria-hidden="true"><b>YULI</b><i>Art</i><small>nail studio &amp; school</small></div>`);
+    ct.style.setProperty("--bg-img", `url("img/studio/wall.svg")`); ct.classList.add("has-bg", "bg-wall");
+  }
+}
 
 /* поява секцій при скролі */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
