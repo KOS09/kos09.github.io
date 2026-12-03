@@ -147,7 +147,7 @@ html:has(body.ya){overflow-x:clip}
 .has-bg{position:relative;isolation:isolate}
 .has-bg::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg-img) center/cover no-repeat}
 .has-bg::after{content:"";position:absolute;inset:0;z-index:-1}
-@media(min-width:900px) and (hover:hover){.has-bg::before{background-attachment:fixed}}
+
 .school.bg-dark{background:#1d1517}
 .school.bg-dark::before{opacity:.32;filter:grayscale(.3)}
 .school.bg-dark::after{background:linear-gradient(90deg,#1d1517 30%,rgba(29,21,23,.55))}
@@ -156,3 +156,14 @@ html:has(body.ya){overflow-x:clip}
 .bg-soft::before{opacity:.5;filter:saturate(.85)}
 .bg-soft::after{background:linear-gradient(90deg,rgba(255,253,252,.82) 0%,rgba(255,253,252,.45) 55%,rgba(255,253,252,.2) 100%)}
 @media(max-width:760px){.bg-soft::after{background:rgba(255,253,252,.6)}}
+
+/* плавні переходи між секціями */
+.ya .band.blush{background:linear-gradient(180deg,#fffdfc 0,#f8ebe8 110px,#f8ebe8 calc(100% - 110px),#fffdfc 100%)}
+.ya .school{background:linear-gradient(180deg,#fffdfc 0,#1d1517 160px,#1d1517 calc(100% - 160px),#fffdfc 100%);padding-block:clamp(120px,14vw,200px)}
+.ya .school::after{background:none}
+.ya .school.bg-dark::after{background:linear-gradient(90deg,rgba(29,21,23,.85) 30%,rgba(29,21,23,.35))}
+.ya .has-bg::before,.ya .has-bg::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%)}
+.ya .vac{background:#fffdfc}
+.ya .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);background:transparent;color:var(--ink)}
+.ya .marquee>div{opacity:.85}
+.ya footer{background:linear-gradient(180deg,#fffdfc,#f8ebe8)}
