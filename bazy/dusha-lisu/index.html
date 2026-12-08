@@ -458,8 +458,8 @@ footer a:hover{color:var(--text)}
 <div class="stencil" id="stencil"><div class="wrap">
   <svg viewBox="0 0 1000 200" aria-hidden="true" id="stSvg">
     <defs><clipPath id="stClip"><rect id="stRect" x="0" y="0" width="0" height="200"/></clipPath></defs>
-    <text class="o" id="stO" x="20" y="165" font-size="180" font-weight="800" textLength="960" lengthAdjust="spacingAndGlyphs"></text>
-    <text class="f" id="stF" x="20" y="165" font-size="180" font-weight="800" textLength="960" lengthAdjust="spacingAndGlyphs" clip-path="url(#stClip)"></text>
+    <text class="o" id="stO" x="0" y="165" font-size="180" font-weight="800"></text>
+    <text class="f" id="stF" x="0" y="165" font-size="180" font-weight="800" clip-path="url(#stClip)"></text>
     <line class="scan" id="stScan" x1="0" y1="0" x2="0" y2="200"/>
   </svg>
   <div class="closing" data-cta>
@@ -677,6 +677,11 @@ else $("#map").classList.add("hide");
 
 $("#stO").textContent = $("#stF").textContent = C.name.toUpperCase();
 $("#closingTxt").textContent = C.closing;
+let stW = 1000, stX = 0;
+function fitStencil() {
+  try { const bb = $("#stO").getBBox(); if (bb.width) { stW = bb.width; stX = bb.x; $("#stRect").setAttribute("x", bb.x); $("#stSvg").setAttribute("viewBox", `${bb.x} ${bb.y - 4} ${bb.width} ${bb.height + 8}`); $("#stRect").setAttribute("y", bb.y - 4); $("#stRect").setAttribute("height", bb.height + 8); $("#stScan").setAttribute("y1", bb.y - 4); $("#stScan").setAttribute("y2", bb.y + bb.height + 4); } } catch (e) {}
+}
+document.fonts && document.fonts.ready.then(() => { fitStencil(); onScroll(); });
 $("#copy").textContent = `© ${new Date().getFullYear()} ${C.name} · ${C.location}`;
 $$(".privacy").forEach(a => a.onclick = e => { e.preventDefault(); alert("Ім'я та телефон використовуються лише для підтвердження бронювання і не передаються третім особам."); });
 
@@ -706,9 +711,11 @@ function onScroll() {
     lines.forEach(el => { const r = el.getBoundingClientRect(); el.style.transform = `scaleX(${clamp((vh - r.top) / (vh * 0.4))})`; });
   }
   const r = stencil.getBoundingClientRect();
-  const p = reduce ? 1 : clamp((vh - r.top) / (vh * 0.8));
-  stRect.setAttribute("width", 1000 * p);
-  stScan.setAttribute("x1", 1000 * p); stScan.setAttribute("x2", 1000 * p);
+  const start = r.top + y - vh * 0.9;                                  // word starts filling as it enters the screen
+  const end = Math.max(start + 1, document.documentElement.scrollHeight - vh - 2); // and is full at the very bottom
+  const p = reduce ? 1 : clamp((y - start) / (end - start));
+  stRect.setAttribute("width", stW * p);
+  stScan.setAttribute("x1", stX + stW * p); stScan.setAttribute("x2", stX + stW * p);
   stScan.style.opacity = p > 0 && p < 1 ? 1 : 0;
   ticking = false;
 }
