@@ -260,6 +260,19 @@ form.bf{border:1px solid var(--line);border-radius:var(--r);background:var(--sur
 .incl{font-size:12px;color:var(--concrete);border-top:1px solid var(--line);padding-top:12px;margin-bottom:4px}
 .incl b{color:var(--text);font-weight:700}
 
+/* booking in progress */
+#bf{scroll-margin-top:88px}
+.bstep{grid-column:1/-1;display:none;align-items:center;gap:12px;border:1px solid var(--accent);background:rgba(107,127,94,.14);border-radius:var(--r);padding:12px 14px;font-size:13px}
+.bstep.on{display:flex}
+.bstep b{font-weight:800}
+.bstep .dots{display:flex;gap:6px;margin-left:auto;flex:none}
+.bstep .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.bstep .dots i.d{background:var(--accent)}
+.bf.pulse{animation:bpulse 1.6s var(--ease) 2}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 rgba(107,127,94,0)}50%{box-shadow:0 0 0 4px rgba(107,127,94,.55)}}
+.pend{position:relative}
+.pend::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);animation:pulse 2s infinite}
+
 /* ticket */
 .ticket{display:none}
 .ticket.on{display:block;animation:tin .8s var(--ease)}
@@ -432,6 +445,7 @@ footer a:hover{color:var(--text)}
   </div>
   <div>
     <form class="bf rv" id="bf" novalidate>
+      <div class="bstep" id="bstep" role="status"></div>
       <label class="fld full"><span>Будиночок</span><select id="fHouse"></select></label>
       <div class="cal hide" id="cal"></div>
       <label class="fld"><span>Заїзд</span><input type="date" id="fIn"><em class="ferr">Оберіть дату заїзду</em></label>
@@ -474,7 +488,7 @@ footer a:hover{color:var(--text)}
 </div></div>
 <footer><div class="wrap"><span id="copy"></span><a href="#" class="privacy">Політика конфіденційності</a></div></footer>
 
-<div class="mbar" id="mbar"><a href="#booking" class="btn btn-primary">Забронювати</a><a class="btn btn-ghost" id="mCall">Подзвонити</a></div>
+<div class="mbar" id="mbar"><a href="#booking" class="btn btn-primary" id="mBook">Забронювати</a><a class="btn btn-ghost" id="mCall">Подзвонити</a></div>
 <div class="lb" id="lb"><button class="x" id="lbX" aria-label="Закрити">×</button><button class="p" id="lbP" aria-label="Назад">←</button><img id="lbImg" alt=""><button class="n" id="lbN" aria-label="Далі">→</button><span class="cnt label" id="lbC"></span></div>
 
 <script>
@@ -644,7 +658,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
-$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; calc(); go("#booking"); });
+$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; calc(); toForm(); });
 
 if (C.show.services) $("#svcList").innerHTML = C.services.map(s => `
   <li><details name="svc"><summary><span><span class="nm">${s.name}</span><span class="nt">${s.note || ""}</span></span>
@@ -709,7 +723,7 @@ $$("[data-mask]").forEach(el => {
 });
 
 /* reveal on view */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -12% 0px" });
 $$(".rv,[data-mask]").forEach(el => io.observe(el));
 requestAnimationFrame(() => setTimeout(() => $("#h1").classList.add("in"), $("#intro") ? 900 : 100));
 
@@ -775,7 +789,7 @@ $("#qBtn").onclick = () => {
   $("#fIn").value = $("#qIn").value; $("#fOut").value = $("#qOut").value; $("#fG").value = $("#qG").value;
   if ($("#fIn").value) syncOut("#fIn", "#fOut");
   if (!$("#fHouse").value) { const fit = C.houses.findIndex(h => h.guests >= +$("#qG").value); if (fit >= 0) $("#fHouse").value = fit; }
-  calc(); go("#booking");
+  calc(); toForm();
 };
 
 /* price calc */
@@ -852,7 +866,38 @@ $("#bf").addEventListener("submit", async e => {
     <div class="t-stub label" aria-hidden="true"><span>Пропуск на відпочинок</span><span>${C.address}</span></div>
     <p class="t-after muted">Передзвонимо протягом 15 хвилин, щоб підтвердити бронь. Не можете чекати? <a href="tel:${C.phone}" style="color:var(--text);font-weight:700">${C.phoneDisplay}</a></p>`;
   $("#bf").style.display = "none"; $("#ticket").classList.add("on");
+  booked = true; ["#mBook", ".hdr-r .btn-primary"].forEach(s => { $(s).classList.remove("pend"); $(s).textContent = "Забронювати"; });
 });
+
+/* booking progress: what is left + "unfinished" markers */
+let booked = false;
+function toForm() {
+  const f = $("#bf"); f.classList.add("in");
+  f.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  f.classList.remove("pulse"); void f.offsetWidth; f.classList.add("pulse");
+  progress();
+}
+function progress() {
+  if (booked) return;
+  const hi = $("#fHouse").value, a = $("#fIn").value, b = $("#fOut").value;
+  const contacts = $("#fName").value.trim().length > 1 && $("#fPhone").value.replace(/\D/g, "").length === 12;
+  const steps = [hi !== "", !!(a && b && b > a), contacts];
+  const started = steps[0] || steps[1];
+  const box = $("#bstep");
+  if (!started) { box.classList.remove("on"); }
+  else {
+    const left = !steps[0] ? "оберіть будинок" : !steps[1] ? "оберіть дати заїзду й виїзду" : !steps[2] ? "залиште ім'я та телефон" : "натисніть «Надіслати заявку»";
+    const name = hi !== "" ? `«${C.houses[hi].name}» · ` : "";
+    box.innerHTML = `<span>↓ ${name}<b>ще не заброньовано</b> — ${left}</span><span class="dots">${steps.map(x => `<i class="${x ? "d" : ""}"></i>`).join("")}<i></i></span>`;
+    box.classList.add("on");
+  }
+  const label = started ? "Завершити бронь" : "Забронювати";
+  $("#mBook").textContent = label; $("#mBook").classList.toggle("pend", started);
+  const hb = $(".hdr-r .btn-primary"); hb.textContent = started ? "Завершити бронь" : "Забронювати"; hb.classList.toggle("pend", started);
+}
+["#fHouse","#fIn","#fOut","#fName","#fPhone"].forEach(s => { $(s).addEventListener("input", progress); $(s).addEventListener("change", progress); });
+["#mBook"].forEach(s => $(s).addEventListener("click", e => { if ($("#bstep").classList.contains("on")) { e.preventDefault(); toForm(); } }));
+$(".hdr-r .btn-primary").addEventListener("click", e => { if ($("#bstep").classList.contains("on")) { e.preventDefault(); toForm(); } });
 
 /* availability calendar */
 const busyOf = () => { const hi = $("#fHouse").value; return hi === "" ? [] : (C.houses[hi].busy || []); };
@@ -889,7 +934,7 @@ function renderCal() {
     const d = btn.dataset.d, a = $("#fIn").value, b = $("#fOut").value;
     if (!a || b || d <= a) { $("#fIn").value = d; $("#fOut").value = ""; }
     else { $("#fOut").value = d; }
-    calc(); rangeBusy(); renderCal();
+    calc(); rangeBusy(); renderCal(); progress();
   });
 }
 $("#fHouse").addEventListener("change", renderCal);
