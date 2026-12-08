@@ -6,7 +6,7 @@
   1. Скопіюй файл у папку клієнта.
   2. Міняй ТІЛЬКИ об'єкт CONFIG у скрипті внизу (тексти, будиночки, ціни, послуги, фото, контакти).
   3. Акцент: CONFIG.accent (за замовч. зелений #6B7F5E — "хвоя"; для озера спробуй #5E7A86).
-  4. Заявки: CONFIG.tg.botToken + chatId або CONFIG.formsubmitEmail. Порожньо — демо-режим.
+  4. Заявки: CONFIG.backendUrl (Google Таблиця + Telegram, див. ../_backend/Code.gs) або CONFIG.formsubmitEmail. Порожньо — демо-режим.
   5. Залий на GitHub Pages.
 -->
 <html lang="uk">
@@ -230,6 +230,9 @@ form.bf{border:1px solid var(--line);border-radius:var(--r);background:var(--sur
 .sum .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
 .sum .tot{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
 .sum .warn{color:var(--danger);font-size:13px;margin-top:6px}
+.ferr-form{grid-column:1/-1;font-size:14px;color:var(--danger);display:none}.ferr-form.on{display:block}
+.ferr-form a{color:var(--text);font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fnote{grid-column:1/-1;font-size:12px;color:var(--concrete)}
 .fnote a{text-decoration:underline}
 
@@ -433,6 +436,8 @@ footer a:hover{color:var(--text)}
       <label class="fld full"><span>Телефон</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+380 (__) ___-__-__"><em class="ferr">Вкажіть номер повністю</em></label>
       <label class="fld full"><span>Побажання</span><textarea id="fMsg" rows="3" placeholder="Чан на суботу, приїдемо з собакою…"></textarea></label>
       <div class="sum" id="sum"></div>
+      <input class="hp" type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="ferr-form" id="fErr" role="alert"></p>
       <button class="btn btn-primary full" type="submit" id="fBtn">Надіслати заявку</button>
       <p class="fnote">Натискаючи кнопку, ви погоджуєтесь з <a href="#" class="privacy">політикою конфіденційності</a>.</p>
     </form>
@@ -566,8 +571,8 @@ const CONFIG = {
   ],
   reviewsNote: "4.9 на Google Maps",
 
-  tg: { botToken: "", chatId: "" },   // Telegram-бот (рекомендовано)
-  formsubmitEmail: "",                // або e-mail через formsubmit.co
+  backendUrl: "",                   // URL Apps Script (/exec): заявки в Google Таблицю + Telegram, живий календар
+  formsubmitEmail: "",              // запасний варіант без таблиці: заявки на e-mail через formsubmit.co
 
   show: { services:true, gallery:true, reviews:true, faq:true, map:true, intro:true, cursor:true }
 };
@@ -799,11 +804,30 @@ $("#bf").addEventListener("submit", async e => {
   if (!ok) return;
   const hi = $("#fHouse").value, h = hi === "" ? null : C.houses[hi], c = calc();
   const text = `🌲 Нова заявка — ${C.name}\n🏠 ${h ? h.name : "Не обрано"}\n📅 ${$("#fIn").value} → ${$("#fOut").value}\n👥 Гостей: ${$("#fG").value}\n🙋 ${$("#fName").value}\n📞 ${$("#fPhone").value}\n💬 ${$("#fMsg").value || "—"}${c ? `\n💰 ~${fmt(c.total)}` : ""}`;
-  $("#fBtn").disabled = true; $("#fBtn").textContent = "Надсилаємо…";
-  try {
-    if (C.tg.botToken && C.tg.chatId) await fetch(`https://api.telegram.org/bot${C.tg.botToken}/sendMessage`, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ chat_id: C.tg.chatId, text }) });
-    if (C.formsubmitEmail) await fetch(`https://formsubmit.co/ajax/${C.formsubmitEmail}`, { method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify({ _subject:"Нова заявка з сайту", message:text }) });
-  } catch (err) {}
+  const btn = $("#fBtn"), errBox = $("#fErr");
+  const fail = msg => { errBox.innerHTML = msg; errBox.classList.add("on"); btn.disabled = false; btn.textContent = "Надіслати заявку"; };
+  errBox.classList.remove("on");
+  btn.disabled = true; btn.textContent = "Надсилаємо…";
+  const callMe = ` Або зателефонуйте: <a href="tel:${C.phone}">${C.phoneDisplay}</a>`;
+  if (C.backendUrl) {
+    let res;
+    try {
+      const r = await fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
+        house: h ? h.name : "", checkin: $("#fIn").value, checkout: $("#fOut").value, guests: $("#fG").value,
+        name: $("#fName").value, phone: $("#fPhone").value, message: $("#fMsg").value, website: $("#fWeb").value }) });
+      res = await r.json();
+    } catch (err) { return fail("Не вдалося надіслати заявку — перевірте інтернет і спробуйте ще раз." + callMe); }
+    if (!res.ok) {
+      const M = { busy: "На жаль, ці дати щойно забронювали. Оберіть інші — календар оновлено.", guests: "У цьому будинку менше місць — оберіть більший.",
+        phone: "Перевірте номер телефону.", name: "Вкажіть ім'я.", dates: "Перевірте дати заїзду й виїзду.", house: "Оберіть будинок зі списку." };
+      if (res.error === "busy") loadBusy();
+      return fail((M[res.error] || "Сталася помилка на сервері.") + (M[res.error] ? "" : callMe));
+    }
+    loadBusy();
+  } else if (C.formsubmitEmail) {
+    try { await fetch(`https://formsubmit.co/ajax/${C.formsubmitEmail}`, { method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify({ _subject:"Нова заявка з сайту", message:text }) }); }
+    catch (err) { return fail("Не вдалося надіслати заявку." + callMe); }
+  }
   const n = nightsOf($("#fIn").value, $("#fOut").value).length;
   const rows = [["Будиночок", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ["Ночей", n], ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
   $("#ticket").innerHTML = `
@@ -858,6 +882,14 @@ function renderCal() {
   });
 }
 $("#fHouse").addEventListener("change", renderCal);
+async function loadBusy() {
+  if (!C.backendUrl) return;
+  try {
+    const r = await (await fetch(C.backendUrl + "?action=busy&t=" + Date.now())).json();
+    if (r.ok) { C.houses.forEach(h => h.busy = r.busy[h.name] || []); renderCal(); }
+  } catch (err) {}
+}
+loadBusy();
 $("#fIn").addEventListener("change", renderCal);
 $("#fOut").addEventListener("change", () => { rangeBusy(); renderCal(); });
 $$("[data-house]").forEach(b => b.addEventListener("click", renderCal));

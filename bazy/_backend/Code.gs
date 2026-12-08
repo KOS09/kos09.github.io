@@ -1,0 +1,224 @@
+/**
+ * БАЗА ВІДПОЧИНКУ — бронювання в Google Таблицю (Google Apps Script, веб-застосунок).
+ *
+ * НАЛАШТУВАННЯ (один раз, ~10 хвилин):
+ *  1) Створіть Google Таблицю (напр. «Душа лісу — бронювання»).
+ *  2) Розширення → Apps Script. Видаліть усе, вставте цей файл. Заповніть HOUSES нижче. Збережіть.
+ *  3) Зверху оберіть функцію setup → «Виконати» → дозвольте доступ.
+ *     З'явиться аркуш «Бронювання» з заголовками й випадаючими списками.
+ *  4) Telegram (необов'язково, але дуже зручно):
+ *     @BotFather → /newbot → отримаєте токен. Напишіть своєму боту будь-що.
+ *     Apps Script → ⚙ Налаштування проєкту → Властивості скрипта:
+ *       TG_TOKEN = токен бота
+ *       TG_CHAT  = id чату (запустіть функцію findChatId — id з'явиться в журналі виконання)
+ *     Перевірка: запустіть testTelegram.
+ *  5) Розгорнути → Нове розгортання → ⚙ «Веб-застосунок»:
+ *       Виконувати від імені: Я      Доступ: Усі
+ *     Скопіюйте URL, що закінчується на /exec, і вставте в CONFIG.backendUrl на сайті.
+ *  6) Після ЗМІНИ цього коду: Розгорнути → Керувати розгортаннями → ✏ → Версія: нова → Розгорнути.
+ *     (URL лишається той самий.)
+ *
+ * ЯК ЦЕ ПРАЦЮЄ ДЛЯ ВЛАСНИКА:
+ *  • Заявка з сайту з'являється рядком зі статусом «нова» + приходить у Telegram.
+ *  • Дати заявки одразу зникають з календаря на сайті (щоб ніхто не забронював ті самі ночі).
+ *  • Отримали аванс — оберіть «підтверджено». Відмовились — «скасовано» (дати знову вільні).
+ *  • Бронь з Instagram чи телефону: додайте рядок вручну — Будинок, Заїзд, Виїзд, Статус «підтверджено».
+ *    Закрити дати на ремонт — так само, в «Ім'я» напишіть «Закрито».
+ *  • Дати пишіть у форматі РРРР-ММ-ДД (2026-12-31). Виїзд — день, коли гість їде.
+ *  • Сайт отримує тільки зайняті ночі по будинках — без імен і телефонів.
+ */
+
+/* ---------- НАЛАШТУВАННЯ БАЗИ (має збігатися з CONFIG.houses на сайті) ---------- */
+
+const HOUSES = [
+  // name — точно як на сайті; guests — максимум гостей; ціни за добу
+  { name: 'Лісова тиша',   guests: 2, priceWeek: 6500,  priceWeekend: 7500 },
+  { name: 'Сонячна оселя', guests: 4, priceWeek: 8000,  priceWeekend: 9000 },
+  { name: 'Аромат хвої',   guests: 8, priceWeek: 14000, priceWeekend: 16000 },
+];
+const WEEKEND_DAYS = [5, 6, 0];   // ночі за ціною вихідних: 0=нд, 5=пт, 6=сб
+const BASE_NAME = 'Душа лісу';
+const MAX_NIGHTS = 30;
+const DAYS_AHEAD = 365;           // на скільки днів уперед можна бронювати
+const NOTIFY_EMAIL = '';          // пошта для копії заявок; порожньо = без листів
+
+/* ---------- далі без потреби не чіпати ---------- */
+
+const SHEET_NAME = 'Бронювання';
+const TZ = 'Europe/Kiev';
+const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
+const FREE_STATUSES = ['скасовано'];
+const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело'];
+const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11 };
+
+function setup() {
+  const sh = sheet_();
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#e8efe3');
+  sh.setFrozenRows(1);
+  const rows = Math.max(sh.getMaxRows() - 1, 1);
+  sh.getRange(2, 1, rows, HEADERS.length).setNumberFormat('@'); // текст: дати й «+380…» не перетворюються
+  sh.getRange(2, COL.STATUS + 1, rows, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
+  sh.getRange(2, COL.HOUSE + 1, rows, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(HOUSES.map(h => h.name), true).build());
+  const rules = [
+    ['нова', '#fff4cc'], ['підтверджено', '#d9ead3'], ['скасовано', '#eeeeee'], ['завершено', '#dde7f0'],
+  ].map(([t, c]) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(t).setBackground(c)
+    .setRanges([sh.getRange(2, COL.STATUS + 1, rows, 1)]).build());
+  sh.setConditionalFormatRules(rules);
+  sh.autoResizeColumns(1, HEADERS.length);
+}
+
+/* ---------- API ---------- */
+
+// GET ?action=busy → { ok, busy: { "Назва будинку": ["2026-12-19", ...] } }  (зайняті НОЧІ)
+function doGet(e) {
+  try {
+    return json_({ ok: true, busy: busyByHouse_() });
+  } catch (err) {
+    return json_({ ok: false, error: 'server' });
+  }
+}
+
+// POST (Content-Type: text/plain) тіло JSON: { house, checkin, checkout, guests, name, phone, message, website }
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.website) return json_({ ok: true });                       // honeypot: бот заповнив приховане поле
+
+    const name = String(d.name || '').trim().slice(0, 80);
+    const phone = String(d.phone || '').replace(/[^\d+]/g, '');
+    const digits = phone.replace(/\D/g, '');
+    if (name.length < 2) return json_({ ok: false, error: 'name' });
+    if (!/^380\d{9}$/.test(digits)) return json_({ ok: false, error: 'phone' });
+
+    const checkin = String(d.checkin || ''), checkout = String(d.checkout || '');
+    if (!isDate_(checkin) || !isDate_(checkout) || checkout <= checkin) return json_({ ok: false, error: 'dates' });
+    const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    if (checkin < today || checkin > addDays_(today, DAYS_AHEAD)) return json_({ ok: false, error: 'dates' });
+    const nights = nightsOf_(checkin, checkout);
+    if (nights.length > MAX_NIGHTS) return json_({ ok: false, error: 'dates' });
+
+    const guests = Math.max(1, Math.min(50, parseInt(d.guests, 10) || 1));
+    const house = d.house ? HOUSES.find(h => h.name === d.house) : null;
+    if (d.house && !house) return json_({ ok: false, error: 'house' });
+    if (house && guests > house.guests) return json_({ ok: false, error: 'guests' });
+
+    lock.waitLock(15000);
+    let sum = '';
+    if (house) {
+      const taken = busyByHouse_()[house.name] || [];
+      if (nights.some(n => taken.indexOf(n) !== -1)) return json_({ ok: false, error: 'busy' });
+      sum = nights.reduce((s, n) => s + (WEEKEND_DAYS.indexOf(dow_(n)) !== -1 ? house.priceWeekend : house.priceWeek), 0);
+    }
+    const row = [];
+    row[COL.CREATED] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+    row[COL.STATUS] = 'нова';
+    row[COL.HOUSE] = house ? house.name : '';
+    row[COL.IN] = checkin;
+    row[COL.OUT] = checkout;
+    row[COL.NIGHTS] = String(nights.length);
+    row[COL.GUESTS] = String(guests);
+    row[COL.NAME] = name;
+    row[COL.PHONE] = '+' + digits;
+    row[COL.MSG] = String(d.message || '').trim().slice(0, 500);
+    row[COL.SUM] = sum === '' ? '' : String(sum);
+    row[COL.SOURCE] = 'сайт';
+    sheet_().appendRow(row);
+    SpreadsheetApp.flush();
+    lock.releaseLock();
+
+    notify_(row);
+    return json_({ ok: true, sum: sum });
+  } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: 'server' });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+/* ---------- логіка ---------- */
+
+function busyByHouse_() {
+  const sh = sheet_();
+  const last = sh.getLastRow();
+  const out = {};
+  HOUSES.forEach(h => out[h.name] = []);
+  if (last < 2) return out;
+  const values = sh.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues();
+  const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  values.forEach(r => {
+    const status = String(r[COL.STATUS]).trim().toLowerCase();
+    const h = String(r[COL.HOUSE]).trim();
+    const a = normDate_(r[COL.IN]), b = normDate_(r[COL.OUT]);
+    if (!out[h] || FREE_STATUSES.indexOf(status) !== -1 || !a || !b || b <= a || b < today) return;
+    nightsOf_(a, b).forEach(n => { if (n >= today && out[h].indexOf(n) === -1) out[h].push(n); });
+  });
+  Object.keys(out).forEach(k => out[k].sort());
+  return out;
+}
+
+function notify_(row) {
+  const text = [
+    `🌲 Нова заявка — ${BASE_NAME}`,
+    `🏠 ${row[COL.HOUSE] || 'будинок не обрано'}`,
+    `📅 ${row[COL.IN]} → ${row[COL.OUT]} (${row[COL.NIGHTS]} ноч.)`,
+    `👥 Гостей: ${row[COL.GUESTS]}`,
+    `🙋 ${row[COL.NAME]}`,
+    `📞 ${row[COL.PHONE]}`,
+    row[COL.MSG] ? `💬 ${row[COL.MSG]}` : '',
+    row[COL.SUM] ? `💰 ${Number(row[COL.SUM]).toLocaleString('uk-UA')} грн` : '',
+    '',
+    `Таблиця: ${SpreadsheetApp.getActive().getUrl()}`,
+  ].filter(Boolean).join('\n');
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty('TG_TOKEN'), chat = p.getProperty('TG_CHAT');
+  if (token && chat) {
+    try {
+      UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ chat_id: chat, text: text, disable_web_page_preview: true }),
+      });
+    } catch (e) { console.error(e); }
+  }
+  if (NOTIFY_EMAIL) {
+    try { MailApp.sendEmail(NOTIFY_EMAIL, `Нова заявка — ${BASE_NAME}`, text); } catch (e) { console.error(e); }
+  }
+}
+
+/* ---------- Telegram: допоміжні функції (запускати вручну) ---------- */
+
+function findChatId() {
+  const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
+  if (!token) throw new Error('Спершу додайте TG_TOKEN у Властивості скрипта');
+  const res = JSON.parse(UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/getUpdates`).getContentText());
+  const chats = {};
+  (res.result || []).forEach(u => { const m = u.message || u.channel_post; if (m) chats[m.chat.id] = m.chat.title || m.chat.first_name || m.chat.username; });
+  if (!Object.keys(chats).length) console.log('Повідомлень не знайдено. Напишіть боту будь-що і запустіть ще раз.');
+  Object.keys(chats).forEach(id => console.log(`TG_CHAT = ${id}   (${chats[id]})`));
+}
+
+function testTelegram() {
+  notify_(['', 'нова', HOUSES[0].name, '2026-12-31', '2027-01-02', '2', '2', 'Тест', '+380000000000', 'Перевірка сповіщень', '', 'тест']);
+  console.log('Надіслано. Якщо повідомлення не прийшло — перевірте TG_TOKEN і TG_CHAT.');
+}
+
+/* ---------- утиліти ---------- */
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  return ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+}
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function isDate_(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T12:00:00Z')); }
+function normDate_(v) {
+  const s = String(v).trim();
+  if (isDate_(s)) return s;
+  const m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);           // 31.12.2026 теж приймаємо
+  return m ? `${m[3]}-${('0' + m[2]).slice(-2)}-${('0' + m[1]).slice(-2)}` : '';
+}
+function addDays_(s, n) { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function dow_(s) { return new Date(s + 'T12:00:00Z').getUTCDay(); }
+function nightsOf_(a, b) { const out = []; for (let d = a; d < b; d = addDays_(d, 1)) out.push(d); return out; }
