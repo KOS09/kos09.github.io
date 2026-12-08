@@ -193,10 +193,13 @@ summary:hover .plus{color:var(--text)}
 .gal .ph img{transition:transform .8s var(--ease),filter .5s;filter:grayscale(.25)}
 .gal .ph:hover img{transform:scale(1.04);filter:none}
 @media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
-.lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center}
-.lb.on{display:flex}
-.lb img{max-width:92vw;max-height:84vh;border-radius:var(--r)}
-.lb button{position:absolute;width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:20px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s;touch-action:pan-y}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:92vw;max-height:84vh;border-radius:var(--r);transition:opacity .38s var(--ease),transform .38s var(--ease);will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
+.lb img.go-l{opacity:0;transform:translateX(-40px) scale(.98)}
+.lb img.go-r{opacity:0;transform:translateX(40px) scale(.98)}
+.lb img.start{opacity:0;transform:scale(.96)}
+.lb button{z-index:2;position:absolute;width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:20px}
 .lb .x{top:20px;right:20px}.lb .p{left:20px}.lb .n{right:20px}
 .lb .cnt{position:absolute;bottom:24px;left:50%;transform:translateX(-50%)}
 
@@ -777,7 +780,35 @@ $$("[data-cta]").forEach(el => io2.observe(el));
 
 /* lightbox */
 let li = 0, lbList = C.gallery;
-function openLb(i, list) { if (list) lbList = list; li = (i + lbList.length) % lbList.length; $("#lbImg").src = lbList[li]; $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; $("#lb").classList.add("on"); }
+// smooth photo change: slide out → load next → slide in; neighbours are preloaded
+const lbImgEl = $("#lbImg"); let lbBusy = 0;
+function setCount() { $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; }
+function preload() { [li + 1, li - 1].forEach(k => { const im = new Image(); im.src = lbList[(k + lbList.length) % lbList.length]; }); }
+function showLbImg(dir) {
+  const token = ++lbBusy, src = lbList[li];
+  const outCls = dir > 0 ? "go-l" : dir < 0 ? "go-r" : "start", inCls = dir > 0 ? "go-r" : dir < 0 ? "go-l" : "start";
+  if (reduce) { lbImgEl.src = src; setCount(); preload(); return; }
+  lbImgEl.classList.add(outCls);
+  setTimeout(() => {
+    if (token !== lbBusy) return;
+    const done = () => { if (token !== lbBusy) return; lbImgEl.classList.remove("go-l","go-r","start"); lbImgEl.classList.add(inCls); void lbImgEl.offsetWidth; lbImgEl.classList.remove(inCls); };
+    lbImgEl.onload = done; lbImgEl.onerror = done; lbImgEl.src = src; setCount();
+    if (lbImgEl.complete) done();
+    preload();
+  }, dir === 0 ? 0 : 200);
+}
+function openLb(i, list) {
+  const wasOpen = $("#lb").classList.contains("on");
+  const dir = !wasOpen ? 0 : (list ? 0 : (i > li || (li === lbList.length - 1 && i === lbList.length) ? 1 : -1));
+  if (list) lbList = list;
+  li = (i + lbList.length) % lbList.length;
+  $("#lb").classList.add("on");
+  showLbImg(dir);
+}
+// swipe on phones
+let tx = null;
+$("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("#lb").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 45) openLb(li + (dx < 0 ? 1 : -1)); }, { passive: true });
 $$("[data-photos]").forEach(el => { const h = C.houses[el.dataset.photos]; if (h.photos && h.photos.length) el.onclick = () => openLb(0, [h.img, ...h.photos]); });
 const closeLb = () => $("#lb").classList.remove("on");
 $("#lbX").onclick = closeLb;
