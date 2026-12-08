@@ -193,7 +193,7 @@ function notify_(row, buttons) {
     try {
       const res = tg_('sendMessage', Object.assign({ chat_id: chat, text: text, disable_web_page_preview: true },
         buttons === false || !row[COL.ID] ? {} : { reply_markup: keyboard_(row[COL.ID], 'нова') }));
-      if (res.ok) sent.push([chat, res.result.message_id]);
+      if (res.ok && res.result) sent.push([chat, res.result.message_id]);
       else console.error(chat + ': ' + res.description);
     } catch (e) { console.error(e); }
   });
