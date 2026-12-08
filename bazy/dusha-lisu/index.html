@@ -148,6 +148,9 @@ nav a:hover{color:var(--text)}
 .house{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease-h),border-color .3s}
 .house:hover{transform:translateY(-2px);border-color:#3a3a3a}
 .house .ph{aspect-ratio:4/3}
+.house .ph.has{cursor:zoom-in}
+.pcount{position:absolute;right:14px;bottom:14px;z-index:2;font-size:11px;font-weight:700;letter-spacing:var(--track);text-transform:uppercase;background:rgba(10,10,10,.75);backdrop-filter:blur(6px);border:1px solid var(--line);padding:6px 10px;border-radius:4px}
+.h-acts{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
 .house .ph img{transition:transform .8s var(--ease)}.house:hover .ph img{transform:scale(1.04)}
 .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:700;letter-spacing:var(--track);text-transform:uppercase;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:4px}
 .house-b{padding:24px;display:flex;flex-direction:column;flex:1}
@@ -483,13 +486,14 @@ const CONFIG = {
   tagline: "Тиша, сосни і гарячий чан",
   subline: "Будинки в лісі з власним чаном",
   location: "Тернопільщина",
-  heroImg: "img/hero.jpg",
+  heroImg: "img/aromat-yard.jpg",
+  heroPos: "center 80%",               // яку частину фото показувати на першому екрані
   closing: "Сосни, чан і тиша вже чекають. Залишилось обрати дати.",
 
   about: {
     title: "Простір гармонії та спокою",
     text: "«Душа лісу» — три сучасні будинки серед соснового лісу за 17 км від Тернополя. Біля кожного — власний чан і зона барбекю, а після прогулянки лісом можна погрітися в сауні з панорамним вікном. Приїжджайте вдвох, сім'єю чи компанією — і з улюбленцем теж.",
-    img: "img/sauna3.jpg",
+    img: "img/sauna-real.jpg",
     features: ["Сосновий ліс", "Чан біля кожного будинку", "Зона BBQ", "Сауна з тропічним душем", "Pet-friendly", "Вогнище й дрова"],
     stats: [["3","будинки"],["2–8","гостей"],["17 км","від Тернополя"]]
   },
@@ -529,6 +533,7 @@ const CONFIG = {
       amenities:["Чан","Альтанка","Вогнище","Камін","Зона BBQ"],
       includes:"проживання, чан, альтанка, зона барбекю, зона вогнища, дрова",
       priceWeek:14000, priceWeekend:16000, img:"img/aromat.jpg",
+      photos:["img/aromat-yard.jpg","img/aromat-bedroom.jpg","img/aromat-stove.jpg","img/aromat-wardrobe.jpg","img/aromat-bath.jpg","img/aromat-wc.jpg"],
       busy:["2026-12-02","2026-12-04","2026-12-12","2026-12-14","2026-12-24","2026-12-25","2026-12-28","2026-12-30","2026-12-31"] }
   ],
 
@@ -539,7 +544,7 @@ const CONFIG = {
     { name:"Альтанка та вогнище", note:"будинок «Аромат хвої»", price:"включено", desc:"Альтанка, зона вогнища та дрова для компанії." }
   ],
 
-  gallery: ["img/hero.jpg","img/soniachna.jpg","img/sauna1.jpg","img/lisova.jpg","img/aromat.jpg","img/sauna3.jpg","img/sauna2.jpg"],
+  gallery: ["img/aromat-yard.jpg","img/swings.jpg","img/sauna-real.jpg","img/soniachna.jpg","img/aromat-bedroom.jpg","img/lisova.jpg","img/aromat-stove.jpg","img/hero.jpg","img/aromat.jpg","img/sauna1.jpg"],
 
   rules: [
     ["Заїзд / виїзд","Заїзд після 15:00, виїзд до 11:00."],
@@ -600,7 +605,7 @@ if (C.show.intro && !reduce && !sessionStorage.getItem("intro")) {
 /* content */
 $("#wm").textContent = C.name;
 $("#badge span").textContent = C.badge;
-$("#heroImg").src = C.heroImg; $("#heroImg").onerror = function(){ this.remove(); };
+$("#heroImg").src = C.heroImg; $("#heroImg").style.objectPosition = C.heroPos || "center"; $("#heroImg").onerror = function(){ this.remove(); };
 $("#h1").textContent = C.tagline; $("#h1").dataset.mask = "";
 $("#sub").textContent = `${C.subline} · ${C.location}`;
 ["#heroCall","#mCall"].forEach(s => $(s).href = "tel:" + C.phone);
@@ -617,7 +622,7 @@ $("#housesNote").textContent = C.housesNote || "";
 const PL = C.priceLabels || ["Будні / доба", "Вихідні / доба"];
 $("#housesList").innerHTML = C.houses.map((h, i) => `
   <article class="house rv">
-    <div class="ph">${h.tag ? `<span class="tag">${h.tag}</span>` : ""}${img(h.img, h.name)}</div>
+    <div class="ph${h.photos && h.photos.length ? " has" : ""}" data-photos="${i}">${h.tag ? `<span class="tag">${h.tag}</span>` : ""}${img(h.img, h.name)}${h.photos && h.photos.length ? `<span class="pcount">${h.photos.length + 1} фото</span>` : ""}</div>
     <div class="house-b">
       <h3>${h.name}</h3>
       <div class="meta label"><span>До ${h.guests} ${plural(h.guests,"гостя","гостей","гостей")}</span>${h.area ? `<span>${h.area}</span>` : ""}${h.rooms ? `<span>${h.rooms}</span>` : ""}</div>
@@ -625,7 +630,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
       <div class="prices"><div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div></div>
-      <button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>
+      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}</div>
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
@@ -638,7 +643,7 @@ else $("#services").classList.add("hide");
 
 if (C.show.gallery) {
   $("#gal").innerHTML = C.gallery.map((g, i) => `<div class="ph rv" data-i="${i}">${img(g, "Фото " + (i+1))}</div>`).join("");
-  $$("#gal .ph").forEach(p => p.onclick = () => openLb(+p.dataset.i));
+  $$("#gal .ph").forEach(p => p.onclick = () => openLb(+p.dataset.i, C.gallery));
 } else $("#gallery").classList.add("hide");
 if (C.instagram) $("#igLink").href = "https://instagram.com/" + C.instagram; else $("#igLink").classList.add("hide");
 
@@ -735,8 +740,9 @@ const io2 = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? 
 $$("[data-cta]").forEach(el => io2.observe(el));
 
 /* lightbox */
-let li = 0;
-function openLb(i) { li = (i + C.gallery.length) % C.gallery.length; $("#lbImg").src = C.gallery[li]; $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(C.gallery.length).padStart(2,"0")}`; $("#lb").classList.add("on"); }
+let li = 0, lbList = C.gallery;
+function openLb(i, list) { if (list) lbList = list; li = (i + lbList.length) % lbList.length; $("#lbImg").src = lbList[li]; $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; $("#lb").classList.add("on"); }
+$$("[data-photos]").forEach(el => { const h = C.houses[el.dataset.photos]; if (h.photos && h.photos.length) el.onclick = () => openLb(0, [h.img, ...h.photos]); });
 const closeLb = () => $("#lb").classList.remove("on");
 $("#lbX").onclick = closeLb;
 $("#lbP").onclick = e => { e.stopPropagation(); openLb(li - 1); };

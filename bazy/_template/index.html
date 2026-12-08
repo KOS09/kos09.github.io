@@ -148,6 +148,9 @@ nav a:hover{color:var(--text)}
 .house{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease-h),border-color .3s}
 .house:hover{transform:translateY(-2px);border-color:#3a3a3a}
 .house .ph{aspect-ratio:4/3}
+.house .ph.has{cursor:zoom-in}
+.pcount{position:absolute;right:14px;bottom:14px;z-index:2;font-size:11px;font-weight:700;letter-spacing:var(--track);text-transform:uppercase;background:rgba(10,10,10,.75);backdrop-filter:blur(6px);border:1px solid var(--line);padding:6px 10px;border-radius:4px}
+.h-acts{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
 .house .ph img{transition:transform .8s var(--ease)}.house:hover .ph img{transform:scale(1.04)}
 .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:700;letter-spacing:var(--track);text-transform:uppercase;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:4px}
 .house-b{padding:24px;display:flex;flex-direction:column;flex:1}
@@ -480,6 +483,7 @@ const CONFIG = {
   name: "Сосновий Берег",
   accent: "#6B7F5E",
   badge: "Приймаємо бронювання на сезон",
+  heroPos: "center",                // яку частину фото показувати: "center 80%" — нижче
   tagline: "Тиша, ліс і річка за 25 хвилин від міста",
   subline: "6 будиночків · чан · власний пляж",
   location: "с. Тетерівка, Житомирська обл.",
@@ -516,7 +520,8 @@ const CONFIG = {
       desc:"Будиночок для пари з панорамним вікном на річку та власною терасою.",
       amenities:["Двоспальне ліжко","Кухня","Душ","Кондиціонер","Мангал"],
       priceWeek:1800, priceWeekend:2400,
-      busy:["2026-12-19","2026-12-31"],   // зайняті ночі (YYYY-MM-DD) — показуються в календарі
+      busy:["2026-12-19","2026-12-31"],
+      photos:[],                          // додаткові фото будинку (спальня, ванна…) — відкриваються каруселлю   // зайняті ночі (YYYY-MM-DD) — показуються в календарі
       img:"https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=900&q=75&auto=format" },
     { name:"Лісовий", tag:"Хіт", guests:5, area:"60 м²", rooms:"2 спальні",
       desc:"Дві спальні, вітальня з каміном і велика тераса з видом на ліс.",
@@ -613,7 +618,7 @@ if (C.show.intro && !reduce && !sessionStorage.getItem("intro")) {
 /* content */
 $("#wm").textContent = C.name;
 $("#badge span").textContent = C.badge;
-$("#heroImg").src = C.heroImg; $("#heroImg").onerror = function(){ this.remove(); };
+$("#heroImg").src = C.heroImg; $("#heroImg").style.objectPosition = C.heroPos || "center"; $("#heroImg").onerror = function(){ this.remove(); };
 $("#h1").textContent = C.tagline; $("#h1").dataset.mask = "";
 $("#sub").textContent = `${C.subline} · ${C.location}`;
 ["#heroCall","#mCall"].forEach(s => $(s).href = "tel:" + C.phone);
@@ -630,7 +635,7 @@ $("#housesNote").textContent = C.housesNote || "";
 const PL = C.priceLabels || ["Будні / доба", "Вихідні / доба"];
 $("#housesList").innerHTML = C.houses.map((h, i) => `
   <article class="house rv">
-    <div class="ph">${h.tag ? `<span class="tag">${h.tag}</span>` : ""}${img(h.img, h.name)}</div>
+    <div class="ph${h.photos && h.photos.length ? " has" : ""}" data-photos="${i}">${h.tag ? `<span class="tag">${h.tag}</span>` : ""}${img(h.img, h.name)}${h.photos && h.photos.length ? `<span class="pcount">${h.photos.length + 1} фото</span>` : ""}</div>
     <div class="house-b">
       <h3>${h.name}</h3>
       <div class="meta label"><span>До ${h.guests} ${plural(h.guests,"гостя","гостей","гостей")}</span>${h.area ? `<span>${h.area}</span>` : ""}${h.rooms ? `<span>${h.rooms}</span>` : ""}</div>
@@ -638,7 +643,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
       <div class="prices"><div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div></div>
-      <button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>
+      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}</div>
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
@@ -651,7 +656,7 @@ else $("#services").classList.add("hide");
 
 if (C.show.gallery) {
   $("#gal").innerHTML = C.gallery.map((g, i) => `<div class="ph rv" data-i="${i}">${img(g, "Фото " + (i+1))}</div>`).join("");
-  $$("#gal .ph").forEach(p => p.onclick = () => openLb(+p.dataset.i));
+  $$("#gal .ph").forEach(p => p.onclick = () => openLb(+p.dataset.i, C.gallery));
 } else $("#gallery").classList.add("hide");
 if (C.instagram) $("#igLink").href = "https://instagram.com/" + C.instagram; else $("#igLink").classList.add("hide");
 
@@ -748,8 +753,9 @@ const io2 = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? 
 $$("[data-cta]").forEach(el => io2.observe(el));
 
 /* lightbox */
-let li = 0;
-function openLb(i) { li = (i + C.gallery.length) % C.gallery.length; $("#lbImg").src = C.gallery[li]; $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(C.gallery.length).padStart(2,"0")}`; $("#lb").classList.add("on"); }
+let li = 0, lbList = C.gallery;
+function openLb(i, list) { if (list) lbList = list; li = (i + lbList.length) % lbList.length; $("#lbImg").src = lbList[li]; $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; $("#lb").classList.add("on"); }
+$$("[data-photos]").forEach(el => { const h = C.houses[el.dataset.photos]; if (h.photos && h.photos.length) el.onclick = () => openLb(0, [h.img, ...h.photos]); });
 const closeLb = () => $("#lb").classList.remove("on");
 $("#lbX").onclick = closeLb;
 $("#lbP").onclick = e => { e.stopPropagation(); openLb(li - 1); };
