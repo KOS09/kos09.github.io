@@ -15,6 +15,8 @@
  *  5) Розгорнути → Нове розгортання → ⚙ «Веб-застосунок»:
  *       Виконувати від імені: Я      Доступ: Усі
  *     Скопіюйте URL, що закінчується на /exec, і вставте в CONFIG.backendUrl на сайті.
+ *  КІЛЬКА ЧАТІВ: у TG_CHAT впишіть id через кому, напр. 123456789, -1001234567890 — заявка прийде в усі,
+ *     а натискання кнопки оновить повідомлення скрізь.
  *  ГРУПА: додайте бота в групу й напишіть там /id@назва_бота — бот відповість id групи (працює, коли кнопки ввімкнені).
  *     Вставте його в TG_CHAT (з мінусом) — і заявки підуть у групу.
  *  5б) Кнопки «Підтвердити / Скасувати» в Telegram (після кроку 5):
@@ -55,8 +57,8 @@ const SHEET_NAME = 'Бронювання';
 const TZ = 'Europe/Kiev';
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const FREE_STATUSES = ['скасовано'];
-const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело', 'ID'];
-const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11, ID: 12 };
+const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело', 'ID', 'Telegram'];
+const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11, ID: 12, TG: 13 };
 
 function setup() {
   const sh = sheet_();
@@ -134,11 +136,14 @@ function doPost(e) {
     row[COL.SUM] = sum === '' ? '' : String(sum);
     row[COL.SOURCE] = 'сайт';
     row[COL.ID] = Utilities.getUuid().slice(0, 8);
-    sheet_().appendRow(row);
+    const sh = sheet_();
+    sh.appendRow(row);
+    const rowNum = sh.getLastRow();
     SpreadsheetApp.flush();
     lock.releaseLock();
 
-    notify_(row);
+    const sent = notify_(row);
+    if (sent.length) sh.getRange(rowNum, COL.TG + 1).setValue(JSON.stringify(sent));
     return json_({ ok: true, sum: sum });
   } catch (err) {
     console.error(err);
@@ -182,20 +187,25 @@ function notify_(row, buttons) {
     '',
     `Таблиця: ${SpreadsheetApp.getActive().getUrl()}`,
   ].filter(Boolean).join('\n');
-  const p = PropertiesService.getScriptProperties();
-  const token = p.getProperty('TG_TOKEN'), chat = p.getProperty('TG_CHAT');
-  if (token && chat) {
+  const sent = [];
+  const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
+  if (token) chats_().forEach(chat => {
     try {
-      UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        payload: JSON.stringify(Object.assign({ chat_id: chat, text: text, disable_web_page_preview: true },
-          buttons === false || !row[COL.ID] ? {} : { reply_markup: keyboard_(row[COL.ID], 'нова') })),
-      });
+      const res = tg_('sendMessage', Object.assign({ chat_id: chat, text: text, disable_web_page_preview: true },
+        buttons === false || !row[COL.ID] ? {} : { reply_markup: keyboard_(row[COL.ID], 'нова') }));
+      if (res.ok) sent.push([chat, res.result.message_id]);
+      else console.error(chat + ': ' + res.description);
     } catch (e) { console.error(e); }
-  }
+  });
   if (NOTIFY_EMAIL) {
     try { MailApp.sendEmail(NOTIFY_EMAIL, `Нова заявка — ${BASE_NAME}`, text); } catch (e) { console.error(e); }
   }
+  return sent;
+}
+
+// TG_CHAT може містити кілька чатів через кому: 123456789, -1001234567890
+function chats_() {
+  return String(PropertiesService.getScriptProperties().getProperty('TG_CHAT') || '').split(',').map(x => x.trim()).filter(Boolean);
 }
 
 /* ---------- Telegram: допоміжні функції (запускати вручну) ---------- */
@@ -229,13 +239,13 @@ function handleTelegram_(e) {
   }
   const cb = upd.callback_query;
   if (!cb || !cb.message) return;
-  if (String(cb.message.chat.id) !== String(p.getProperty('TG_CHAT'))) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
+  if (chats_().indexOf(String(cb.message.chat.id)) === -1) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
   const [action, id] = String(cb.data || '').split(':');
   const status = action === 'ok' ? 'підтверджено' : action === 'no' ? 'скасовано' : '';
   if (!status || !id) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
 
   const lock = LockService.getScriptLock();
-  let found = false;
+  let found = false, targets = [];
   try {
     lock.waitLock(15000);
     const sh = sheet_(), last = sh.getLastRow();
@@ -243,6 +253,7 @@ function handleTelegram_(e) {
       const ids = sh.getRange(2, COL.ID + 1, last - 1, 1).getDisplayValues();
       for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) {
         sh.getRange(i + 2, COL.STATUS + 1).setValue(status);
+        try { targets = JSON.parse(sh.getRange(i + 2, COL.TG + 1).getDisplayValue() || '[]'); } catch (err) {}
         found = true; break;
       }
     }
@@ -254,8 +265,10 @@ function handleTelegram_(e) {
   const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО' : '❌ СКАСОВАНО — дати знову вільні на сайті';
   const time = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
   const base = String(cb.message.text || '').split('\n\n—')[0];
-  tg_('editMessageText', { chat_id: cb.message.chat.id, message_id: cb.message.message_id, disable_web_page_preview: true,
-    text: `${base}\n\n— ${mark} (${who}, ${time})`, reply_markup: keyboard_(id, status) });
+  // оновлюємо це повідомлення в усіх чатах (особистий + група)
+  if (!targets.some(t => String(t[0]) === String(cb.message.chat.id) && t[1] === cb.message.message_id)) targets.push([cb.message.chat.id, cb.message.message_id]);
+  targets.forEach(([chat, mid]) => tg_('editMessageText', { chat_id: chat, message_id: mid, disable_web_page_preview: true,
+    text: `${base}\n\n— ${mark} (${who}, ${time})`, reply_markup: keyboard_(id, status) }));
   tg_('answerCallbackQuery', { callback_query_id: cb.id, text: status === 'підтверджено' ? 'Підтверджено ✅' : 'Скасовано ❌' });
 }
 
