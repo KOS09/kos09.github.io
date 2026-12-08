@@ -15,6 +15,8 @@
  *  5) Розгорнути → Нове розгортання → ⚙ «Веб-застосунок»:
  *       Виконувати від імені: Я      Доступ: Усі
  *     Скопіюйте URL, що закінчується на /exec, і вставте в CONFIG.backendUrl на сайті.
+ *  ГРУПА: додайте бота в групу й напишіть там /id@назва_бота — бот відповість id групи (працює, коли кнопки ввімкнені).
+ *     Вставте його в TG_CHAT (з мінусом) — і заявки підуть у групу.
  *  5б) Кнопки «Підтвердити / Скасувати» в Telegram (після кроку 5):
  *     запустіть функцію setupTelegramButtons — вона підключить бота до скрипта.
  *     Після цього findChatId більше не працює (це нормально); щоб змінити чат, спершу запустіть
@@ -219,6 +221,12 @@ function handleTelegram_(e) {
   const p = PropertiesService.getScriptProperties();
   if (e.parameter.tg !== p.getProperty('TG_SECRET')) return;
   let upd; try { upd = JSON.parse(e.postData.contents); } catch (err) { return; }
+  // команда /id — бот відповідає id цього чату (щоб підключити групу без findChatId)
+  const msg = upd.message;
+  if (msg && msg.text && /^\/(id|start)(@\w+)?\b/i.test(msg.text)) {
+    tg_('sendMessage', { chat_id: msg.chat.id, text: `ID цього чату: ${msg.chat.id}\nВставте його у Властивості скрипта як TG_CHAT.` });
+    return;
+  }
   const cb = upd.callback_query;
   if (!cb || !cb.message) return;
   if (String(cb.message.chat.id) !== String(p.getProperty('TG_CHAT'))) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
@@ -259,7 +267,7 @@ function setupTelegramButtons() {
   if (!url || !/\/exec$/.test(url)) throw new Error('Не знайдено URL /exec. Додайте властивість WEB_URL = URL веб-застосунку (закінчується на /exec)');
   let secret = p.getProperty('TG_SECRET');
   if (!secret) { secret = Utilities.getUuid().replace(/-/g, ''); p.setProperty('TG_SECRET', secret); }
-  const res = tg_('setWebhook', { url: `${url}?tg=${secret}`, allowed_updates: ['callback_query'], drop_pending_updates: true });
+  const res = tg_('setWebhook', { url: `${url}?tg=${secret}`, allowed_updates: ['callback_query', 'message'], drop_pending_updates: true });
   console.log(res.ok ? 'Готово: кнопки під заявками працюють.' : 'Помилка: ' + JSON.stringify(res));
   setup();   // додає стовпчик ID, якщо таблицю створено старою версією
 }
@@ -271,7 +279,8 @@ function removeTelegramButtons() {
 function findChatId() {
   const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
   if (!token) throw new Error('Спершу додайте TG_TOKEN у Властивості скрипта');
-  const res = JSON.parse(UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/getUpdates`).getContentText());
+  const res = JSON.parse(UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/getUpdates`, { muteHttpExceptions: true }).getContentText());
+  if (!res.ok) { console.log('Telegram відповів помилкою: ' + res.description + (res.error_code === 409 ? '\nКнопки ще ввімкнені — напишіть у чаті /id, бот сам відповість id.' : '')); return; }
   const chats = {};
   (res.result || []).forEach(u => { const m = u.message || u.channel_post; if (m) chats[m.chat.id] = m.chat.title || m.chat.first_name || m.chat.username; });
   if (!Object.keys(chats).length) console.log('Повідомлень не знайдено. Напишіть боту будь-що і запустіть ще раз.');
