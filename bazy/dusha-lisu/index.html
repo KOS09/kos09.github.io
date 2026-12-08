@@ -84,7 +84,9 @@ main{counter-reset:sec}
 header{position:fixed;inset:0 0 auto;z-index:50;height:72px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.sc{background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-color:var(--line)}
 .hdr{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.wm{font-weight:800;font-size:15px;letter-spacing:var(--wordmark);text-transform:uppercase;white-space:nowrap}
+.wm img{width:28px;height:28px;border-radius:50%;opacity:.9}
+.flogo{width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:8px;opacity:.75}
+.wm{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:var(--wordmark);text-transform:uppercase;white-space:nowrap}
 nav ul{display:flex;gap:28px;list-style:none}
 nav a{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:var(--track);color:var(--concrete);transition:color .3s}
 nav a:hover{color:var(--text)}
@@ -482,6 +484,8 @@ footer a:hover{color:var(--text)}
 const CONFIG = {
   name: "Душа лісу",
   accent: "#7A8F5F",
+  logo: "img/logo.png",              // кругле лого: шапка, футер, іконка вкладки
+  favicon: "img/favicon.png",
   badge: "17 км від Тернополя",
   tagline: "Тиша, сосни і гарячий чан",
   subline: "Будинки в лісі з власним чаном",
@@ -606,6 +610,10 @@ if (C.show.intro && !reduce && !sessionStorage.getItem("intro")) {
 
 /* content */
 $("#wm").textContent = C.name;
+if (C.logo) {
+  $("#wm").insertAdjacentHTML("afterbegin", `<img src="${C.logo}" alt="" onerror="this.remove()">`);
+  $("link[rel=icon]").href = C.favicon || C.logo;
+}
 $("#badge span").textContent = C.badge;
 $("#heroImg").src = C.heroImg; $("#heroImg").style.objectPosition = C.heroPos || "center"; $("#heroImg").onerror = function(){ this.remove(); };
 $("#h1").textContent = C.tagline; $("#h1").dataset.mask = "";
@@ -690,6 +698,7 @@ function fitStencil() {
 }
 document.fonts && document.fonts.ready.then(() => { fitStencil(); onScroll(); });
 $("#copy").textContent = `© ${new Date().getFullYear()} ${C.name} · ${C.location}`;
+if (C.logo) $("#copy").insertAdjacentHTML("afterbegin", `<img class="flogo" src="${C.logo}" alt="" onerror="this.remove()">`);
 $$(".privacy").forEach(a => a.onclick = e => { e.preventDefault(); alert("Ім'я та телефон використовуються лише для підтвердження бронювання і не передаються третім особам."); });
 
 /* masked words for titles */
