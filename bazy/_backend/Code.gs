@@ -15,13 +15,18 @@
  *  5) Розгорнути → Нове розгортання → ⚙ «Веб-застосунок»:
  *       Виконувати від імені: Я      Доступ: Усі
  *     Скопіюйте URL, що закінчується на /exec, і вставте в CONFIG.backendUrl на сайті.
+ *  5б) Кнопки «Підтвердити / Скасувати» в Telegram (після кроку 5):
+ *     запустіть функцію setupTelegramButtons — вона підключить бота до скрипта.
+ *     Після цього findChatId більше не працює (це нормально); щоб змінити чат, спершу запустіть
+ *     removeTelegramButtons, потім findChatId, потім знову setupTelegramButtons.
  *  6) Після ЗМІНИ цього коду: Розгорнути → Керувати розгортаннями → ✏ → Версія: нова → Розгорнути.
  *     (URL лишається той самий.)
  *
  * ЯК ЦЕ ПРАЦЮЄ ДЛЯ ВЛАСНИКА:
  *  • Заявка з сайту з'являється рядком зі статусом «нова» + приходить у Telegram.
  *  • Дати заявки одразу зникають з календаря на сайті (щоб ніхто не забронював ті самі ночі).
- *  • Отримали аванс — оберіть «підтверджено». Відмовились — «скасовано» (дати знову вільні).
+ *  • Отримали аванс — натисніть «✅ Підтвердити» під заявкою в Telegram (або оберіть «підтверджено» в таблиці).
+ *    Відмовились — «❌ Скасувати» (дати знову вільні). Для підтверджених броней є кнопка «Скасувати бронь».
  *  • Бронь з Instagram чи телефону: додайте рядок вручну — Будинок, Заїзд, Виїзд, Статус «підтверджено».
  *    Закрити дати на ремонт — так само, в «Ім'я» напишіть «Закрито».
  *  • Дати пишіть у форматі РРРР-ММ-ДД (2026-12-31). Виїзд — день, коли гість їде.
@@ -48,8 +53,8 @@ const SHEET_NAME = 'Бронювання';
 const TZ = 'Europe/Kiev';
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const FREE_STATUSES = ['скасовано'];
-const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело'];
-const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11 };
+const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело', 'ID'];
+const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11, ID: 12 };
 
 function setup() {
   const sh = sheet_();
@@ -82,6 +87,7 @@ function doGet(e) {
 
 // POST (Content-Type: text/plain) тіло JSON: { house, checkin, checkout, guests, name, phone, message, website }
 function doPost(e) {
+  if (e && e.parameter && e.parameter.tg) return handleTelegram_(e);   // натискання кнопок у Telegram
   const lock = LockService.getScriptLock();
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -125,6 +131,7 @@ function doPost(e) {
     row[COL.MSG] = String(d.message || '').trim().slice(0, 500);
     row[COL.SUM] = sum === '' ? '' : String(sum);
     row[COL.SOURCE] = 'сайт';
+    row[COL.ID] = Utilities.getUuid().slice(0, 8);
     sheet_().appendRow(row);
     SpreadsheetApp.flush();
     lock.releaseLock();
@@ -160,7 +167,7 @@ function busyByHouse_() {
   return out;
 }
 
-function notify_(row) {
+function notify_(row, buttons) {
   const text = [
     `🌲 Нова заявка — ${BASE_NAME}`,
     `🏠 ${row[COL.HOUSE] || 'будинок не обрано'}`,
@@ -179,7 +186,8 @@ function notify_(row) {
     try {
       UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        payload: JSON.stringify({ chat_id: chat, text: text, disable_web_page_preview: true }),
+        payload: JSON.stringify(Object.assign({ chat_id: chat, text: text, disable_web_page_preview: true },
+          buttons === false || !row[COL.ID] ? {} : { reply_markup: keyboard_(row[COL.ID], 'нова') })),
       });
     } catch (e) { console.error(e); }
   }
@@ -189,6 +197,76 @@ function notify_(row) {
 }
 
 /* ---------- Telegram: допоміжні функції (запускати вручну) ---------- */
+
+/* ---------- кнопки в Telegram ---------- */
+
+function keyboard_(id, status) {
+  if (status === 'нова') return { inline_keyboard: [[
+    { text: '✅ Підтвердити', callback_data: 'ok:' + id }, { text: '❌ Скасувати', callback_data: 'no:' + id }]] };
+  if (status === 'підтверджено') return { inline_keyboard: [[{ text: '❌ Скасувати бронь', callback_data: 'no:' + id }]] };
+  return { inline_keyboard: [] };
+}
+
+function tg_(method, payload) {
+  const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
+  return JSON.parse(UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(payload),
+  }).getContentText());
+}
+
+// Telegram надсилає сюди натискання кнопок. Нічого не повертаємо: так Google відповідає 200 і Telegram не повторює запит.
+function handleTelegram_(e) {
+  const p = PropertiesService.getScriptProperties();
+  if (e.parameter.tg !== p.getProperty('TG_SECRET')) return;
+  let upd; try { upd = JSON.parse(e.postData.contents); } catch (err) { return; }
+  const cb = upd.callback_query;
+  if (!cb || !cb.message) return;
+  if (String(cb.message.chat.id) !== String(p.getProperty('TG_CHAT'))) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
+  const [action, id] = String(cb.data || '').split(':');
+  const status = action === 'ok' ? 'підтверджено' : action === 'no' ? 'скасовано' : '';
+  if (!status || !id) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
+
+  const lock = LockService.getScriptLock();
+  let found = false;
+  try {
+    lock.waitLock(15000);
+    const sh = sheet_(), last = sh.getLastRow();
+    if (last >= 2) {
+      const ids = sh.getRange(2, COL.ID + 1, last - 1, 1).getDisplayValues();
+      for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) {
+        sh.getRange(i + 2, COL.STATUS + 1).setValue(status);
+        found = true; break;
+      }
+    }
+    SpreadsheetApp.flush();
+  } finally { try { lock.releaseLock(); } catch (err) {} }
+
+  if (!found) { tg_('answerCallbackQuery', { callback_query_id: cb.id, text: 'Заявку не знайдено в таблиці', show_alert: true }); return; }
+  const who = cb.from.first_name || cb.from.username || '';
+  const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО' : '❌ СКАСОВАНО — дати знову вільні на сайті';
+  const time = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
+  const base = String(cb.message.text || '').split('\n\n—')[0];
+  tg_('editMessageText', { chat_id: cb.message.chat.id, message_id: cb.message.message_id, disable_web_page_preview: true,
+    text: `${base}\n\n— ${mark} (${who}, ${time})`, reply_markup: keyboard_(id, status) });
+  tg_('answerCallbackQuery', { callback_query_id: cb.id, text: status === 'підтверджено' ? 'Підтверджено ✅' : 'Скасовано ❌' });
+}
+
+// Запустіть один раз після розгортання веб-застосунку (крок 5б).
+function setupTelegramButtons() {
+  const p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('TG_TOKEN')) throw new Error('Спершу додайте TG_TOKEN');
+  const url = p.getProperty('WEB_URL') || ScriptApp.getService().getUrl();
+  if (!url || !/\/exec$/.test(url)) throw new Error('Не знайдено URL /exec. Додайте властивість WEB_URL = URL веб-застосунку (закінчується на /exec)');
+  let secret = p.getProperty('TG_SECRET');
+  if (!secret) { secret = Utilities.getUuid().replace(/-/g, ''); p.setProperty('TG_SECRET', secret); }
+  const res = tg_('setWebhook', { url: `${url}?tg=${secret}`, allowed_updates: ['callback_query'], drop_pending_updates: true });
+  console.log(res.ok ? 'Готово: кнопки під заявками працюють.' : 'Помилка: ' + JSON.stringify(res));
+  setup();   // додає стовпчик ID, якщо таблицю створено старою версією
+}
+
+function removeTelegramButtons() {
+  console.log(JSON.stringify(tg_('deleteWebhook', {})));
+}
 
 function findChatId() {
   const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
@@ -201,7 +279,7 @@ function findChatId() {
 }
 
 function testTelegram() {
-  notify_(['', 'нова', HOUSES[0].name, '2026-12-31', '2027-01-02', '2', '2', 'Тест', '+380000000000', 'Перевірка сповіщень', '', 'тест']);
+  notify_(['', 'нова', HOUSES[0].name, '2026-12-31', '2027-01-02', '2', '2', 'Тест', '+380000000000', 'Перевірка сповіщень', '', 'тест'], false);
   console.log('Надіслано. Якщо повідомлення не прийшло — перевірте TG_TOKEN і TG_CHAT.');
 }
 
