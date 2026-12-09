@@ -207,6 +207,7 @@ summary:hover .plus{color:var(--text)}
 .lb img.go-l{opacity:0;transform:translateX(-40px) scale(.98)}
 .lb img.go-r{opacity:0;transform:translateX(40px) scale(.98)}
 .lb img.start{opacity:0;transform:scale(.96)}
+.lb video{max-width:92vw;max-height:84vh;border-radius:var(--r);background:#000}
 .lb button{z-index:2;position:absolute;width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:20px}
 .lb .x{top:20px;right:20px}.lb .p{left:20px}.lb .n{right:20px}
 .lb .cnt{position:absolute;bottom:24px;left:50%;transform:translateX(-50%)}
@@ -501,7 +502,7 @@ footer a:hover{color:var(--text)}
 <footer><div class="wrap"><span id="copy"></span><a href="#" class="privacy">Політика конфіденційності</a></div></footer>
 
 <div class="mbar" id="mbar"><a href="#booking" class="btn btn-primary" id="mBook">Забронювати</a><a class="btn btn-ghost" id="mCall">Подзвонити</a></div>
-<div class="lb" id="lb"><button class="x" id="lbX" aria-label="Закрити">×</button><button class="p" id="lbP" aria-label="Назад">←</button><img id="lbImg" alt=""><button class="n" id="lbN" aria-label="Далі">→</button><span class="cnt label" id="lbC"></span></div>
+<div class="lb" id="lb"><button class="x" id="lbX" aria-label="Закрити">×</button><button class="p" id="lbP" aria-label="Назад">←</button><img id="lbImg" alt=""><video id="lbVid" class="hide" controls playsinline preload="metadata"></video><button class="n" id="lbN" aria-label="Далі">→</button><span class="cnt label" id="lbC"></span></div>
 
 <script>
 /* =========================================================
@@ -681,7 +682,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
       <div class="prices"><div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div></div>
-      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}</div>
+      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
@@ -803,9 +804,12 @@ let li = 0, lbList = C.gallery;
 // smooth photo change: slide out → load next → slide in; neighbours are preloaded
 const lbImgEl = $("#lbImg"); let lbBusy = 0;
 function setCount() { $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; }
-function preload() { [li + 1, li - 1].forEach(k => { const im = new Image(); im.src = lbList[(k + lbList.length) % lbList.length]; }); }
+function preload() { [li + 1, li - 1].forEach(k => { const u = lbList[(k + lbList.length) % lbList.length]; if (!/\.mp4$/i.test(u)) { const im = new Image(); im.src = u; } }); }
 function showLbImg(dir) {
   const token = ++lbBusy, src = lbList[li];
+  const vid = $("#lbVid");
+  if (/\.mp4$/i.test(src)) { lbImgEl.classList.add("hide"); vid.classList.remove("hide"); vid.src = src; vid.play().catch(() => {}); setCount(); return; }
+  vid.pause(); vid.removeAttribute("src"); vid.classList.add("hide"); lbImgEl.classList.remove("hide");
   const outCls = dir > 0 ? "go-l" : dir < 0 ? "go-r" : "start", inCls = dir > 0 ? "go-r" : dir < 0 ? "go-l" : "start";
   if (reduce) { lbImgEl.src = src; setCount(); preload(); return; }
   lbImgEl.classList.add(outCls);
@@ -829,8 +833,9 @@ function openLb(i, list) {
 let tx = null;
 $("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
 $("#lb").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 45) openLb(li + (dx < 0 ? 1 : -1)); }, { passive: true });
+$$("[data-tour]").forEach(el => el.onclick = () => openLb(0, [C.houses[el.dataset.tour].video]));
 $$("[data-photos]").forEach(el => { const h = C.houses[el.dataset.photos]; if (h.photos && h.photos.length) el.onclick = () => openLb(0, [h.img, ...h.photos]); });
-const closeLb = () => $("#lb").classList.remove("on");
+const closeLb = () => { $("#lb").classList.remove("on"); $("#lbVid").pause(); };
 $("#lbX").onclick = closeLb;
 $("#lbP").onclick = e => { e.stopPropagation(); openLb(li - 1); };
 $("#lbN").onclick = e => { e.stopPropagation(); openLb(li + 1); };

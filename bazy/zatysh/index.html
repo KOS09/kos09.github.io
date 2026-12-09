@@ -207,6 +207,7 @@ summary:hover .plus{color:var(--text)}
 .lb img.go-l{opacity:0;transform:translateX(-40px) scale(.98)}
 .lb img.go-r{opacity:0;transform:translateX(40px) scale(.98)}
 .lb img.start{opacity:0;transform:scale(.96)}
+.lb video{max-width:92vw;max-height:84vh;border-radius:var(--r);background:#000}
 .lb button{z-index:2;position:absolute;width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:20px}
 .lb .x{top:20px;right:20px}.lb .p{left:20px}.lb .n{right:20px}
 .lb .cnt{position:absolute;bottom:24px;left:50%;transform:translateX(-50%)}
@@ -501,7 +502,7 @@ footer a:hover{color:var(--text)}
 <footer><div class="wrap"><span id="copy"></span><a href="#" class="privacy">Політика конфіденційності</a></div></footer>
 
 <div class="mbar" id="mbar"><a href="#booking" class="btn btn-primary" id="mBook">Забронювати</a><a class="btn btn-ghost" id="mCall">Подзвонити</a></div>
-<div class="lb" id="lb"><button class="x" id="lbX" aria-label="Закрити">×</button><button class="p" id="lbP" aria-label="Назад">←</button><img id="lbImg" alt=""><button class="n" id="lbN" aria-label="Далі">→</button><span class="cnt label" id="lbC"></span></div>
+<div class="lb" id="lb"><button class="x" id="lbX" aria-label="Закрити">×</button><button class="p" id="lbP" aria-label="Назад">←</button><img id="lbImg" alt=""><video id="lbVid" class="hide" controls playsinline preload="metadata"></video><button class="n" id="lbN" aria-label="Далі">→</button><span class="cnt label" id="lbC"></span></div>
 
 <script>
 /* =========================================================
@@ -545,7 +546,7 @@ const CONFIG = {
   checkin: "з 14:00–15:00", checkout: "до 11:00–12:00",
   bookLead: "Залиште заявку — перевіримо дати й напишемо вам, щоб підтвердити бронь.",
   replyNote: "Ми зв'яжемося з вами найближчим часом, щоб підтвердити бронь.",
-  maxGuests: 6,
+  maxGuests: 4,
   weekendDays: [5, 6, 0],           // Пт–Нд за ціною вихідних
   priceLabels: ["Пн–Чт / доба", "Пт–Нд / доба"],
   housesNote: "Ціна за добу для 2 осіб. Кожен додатковий гість — +750 грн/доба, діти 6–14 років — +500 грн/доба, до 6 років — безкоштовно.",
@@ -554,21 +555,23 @@ const CONFIG = {
   priceNote: "Діти 6–14 років — +500 грн/доба замість 750, до 6 років — безкоштовно. Уточнимо при підтвердженні.",
 
   houses: [
-    { name:"Будиночок №1", tag:"Для двох", guests:4, baseGuests:2, area:"2 гості в ціні", rooms:"Заїзд 14:00 · виїзд 11:00",
+    { name:"Будиночок №1", tag:"Для двох", guests:3, baseGuests:2, area:"2 гості в ціні", rooms:"Заїзд 14:00 · виїзд 11:00",
       checkin:"з 14:00", checkout:"до 11:00",
-      desc:"Затишний будиночок для пари: тераса під накриттям, гойдалка, крісла біля вогнища й тиша соснового лісу.",
-      amenities:["Тераса з гойдалкою","Душова кабіна","Мангал","Гамак","Пледи"],
+      desc:"Будиночок для пари з видом у ліс: вітальня з диваном і кухнею, спальня з великим ліжком, затишний куточок із кріслом, тераса з гойдалкою.",
+      amenities:["Кухня","Спальня","Вітальня з диваном","Тераса з гойдалкою","Душова кабіна"],
       includes:"проживання для 2 осіб, дрова для багаття, мангал і шампури, тераса, гамак",
       priceWeek:5500, priceWeekend:6000, img:"img/sunset.jpg",
-      photos:["img/terrace-day.jpg","img/terrace-night.jpg","img/swing.jpg","img/hero.jpg","img/bath.jpg"],
+      photos:["img/h1-living.jpg","img/h1-kitchen.jpg","img/h1-bedroom.jpg","img/h1-lounge.jpg","img/h1-bath.jpg","img/terrace-day.jpg","img/terrace-night.jpg","img/swing.jpg"],
+      video:"img/h1-tour.mp4",
       busy:["2026-12-12","2026-12-13","2026-12-19","2026-12-20","2026-12-31"] },
-    { name:"Будиночок №2", tag:"Двокімнатний", guests:6, baseGuests:2, area:"2 гості в ціні", rooms:"Заїзд 15:00 · виїзд 12:00",
+    { name:"Будиночок №2", tag:"Двокімнатний", guests:4, baseGuests:2, area:"2 гості в ціні", rooms:"Заїзд 15:00 · виїзд 12:00",
       checkin:"з 15:00", checkout:"до 12:00",
-      desc:"Просторий двокімнатний будиночок для сім'ї або компанії: окремі кімнати, тераса з гойдалкою й власна зона відпочинку.",
-      amenities:["Дві кімнати","Тераса з гойдалкою","Душова кабіна","Мангал","Пледи"],
+      desc:"Двокімнатний будиночок для чотирьох дорослих: дві окремі спальні з двоспальними ліжками, вітальня з великим столом і диваном, кухня, тераса.",
+      amenities:["Дві спальні","Вітальня","Кухня","Тераса з гойдалкою","Дитячий стільчик"],
       includes:"проживання для 2 осіб, дрова для багаття, мангал і шампури, тераса, гамак",
       priceWeek:6000, priceWeekend:7000, img:"img/winter-star.jpg",
-      photos:["img/winter-steps.jpg","img/stars-chan.jpg","img/hero.jpg","img/bath.jpg"],
+      photos:["img/h2-living.jpg","img/h2-kitchen.jpg","img/h2-bedroom.jpg","img/winter-steps.jpg","img/stars-chan.jpg"],
+      video:"img/h2-tour.mp4",
       busy:["2026-12-11","2026-12-12","2026-12-13","2026-12-25","2026-12-26","2026-12-31"] }
   ],
 
@@ -579,7 +582,7 @@ const CONFIG = {
     { name:"Тераса, гойдалка, гамак", note:"біля будиночка", price:"включено", desc:"Тераса під накриттям зі столом і кріслами, гойдалка для красивих фото, гамак серед дерев і вуличні пледи для прохолодних вечорів." }
   ],
 
-  gallery: ["img/hero.jpg","img/sunset.jpg","img/swing.jpg","img/winter-star.jpg","img/terrace-night.jpg","img/stars-chan.jpg","img/terrace-day.jpg","img/winter-steps.jpg"],
+  gallery: ["img/hero.jpg","img/h1-living.jpg","img/sunset.jpg","img/h2-living.jpg","img/swing.jpg","img/winter-star.jpg","img/terrace-night.jpg","img/stars-chan.jpg","img/terrace-day.jpg","img/winter-steps.jpg"],
 
   rules: [
     ["Заїзд / виїзд","Будиночок №1 — заїзд з 14:00, виїзд до 11:00. Будиночок №2 — заїзд з 15:00, виїзд до 12:00."],
@@ -673,7 +676,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
       <div class="prices"><div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div></div>
-      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}</div>
+      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
@@ -795,9 +798,12 @@ let li = 0, lbList = C.gallery;
 // smooth photo change: slide out → load next → slide in; neighbours are preloaded
 const lbImgEl = $("#lbImg"); let lbBusy = 0;
 function setCount() { $("#lbC").textContent = `${String(li+1).padStart(2,"0")} / ${String(lbList.length).padStart(2,"0")}`; }
-function preload() { [li + 1, li - 1].forEach(k => { const im = new Image(); im.src = lbList[(k + lbList.length) % lbList.length]; }); }
+function preload() { [li + 1, li - 1].forEach(k => { const u = lbList[(k + lbList.length) % lbList.length]; if (!/\.mp4$/i.test(u)) { const im = new Image(); im.src = u; } }); }
 function showLbImg(dir) {
   const token = ++lbBusy, src = lbList[li];
+  const vid = $("#lbVid");
+  if (/\.mp4$/i.test(src)) { lbImgEl.classList.add("hide"); vid.classList.remove("hide"); vid.src = src; vid.play().catch(() => {}); setCount(); return; }
+  vid.pause(); vid.removeAttribute("src"); vid.classList.add("hide"); lbImgEl.classList.remove("hide");
   const outCls = dir > 0 ? "go-l" : dir < 0 ? "go-r" : "start", inCls = dir > 0 ? "go-r" : dir < 0 ? "go-l" : "start";
   if (reduce) { lbImgEl.src = src; setCount(); preload(); return; }
   lbImgEl.classList.add(outCls);
@@ -821,8 +827,9 @@ function openLb(i, list) {
 let tx = null;
 $("#lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
 $("#lb").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 45) openLb(li + (dx < 0 ? 1 : -1)); }, { passive: true });
+$$("[data-tour]").forEach(el => el.onclick = () => openLb(0, [C.houses[el.dataset.tour].video]));
 $$("[data-photos]").forEach(el => { const h = C.houses[el.dataset.photos]; if (h.photos && h.photos.length) el.onclick = () => openLb(0, [h.img, ...h.photos]); });
-const closeLb = () => $("#lb").classList.remove("on");
+const closeLb = () => { $("#lb").classList.remove("on"); $("#lbVid").pause(); };
 $("#lbX").onclick = closeLb;
 $("#lbP").onclick = e => { e.stopPropagation(); openLb(li - 1); };
 $("#lbN").onclick = e => { e.stopPropagation(); openLb(li + 1); };

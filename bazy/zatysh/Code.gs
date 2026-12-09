@@ -41,8 +41,8 @@
 
 const HOUSES = [
   // name — точно як на сайті; guests — максимум гостей; baseGuests — скільки гостей входить у ціну
-  { name: 'Будиночок №1', guests: 4, baseGuests: 2, priceWeek: 5500, priceWeekend: 6000 },
-  { name: 'Будиночок №2', guests: 6, baseGuests: 2, priceWeek: 6000, priceWeekend: 7000 },
+  { name: 'Будиночок №1', guests: 3, baseGuests: 2, priceWeek: 5500, priceWeekend: 6000 },
+  { name: 'Будиночок №2', guests: 4, baseGuests: 2, priceWeek: 6000, priceWeekend: 7000 },
 ];
 const WEEKEND_DAYS = [5, 6, 0];   // Пт–Нд за ціною вихідних
 const EXTRA_GUEST_PRICE = 750;    // кожен гість понад 2 — +750 грн/ніч
