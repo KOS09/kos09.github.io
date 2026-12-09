@@ -665,7 +665,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <p>${h.desc}</p>
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
-      <div class="prices">${h.priceWeek === h.priceWeekend ? `<div style="grid-column:1/-1"><span class="label">${C.singlePriceLabel || "Ціна / доба"}</span><b>${fmt(h.priceWeek)}</b></div>` : `<div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div>`}</div>
+      <div class="prices"${h.priceSat ? ' style="grid-template-columns:repeat(3,1fr)"' : ""}>${h.priceSat ? `<div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div style="border-left:1px solid var(--line);padding-left:12px"><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div><div style="border-left:1px solid var(--line);padding-left:12px"><span class="label">${PL[2] || "Сб"}</span><b>${fmt(h.priceSat)}</b></div>` : h.priceWeek === h.priceWeekend ? `<div style="grid-column:1/-1"><span class="label">${C.singlePriceLabel || "Ціна / доба"}</span><b>${fmt(h.priceWeek)}</b></div>` : `<div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div>`}</div>
       <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
@@ -854,12 +854,14 @@ function calc() {
   const n = nights.length, g = +$("#fG").value;
   const extraG = h.baseGuests && C.extraGuestPrice ? Math.max(0, Math.min(g, h.guests) - h.baseGuests) : 0;
   const extra = extraG ? extraG * C.extraGuestPrice * n : 0;
-  const total = wd * h.priceWeek + we * h.priceWeekend + extra;
+  const sat = h.priceSat ? nights.filter(d => d === 6).length : 0;
+  const total = wd * h.priceWeek + (we - sat) * h.priceWeekend + sat * (h.priceSat || 0) + extra;
   const minWe = C.minWeekendNights && we > 0 && n < C.minWeekendNights;
   box.innerHTML = `
     ${h.priceWeek === h.priceWeekend ? `<div class="row"><span class="muted">${n} × ${fmt(h.priceWeek)}</span><span>${fmt(n * h.priceWeek)}</span></div>` : ""}
     ${wd && h.priceWeek !== h.priceWeekend ? `<div class="row"><span class="muted">${wd} × ${PL[0].split(" /")[0].toLowerCase()}</span><span>${fmt(wd * h.priceWeek)}</span></div>` : ""}
-    ${we && h.priceWeek !== h.priceWeekend ? `<div class="row"><span class="muted">${we} × ${PL[1].split(" /")[0].toLowerCase()}</span><span>${fmt(we * h.priceWeekend)}</span></div>` : ""}
+    ${sat ? `<div class="row"><span class="muted">${sat} × ${(PL[2] || "Сб").split(" /")[0].toLowerCase()}</span><span>${fmt(sat * h.priceSat)}</span></div>` : ""}
+    ${we - sat && h.priceWeek !== h.priceWeekend ? `<div class="row"><span class="muted">${we - sat} × ${PL[1].split(" /")[0].toLowerCase()}</span><span>${fmt((we - sat) * h.priceWeekend)}</span></div>` : ""}
     ${extra ? `<div class="row"><span class="muted">+${extraG} ${plural(extraG,"гість","гості","гостей")} × ${n} ${plural(n,"ніч","ночі","ночей")}</span><span>${fmt(extra)}</span></div>` : ""}
     <div class="row" style="margin-top:8px;align-items:baseline"><span class="label">Разом · ${n} ${plural(n,"ніч","ночі","ночей")}</span><span class="tot">${fmt(total)}</span></div>
     ${g > h.guests ? `<div class="warn">«${h.name}» розрахований до ${h.guests} гостей</div>` : ""}
