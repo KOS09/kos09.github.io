@@ -857,7 +857,7 @@ function calc() {
   const WE = C.weekendDays || [5, 6];
   const we = nights.filter(d => WE.includes(d)).length, wd = nights.length - we;
   const n = nights.length, g = +$("#fG").value;
-  const extraG = h.baseGuests && C.extraGuestPrice ? Math.max(0, Math.min(g, h.guests) - h.baseGuests) : 0;
+  const extraG = h.baseGuests && C.extraGuestPrice ? Math.min(Math.max(0, Math.min(g, h.guests) - h.baseGuests), h.extraCap ?? 99) : 0;
   const extra = extraG ? extraG * C.extraGuestPrice * n : 0;
   const sat = h.priceSat ? nights.filter(d => d === 6).length : 0;
   const total = wd * h.priceWeek + (we - sat) * h.priceWeekend + sat * (h.priceSat || 0) + extra;
