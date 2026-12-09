@@ -186,6 +186,14 @@ summary:hover .plus{color:var(--text)}
   .menu details[open]::details-content{height:auto}
 }
 
+/* services video */
+.svc-wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:start}
+.svc-wrap .menu.cols{columns:1}
+.svc-vid{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface);aspect-ratio:3/4}
+.svc-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.svc-vid span{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:700;letter-spacing:var(--track);text-transform:uppercase;background:rgba(10,10,10,.6);backdrop-filter:blur(6px);padding:6px 10px;border-radius:4px}
+@media(max-width:860px){.svc-wrap{grid-template-columns:1fr;gap:28px}.svc-vid{aspect-ratio:4/5;max-height:70svh}}
+
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:8px}
 .gal .ph{border-radius:var(--r);cursor:zoom-in}
@@ -509,6 +517,7 @@ const CONFIG = {
   subline: "Будинки в лісі з власним чаном",
   location: "Тернопільщина",
   heroImg: "img/hero-hq.jpg",
+  servicesVideo: "",                // img/video.mp4 — коротке відео біля послуг (без звуку)
   heroPos: "center 66%",               // яку частину фото показувати на першому екрані
   closing: "Сосни, чан і тиша вже чекають. Залишилось обрати дати.",
 
@@ -667,6 +676,12 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
 $$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; calc(); toForm(); });
 
+if (C.show.services && C.servicesVideo) {
+  const list = $("#svcList"), wrap = document.createElement("div");
+  wrap.className = "svc-wrap"; list.parentNode.insertBefore(wrap, list);
+  wrap.innerHTML = `<div class="svc-vid rv"><video src="${C.servicesVideo}" ${C.servicesPoster ? `poster="${C.servicesPoster}"` : ""} autoplay muted loop playsinline preload="metadata"></video>${C.servicesVideoLabel ? `<span>${C.servicesVideoLabel}</span>` : ""}</div>`;
+  wrap.appendChild(list);
+}
 if (C.show.services) $("#svcList").innerHTML = C.services.map(s => `
   <li><details name="svc"><summary><span><span class="nm">${s.name}</span><span class="nt">${s.note || ""}</span></span>
   <span class="rt"><span class="pr-v">${s.price}</span>${PLUS}</span></summary><div class="body">${s.desc}</div></details></li>`).join("");
