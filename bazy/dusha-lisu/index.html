@@ -587,7 +587,7 @@ const CONFIG = {
   reviews: [],
   reviewsNote: "",
 
-  backendUrl: "https://script.google.com/macros/s/AKfycby95aAp3VQdReZ92KE_ImyUsbz4wQOVSQFWw685hj4EzBH80ETOzXoEMkKqSzyzm02F/exec",                   // URL Apps Script (/exec): заявки в Google Таблицю + Telegram, живий календар
+  backendUrl: "",                   // бот перенесено на «Затиш»; демо бере дати з busy
   formsubmitEmail: "",              // запасний варіант без таблиці: заявки на e-mail через formsubmit.co
 
   show: { services:true, gallery:true, reviews:false, faq:true, map:true, intro:true, cursor:true }
@@ -887,7 +887,7 @@ $("#bf").addEventListener("submit", async e => {
     } catch (err) { return fail("Не вдалося надіслати заявку — перевірте інтернет і спробуйте ще раз." + callMe); }
     if (!res.ok) {
       const M = { busy: "На жаль, ці дати щойно забронювали. Оберіть інші — календар оновлено.", guests: "У цьому будинку менше місць — оберіть більший.",
-        phone: "Перевірте номер телефону.", name: "Вкажіть ім'я.", dates: "Перевірте дати заїзду й виїзду.", house: "Оберіть будинок зі списку." };
+        phone: "Перевірте номер телефону.", name: "Вкажіть ім'я.", dates: "Перевірте дати заїзду й виїзду.", house: "Оберіть будинок зі списку.", minnights: `На вихідні бронюємо від ${res.min || C.minWeekendNights || 2} діб — додайте ще ніч.` };
       if (res.error === "busy") loadBusy();
       return fail((M[res.error] || "Сталася помилка на сервері.") + (M[res.error] ? "" : callMe));
     }

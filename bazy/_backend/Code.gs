@@ -46,6 +46,8 @@ const HOUSES = [
   { name: 'Аромат хвої',   guests: 8, priceWeek: 14000, priceWeekend: 16000 },
 ];
 const WEEKEND_DAYS = [5, 6, 0];   // ночі за ціною вихідних: 0=нд, 5=пт, 6=сб
+const EXTRA_GUEST_PRICE = 0;      // доплата за кожного гостя понад baseGuests будинку, грн/ніч (0 — без доплат)
+const MIN_WEEKEND_NIGHTS = 0;     // мінімум ночей, якщо бронь зачіпає вихідні (0 — без обмеження)
 const BASE_NAME = 'Душа лісу';
 const MAX_NIGHTS = 30;
 const DAYS_AHEAD = 365;           // на скільки днів уперед можна бронювати
@@ -115,12 +117,16 @@ function doPost(e) {
     if (d.house && !house) return json_({ ok: false, error: 'house' });
     if (house && guests > house.guests) return json_({ ok: false, error: 'guests' });
 
+    if (MIN_WEEKEND_NIGHTS && nights.length < MIN_WEEKEND_NIGHTS && nights.some(n => WEEKEND_DAYS.indexOf(dow_(n)) !== -1))
+      return json_({ ok: false, error: 'minnights', min: MIN_WEEKEND_NIGHTS });
+
     lock.waitLock(15000);
     let sum = '';
     if (house) {
       const taken = busyByHouse_()[house.name] || [];
       if (nights.some(n => taken.indexOf(n) !== -1)) return json_({ ok: false, error: 'busy' });
       sum = nights.reduce((s, n) => s + (WEEKEND_DAYS.indexOf(dow_(n)) !== -1 ? house.priceWeekend : house.priceWeek), 0);
+      if (EXTRA_GUEST_PRICE && house.baseGuests) sum += Math.max(0, guests - house.baseGuests) * EXTRA_GUEST_PRICE * nights.length;
     }
     const row = [];
     row[COL.CREATED] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
