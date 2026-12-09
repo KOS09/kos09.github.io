@@ -111,7 +111,7 @@ nav a:hover{color:var(--text)}
 .hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:40px}
 .badge{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:var(--track);border:1px solid var(--line);background:rgba(10,10,10,.5);backdrop-filter:blur(6px);padding:8px 14px;border-radius:var(--r);align-self:flex-start}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(107,127,94,0)}100%{box-shadow:0 0 0 0 rgba(107,127,94,0)}}
+@keyframes pulse{70%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}}
 .hero h1{margin-top:20px;font-size:36px;line-height:1.05;text-wrap:balance;max-width:880px}
 @media(min-width:640px){.hero h1{font-size:60px;line-height:1.02}}
 @media(min-width:1280px){.hero h1{font-size:72px}}
@@ -220,6 +220,7 @@ summary:hover .plus{color:var(--text)}
 .rev b{font-size:13px;text-transform:uppercase;letter-spacing:var(--track)}
 
 /* booking */
+.book>div{min-width:0}
 .book{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
 @media(max-width:900px){.book{grid-template-columns:1fr;gap:40px}}
 .book-info{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
@@ -257,7 +258,7 @@ form.bf{border:1px solid var(--line);border-radius:var(--r);background:var(--sur
 .cal-g button:disabled{background:none;color:#4a4a4a;text-decoration:line-through;cursor:default}
 .cal-g button.past{text-decoration:none;color:#333}
 .cal-g button.sel{background:var(--text);color:var(--bg)}
-.cal-g button.rng{background:rgba(107,127,94,.35)}
+.cal-g button.rng{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 .cal-l{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--concrete);text-transform:uppercase;letter-spacing:.06em;flex-wrap:wrap}
 .cal-l i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .incl{font-size:12px;color:var(--concrete);border-top:1px solid var(--line);padding-top:12px;margin-bottom:4px}
@@ -265,29 +266,29 @@ form.bf{border:1px solid var(--line);border-radius:var(--r);background:var(--sur
 
 /* booking in progress */
 #bf{scroll-margin-top:88px}
-.bstep{grid-column:1/-1;display:none;align-items:center;gap:12px;border:1px solid var(--accent);background:rgba(107,127,94,.14);border-radius:var(--r);padding:12px 14px;font-size:13px}
+.bstep{grid-column:1/-1;display:none;align-items:center;gap:12px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:var(--r);padding:12px 14px;font-size:13px}
 .bstep.on{display:flex}
 .bstep b{font-weight:800}
 .bstep .dots{display:flex;gap:6px;margin-left:auto;flex:none}
 .bstep .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .bstep .dots i.d{background:var(--accent)}
 .bf.pulse{animation:bpulse 1.6s var(--ease) 2}
-@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 rgba(107,127,94,0)}50%{box-shadow:0 0 0 4px rgba(107,127,94,.55)}}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}}
 .pend{position:relative}
 .pend::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);animation:pulse 2s infinite}
 
 /* ticket */
 .ticket{display:none}
-.ticket.on{display:block;animation:tin .8s var(--ease)}
+.ticket.on{display:block;max-width:100%;animation:tin .8s var(--ease)}
 @keyframes tin{from{opacity:0;filter:blur(12px);transform:translateY(24px)}}
 .t-main{border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;background:var(--bg) var(--grain);background-size:180px;padding:22px 24px 28px}
 .t-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .t-top b{font-size:12px;font-weight:800;letter-spacing:var(--wordmark);text-transform:uppercase}
 .t-dates{font-size:clamp(30px,9vw,44px);white-space:nowrap;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-top:20px;letter-spacing:.02em}
-.t-dates small{font-size:14px;color:var(--concrete);display:block;margin-top:8px;font-weight:700;text-transform:uppercase;letter-spacing:var(--track)}
+.t-dates small{white-space:normal;font-size:14px;color:var(--concrete);display:block;margin-top:8px;font-weight:700;text-transform:uppercase;letter-spacing:var(--track)}
 .t-rows{margin-top:24px}
 .t-rows div{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:4px 0}
-.t-rows dd{font-weight:700;text-align:right}
+.t-rows dd{font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
 .perf{position:relative;height:0}
 .perf::before{content:"";position:absolute;left:12px;right:12px;top:0;border-top:1px dashed var(--edge)}
 .perf i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);transform:translateY(-50%)}
@@ -443,7 +444,7 @@ footer a:hover{color:var(--text)}
 <section id="booking" data-cta><div class="wrap book">
   <div>
     <div class="st-idx rv"><i></i></div><h2 class="h2" data-mask>Бронювання</h2>
-    <p class="muted rv" style="margin-top:20px;max-width:440px">Залиште заявку — перевіримо дати й передзвонимо протягом 15 хвилин, щоб підтвердити бронь.</p>
+    <p class="muted rv" style="margin-top:20px;max-width:440px" id="bookLead">Залиште заявку — перевіримо дати й передзвонимо протягом 15 хвилин, щоб підтвердити бронь.</p>
     <ul class="book-info rv" id="bookInfo"></ul>
   </div>
   <div>
@@ -530,7 +531,7 @@ const CONFIG = {
   howTo: "Трасою М-06 у напрямку Києва, після мосту через Тетерів — праворуч на Тетерівку. Від села 1,5 км асфальтом до воріт.",
   distances: [["Житомир","25 км"],["Київ","140 км"],["Бердичів","70 км"]],
   callHours: "щодня 9:00–21:00",
-  checkin: "14:00", checkout: "12:00",
+  checkin: "з 14:00", checkout: "до 12:00",
   weekendDays: [5, 6],              // ночі за ціною вихідних: 0=нд, 5=пт, 6=сб
   priceLabels: ["Будні / доба", "Вихідні / доба"],
   housesNote: "Ціна — за добу за весь будиночок. Вихідні — ночі з п'ятниці на суботу та з суботи на неділю.",
@@ -622,7 +623,7 @@ $('meta[property="og:title"]').content = document.title;
 $('meta[property="og:description"]').content = desc;
 $('meta[property="og:image"]').content = C.heroImg;
 const ld = document.createElement("script"); ld.type = "application/ld+json";
-ld.textContent = JSON.stringify({ "@context":"https://schema.org", "@type":"LodgingBusiness", name:C.name, description:desc, telephone:C.phone, image:C.heroImg,
+ld.textContent = JSON.stringify({ "@context":"https://schema.org", "@type":"LodgingBusiness", name:C.name, description:desc, telephone:C.phone || undefined, image:C.heroImg,
   address:{ "@type":"PostalAddress", streetAddress:C.address, addressLocality:C.location, addressCountry:"UA" },
   ...(C.coords ? { geo:{ "@type":"GeoCoordinates", latitude:C.coords.lat, longitude:C.coords.lng } } : {}), checkinTime:C.checkin, checkoutTime:C.checkout,
   priceRange:`${Math.min(...C.houses.map(h=>h.priceWeek))}–${Math.max(...C.houses.map(h=>h.priceWeekend))} UAH` });
@@ -646,7 +647,10 @@ $("#badge span").textContent = C.badge;
 $("#heroImg").src = C.heroImg; $("#heroImg").style.objectPosition = C.heroPos || "center"; $("#heroImg").onerror = function(){ this.remove(); };
 $("#h1").textContent = C.tagline; $("#h1").dataset.mask = "";
 $("#sub").textContent = `${C.subline} · ${C.location}`;
-["#heroCall","#mCall"].forEach(s => $(s).href = "tel:" + C.phone);
+const DM = C.instagram ? `https://ig.me/m/${C.instagram}` : "";
+if (C.phone) ["#heroCall","#mCall"].forEach(s => $(s).href = "tel:" + C.phone);
+else ["#heroCall","#mCall"].forEach(s => { if (DM) { $(s).href = DM; $(s).target = "_blank"; $(s).rel = "noopener"; $(s).textContent = "Написати"; } else $(s).classList.add("hide"); });
+const contactLink = C.phone ? `<a href="tel:${C.phone}">${C.phoneDisplay}</a>` : DM ? `<a href="${DM}" target="_blank" rel="noopener">Instagram Direct</a>` : "";
 const gOpts = Array.from({ length: C.maxGuests }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
 $("#qG").innerHTML = gOpts; $("#fG").innerHTML = gOpts; $("#qG").value = 2; $("#fG").value = 2;
 
@@ -696,17 +700,18 @@ if (C.show.reviews) {
 
 $("#bookInfo").innerHTML = `
   <li><span class="muted">Заїзд / виїзд</span><span>${C.checkin} / ${C.checkout}</span></li>
-  <li><span class="muted">Телефон</span><span><a href="tel:${C.phone}">${C.phoneDisplay}</a></span></li>
-  <li><span class="muted">Дзвінки</span><span>${C.callHours}</span></li>
+  ${contactLink ? `<li><span class="muted">${C.phone ? "Телефон" : "Написати"}</span><span>${contactLink}</span></li>` : ""}
+  ${C.phone ? `<li><span class="muted">Дзвінки</span><span>${C.callHours}</span></li>` : ""}
   ${C.telegram ? `<li><span class="muted">Telegram</span><span><a href="https://t.me/${C.telegram}" target="_blank" rel="noopener">@${C.telegram}</a></span></li>` : ""}`;
 
 $("#how").textContent = C.howTo;
+if (C.bookLead) $("#bookLead").textContent = C.bookLead;
 const route = `https://www.google.com/maps/dir/?api=1&destination=${C.coords ? C.coords.lat + "," + C.coords.lng : encodeURIComponent(C.mapQuery || C.address)}`;
 $("#cbox").innerHTML = `
   <h3 style="font-size:18px;margin-bottom:8px">${C.name}</h3>
   <dl>
     <div><dt class="muted">Адреса</dt><dd>${C.address}</dd></div>
-    <div><dt class="muted">Телефон</dt><dd><a href="tel:${C.phone}">${C.phoneDisplay}</a></dd></div>
+    ${contactLink ? `<div><dt class="muted">${C.phone ? "Телефон" : "Написати"}</dt><dd>${contactLink}</dd></div>` : ""}
     ${C.distances.map(([c, d]) => `<div><dt class="muted">${c}</dt><dd>${d}</dd></div>`).join("")}
   </dl>
   <div class="acts">
@@ -842,12 +847,19 @@ function calc() {
   const h = C.houses[hi], nights = nightsOf(a, b);
   const WE = C.weekendDays || [5, 6];
   const we = nights.filter(d => WE.includes(d)).length, wd = nights.length - we;
-  const total = wd * h.priceWeek + we * h.priceWeekend, n = nights.length;
+  const n = nights.length, g = +$("#fG").value;
+  const extraG = h.baseGuests && C.extraGuestPrice ? Math.max(0, Math.min(g, h.guests) - h.baseGuests) : 0;
+  const extra = extraG * C.extraGuestPrice * n;
+  const total = wd * h.priceWeek + we * h.priceWeekend + extra;
+  const minWe = C.minWeekendNights && we > 0 && n < C.minWeekendNights;
   box.innerHTML = `
     ${wd ? `<div class="row"><span class="muted">${wd} × ${PL[0].split(" /")[0].toLowerCase()}</span><span>${fmt(wd * h.priceWeek)}</span></div>` : ""}
     ${we ? `<div class="row"><span class="muted">${we} × ${PL[1].split(" /")[0].toLowerCase()}</span><span>${fmt(we * h.priceWeekend)}</span></div>` : ""}
+    ${extra ? `<div class="row"><span class="muted">+${extraG} ${plural(extraG,"гість","гості","гостей")} × ${n} ${plural(n,"ніч","ночі","ночей")}</span><span>${fmt(extra)}</span></div>` : ""}
     <div class="row" style="margin-top:8px;align-items:baseline"><span class="label">Разом · ${n} ${plural(n,"ніч","ночі","ночей")}</span><span class="tot">${fmt(total)}</span></div>
-    ${+$("#fG").value > h.guests ? `<div class="warn">«${h.name}» розрахований до ${h.guests} гостей</div>` : ""}`;
+    ${g > h.guests ? `<div class="warn">«${h.name}» розрахований до ${h.guests} гостей</div>` : ""}
+    ${minWe ? `<div class="warn">На вихідні бронюємо від ${C.minWeekendNights} діб</div>` : ""}
+    ${C.priceNote ? `<div class="muted" style="font-size:12px;margin-top:6px">${C.priceNote}</div>` : ""}`;
   box.style.display = "block";
   return { total, n };
 }
@@ -875,7 +887,7 @@ $("#bf").addEventListener("submit", async e => {
   const fail = msg => { errBox.innerHTML = msg; errBox.classList.add("on"); btn.disabled = false; btn.textContent = "Надіслати заявку"; };
   errBox.classList.remove("on");
   btn.disabled = true; btn.textContent = "Надсилаємо…";
-  const callMe = ` Або зателефонуйте: <a href="tel:${C.phone}">${C.phoneDisplay}</a>`;
+  const callMe = contactLink ? ` ${C.phone ? "Або зателефонуйте" : "Або напишіть нам"}: ${contactLink}` : "";
   if (C.backendUrl) {
     let res;
     try {
@@ -900,13 +912,13 @@ $("#bf").addEventListener("submit", async e => {
   $("#ticket").innerHTML = `
     <div class="t-main">
       <div class="t-top"><span class="label">Заявка прийнята</span><b>${C.name}</b></div>
-      <div class="t-dates">${dm($("#fIn").value)} → ${dm($("#fOut").value)}<small>Заїзд з ${C.checkin} · виїзд до ${C.checkout}</small></div>
+      <div class="t-dates">${dm($("#fIn").value)} → ${dm($("#fOut").value)}<small>Заїзд ${(h && h.checkin) || C.checkin} · виїзд ${(h && h.checkout) || C.checkout}</small></div>
       <dl class="t-rows">${rows.map(([k, v]) => `<div><dt class="muted">${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <a class="btn btn-link" href="${route}" target="_blank" rel="noopener" style="margin-top:12px">Маршрут <span class="arr">→</span></a>
     </div>
     <div class="perf" aria-hidden="true"><i></i><span class="cut"></span><i></i></div>
     <div class="t-stub label" aria-hidden="true"><span>Пропуск на відпочинок</span><span>${C.address}</span></div>
-    <p class="t-after muted">Передзвонимо протягом 15 хвилин, щоб підтвердити бронь. Не можете чекати? <a href="tel:${C.phone}" style="color:var(--text);font-weight:700">${C.phoneDisplay}</a></p>`;
+    <p class="t-after muted">${C.replyNote || "Передзвонимо протягом 15 хвилин, щоб підтвердити бронь."}${contactLink ? ` Не можете чекати? <b style="color:var(--text)">${contactLink}</b>` : ""}</p>`;
   $("#bf").style.display = "none"; $("#ticket").classList.add("on");
   booked = true; ["#mBook", ".hdr-r .btn-primary"].forEach(s => { $(s).classList.remove("pend"); $(s).textContent = "Забронювати"; });
 });
