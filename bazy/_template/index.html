@@ -722,7 +722,7 @@ $("#bookInfo").innerHTML = `
 
 $("#how").textContent = C.howTo;
 if (C.bookLead) $("#bookLead").textContent = C.bookLead;
-const route = `https://www.google.com/maps/dir/?api=1&destination=${C.coords ? C.coords.lat + "," + C.coords.lng : encodeURIComponent(C.mapQuery || C.address)}`;
+const route = C.mapLink || `https://www.google.com/maps/dir/?api=1&destination=${C.coords ? C.coords.lat + "," + C.coords.lng : encodeURIComponent(C.mapQuery || C.address)}`;
 $("#cbox").innerHTML = `
   <h3 style="font-size:18px;margin-bottom:8px">${C.name}</h3>
   <dl>

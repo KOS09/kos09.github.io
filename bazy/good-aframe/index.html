@@ -537,7 +537,8 @@ const CONFIG = {
   address: "5 хв від с. Дениші (Корбутівка), Житомирська обл.",
   mapQuery: "Корбутівка, Житомирська область",
   coords: null,
-  howTo: "5 хвилин від с. Дениші, 20 хвилин від Житомира, близько 2 годин від Києва. Точну точку на карті надсилаємо після підтвердження бронювання.",
+  mapLink: "https://maps.app.goo.gl/vUGe7UtU4VottBbK9",
+  howTo: "5 хвилин від с. Дениші, 20 хвилин від Житомира, близько 2 годин від Києва.",
   distances: [["Житомир","20 хв"],["Київ","~2 год"]],
   callHours: "щодня",
   checkin: "за домовленістю", checkout: "за домовленістю",
@@ -706,7 +707,7 @@ $("#bookInfo").innerHTML = `
 
 $("#how").textContent = C.howTo;
 if (C.bookLead) $("#bookLead").textContent = C.bookLead;
-const route = `https://www.google.com/maps/dir/?api=1&destination=${C.coords ? C.coords.lat + "," + C.coords.lng : encodeURIComponent(C.mapQuery || C.address)}`;
+const route = C.mapLink || `https://www.google.com/maps/dir/?api=1&destination=${C.coords ? C.coords.lat + "," + C.coords.lng : encodeURIComponent(C.mapQuery || C.address)}`;
 $("#cbox").innerHTML = `
   <h3 style="font-size:18px;margin-bottom:8px">${C.name}</h3>
   <dl>
