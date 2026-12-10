@@ -1019,7 +1019,7 @@ async function loadBusy() {
   if (!C.backendUrl) return;
   try {
     const r = await (await fetch(C.backendUrl + "?action=busy&t=" + Date.now())).json();
-    if (r.ok) { C.houses.forEach(h => h.busy = r.busy[h.name] || []); renderCal(); }
+    if (r.ok) { C.houses.forEach(h => h.busy = [...new Set([...(h.busy || []), ...(r.busy[h.name] || [])])]); renderCal(); }
   } catch (err) {}
 }
 loadBusy();

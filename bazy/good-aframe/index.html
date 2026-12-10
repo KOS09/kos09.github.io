@@ -557,13 +557,13 @@ const CONFIG = {
       amenities:["Сауна поруч","Спальня на антресолі","Кухня","Душ і кондиціонер"],
       priceWeek:4000, priceWeekend:4500, img:"img/a1-front.jpg",
       photos:["img/a1-living3.jpg","img/a1-living.jpg","img/a1-living2.jpg","img/a1-kitchen.jpg","img/a1-bath.jpg","img/a1-yard2.jpg","img/a1-firepit.jpg"],
-      busy:["2026-12-19","2026-12-20","2026-12-31","2027-01-01"] },
+      busy:["2026-12-12","2026-12-13","2026-12-14","2026-12-19","2026-12-20","2026-12-21"] },
     { name:"Aframe 2", tag:"До 4 гостей", guests:4, baseGuests:2, area:"", rooms:"Чан на терасі",
       desc:"Затишний A-frame серед сосен: світла вітальня, спальня на антресолі під трикутним вікном, кухня й душ. Поруч — гарячий чан, кострище з шезлонгами та гойдалка.",
       amenities:["Чан","Спальня на антресолі","Кухня","Душ і кондиціонер"],
       priceWeek:4000, priceWeekend:4500, img:"img/a2-front.jpg",
       photos:["img/a2-living.jpg","img/a2-kitchen.jpg","img/a2-bath.jpg","img/bedroom.jpg","img/front-sun.jpg","img/yard-chan.jpg","img/swing.jpg"],
-      busy:["2026-12-12","2026-12-13","2026-12-25","2026-12-26","2026-12-31"] }
+      busy:["2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-16","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-24","2026-12-25","2026-12-26"] }
   ],
 
   services: [
@@ -1004,7 +1004,7 @@ async function loadBusy() {
   if (!C.backendUrl) return;
   try {
     const r = await (await fetch(C.backendUrl + "?action=busy&t=" + Date.now())).json();
-    if (r.ok) { C.houses.forEach(h => h.busy = r.busy[h.name] || []); renderCal(); }
+    if (r.ok) { C.houses.forEach(h => h.busy = [...new Set([...(h.busy || []), ...(r.busy[h.name] || [])])]); renderCal(); }
   } catch (err) {}
 }
 loadBusy();
