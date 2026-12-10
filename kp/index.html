@@ -113,6 +113,7 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
   <div class="box"><h2>Бланк</h2>
     <span class="lab">Аркуш</span>
     <div class="seg" role="group" aria-label="Орієнтація аркуша" style="margin-top:5px"><button data-or="p">Вертикальний</button><button data-or="l">Горизонтальний</button></div>
+    <label class="chk"><input type="checkbox" id="frames"> Тонкі червоні рамки навколо блоків</label>
     <div class="f"><label for="req">Реквізити під шапкою</label><textarea id="req" data-k="req" style="min-height:110px;font-size:14px"></textarea></div>
     <p class="hint">Перший рядок буде жирним. Реквізити зберігаються для всіх наступних КП.</p>
   </div>
@@ -167,6 +168,11 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
 .rw{display:flex;flex-direction:column;min-height:0}
 .cols{flex:none;display:grid;gap:26px;align-items:start}
 .rw{overflow:hidden}
+.tx{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.fr .lc,.fr .tx,.fr .blk.band{border:1.5px solid #f3a9ab;border-radius:8px}
+.fr .lc{padding:12px}.fr .lc.wb{--mhv:400px}.land.fr .lc{--mhv:600px}.fr .tx{padding:14px 16px 4px}
+.fr .blk.band{padding:10px 12px;margin-top:12px}
+.fr .lc .blk .lb,.fr .blk.band .lb{color:#c8191f}
 .kt small{display:block;color:#e31e24;font-weight:800;font-size:30px;line-height:1.1}
 .kt h1{font-size:22px;line-height:1.2;margin:6px 0 16px;font-weight:800;text-wrap:balance}
 .lhl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px}
@@ -243,7 +249,7 @@ function gen(c){
   return{t,d:d.join('\n')};
 }
 const REQ='ТОВ «Українська рекламна агенція «Престиж»\nвул. Ольжича 9а, м. Житомир, 10003, тел.: +38 0412 44 84 34, моб.: +38 067 412 84 34, e-mail: ads@uraprestige.ua\nкод за ЄДРПОУ 39884145, ІПН 398841406257, р/р UA303052990000026007006402493, у банку ПАТ ЖРУ КБ «Приватбанк» МФО 311744';
-const fresh=()=>({client:'',subj:'виготовлення та монтаж вивіски',vizLbl:'Візуалізація на фасаді',makLbl:'Конструктив і розміри',viz:[],mak:[],pos:[blankPos()],showTotal:false,note:'',phone:'',orient:(typeof S==='object'&&S&&S.orient)||'l',req:(typeof S==='object'&&S&&S.req)||REQ});
+const fresh=()=>({client:'',subj:'виготовлення та монтаж вивіски',vizLbl:'Візуалізація на фасаді',makLbl:'Конструктив і розміри',viz:[],mak:[],pos:[blankPos()],showTotal:false,note:'',phone:'',orient:(typeof S==='object'&&S&&S.orient)||'l',frames:(typeof S==='object'&&S&&'frames' in S)?S.frames:true,req:(typeof S==='object'&&S&&S.req)||REQ});
 const mk=(c,p)=>{const x=blankPos();Object.assign(x.c,c);Object.assign(x,gen(x.c));x.p=p;return x};
 const sample=()=>Object.assign(fresh(),{client:'Кав\'ярня «Зерно» (приклад)',pos:[
  mk({w:'3200',h:'600',faceCol:'чорний матовий',sideCol:'чорний матовий'},'48000'),
@@ -362,9 +368,9 @@ function sheetHTML(o){
     :`<div class="lh"><img class="lp" src="${LOGO}" alt="Prestige"><img class="lu" src="${UAVI}" alt="УАВІ"></div><div class="ln"></div><div class="req">${req}</div>`;
   const kt=o.first?`<div class="kt"><small>Комерційна пропозиція</small><h1>${[S.client,S.subj].filter(x=>String(x).trim()).map(esc).join('<br>')||'Тема пропозиції'}</h1></div>`:'';
   const cols=o.slots.map(sl=>`<div class="col">${sl.map(([p,n])=>posHTML(p,n)).join('')}</div>`).join('');
-  return`<div class="sheet ${land?'land':''}"><img class="wm" src="${WM}" alt="">${head}
+  return`<div class="sheet ${land?'land':''} ${S.frames?'fr':''}"><img class="wm" src="${WM}" alt="">${head}
     ${!o.first?'<div style="height:18px"></div>':''}
-    <div class="bd ${hasL?'':'full'}">${left}<div class="rw">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div>${land?band:''}</div></div>${!land&&band?`<div class="pband">${band}</div>`:''}
+    <div class="bd ${hasL?'':'full'}">${left}<div class="rw"><div class="tx">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div></div>${land?band:''}</div></div>${!land&&band?`<div class="pband">${band}</div>`:''}
     ${ftL||ftR?`<div class="ft"><div>${ftL}</div><div style="text-align:right">${ftR}</div></div>`:''}
   </div>`}
 function slotCount(first){const land=S.orient==='l',hasL=first&&S.viz.length;return hasL?1:2}
@@ -374,7 +380,8 @@ function paginate(items){
     const band=first&&S.mak.length>0,n=slotCount(first);
     box.innerHTML=sheetHTML({first,band,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:2});
     const rw=box.querySelector('.rw'),cs=box.querySelector('.cols'),kt=box.querySelector('.kt'),bn=rw.querySelector('.band');
-    const L=rw.clientHeight-(kt?kt.offsetHeight:0)-(bn?bn.offsetHeight+12:0);
+    const tx=rw.querySelector('.tx'),cst=getComputedStyle(tx),txPad=parseFloat(cst.paddingTop)+parseFloat(cst.paddingBottom)+parseFloat(cst.borderTopWidth)+parseFloat(cst.borderBottomWidth);
+    const L=tx.clientHeight-parseFloat(cst.paddingTop)-parseFloat(cst.paddingBottom)-(kt?kt.offsetHeight:0);
     const cols=[...cs.children];const slots=cols.map(()=>[]);
     for(let c=0;c<cols.length&&rest.length;c++){
       const col=cols[c];
@@ -388,8 +395,8 @@ function paginate(items){
     let bandH=0;
     if(band&&!slots.some(x=>x.length)&&rest.length){
       const col=cols[0];const t=document.createElement('div');t.innerHTML=posHTML(rest[0][0],rest[0][1]);col.appendChild(t.firstElementChild);
-      const free=rw.clientHeight-(kt?kt.offsetHeight:0)-col.scrollHeight-12;
-      if(free>=150){slots[0].push(rest.shift());bandH=Math.floor(free)}
+      const free=rw.clientHeight-txPad-(kt?kt.offsetHeight:0)-col.scrollHeight-14;
+      if(free>=110){slots[0].push(rest.shift());bandH=Math.floor(free)}
     }
     pages.push({first,band,bandH,slots});first=false;
   }
@@ -446,6 +453,7 @@ $('#lists').addEventListener('input',e=>{const k=e.target.dataset.list;if(!k)ret
 $('#resetLists').addEventListener('click',()=>{L=JSON.parse(JSON.stringify(LIST_DEF));saveL();listsUI();posUI()});
 function orUI(){document.querySelectorAll('[data-or]').forEach(b=>b.classList.toggle('on',b.dataset.or===S.orient))}
 document.querySelectorAll('[data-or]').forEach(b=>b.addEventListener('click',()=>{S.orient=b.dataset.or;orUI();render()}));
+$('#frames').checked=!!S.frames;$('#frames').addEventListener('change',e=>{S.frames=e.target.checked;render()});
 orUI();listsUI();thumbs();posUI();render();
 }
 </script>
