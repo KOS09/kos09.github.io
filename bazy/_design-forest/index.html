@@ -880,7 +880,7 @@ if (C.theme === "forest") {
   $("#fTitle").setAttribute("aria-label", C.heroTitle || C.name);
   if (C.heroGap) $("#fTitle").style.setProperty("--gap", C.heroGap);
   $("#fSub").remove();
-  $("#fNote").textContent = C.subline;
+  $("#fNote").remove();
   const ICO = {
     mountain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>',
     trees:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2l4 7H9l3 5H9v6H5v-6H2l3-5H3zM17 4l4 7h-2l3 5h-3v4h-4v-4h-3l3-5h-2z"/></svg>',
