@@ -188,10 +188,11 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
 .land .ln{margin:12px 0 0}
 .bd,.land .bd{margin-top:16px;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .bd.full,.land .bd.full{grid-template-columns:minmax(0,1fr)}
-.sheet .ps .ds{font-size:16px;line-height:1.38}.sheet .ps figure,.sheet .ps figure div{width:100px}.sheet .ps figure div{height:75px}.sheet .ps{padding-bottom:14px}
+.sheet .ps .ds{font-size:calc(16px*var(--k,1));line-height:1.38}.sheet .ps figure,.sheet .ps figure div{width:calc(100px*var(--k,1))}.sheet .ps figure div{height:calc(75px*var(--k,1))}.sheet .ps{padding-bottom:calc(14px*var(--k,1))}.sheet .ps .ds .gap{height:calc(8px*var(--k,1))}.sheet .ps figcaption{font-size:calc(11px*var(--k,1))}.sheet .ps .ph{margin-top:calc(10px*var(--k,1))}
 .pband{flex:none;height:420px;display:flex;flex-direction:column;margin-top:14px}.pband .blk.band{height:100%}.pband .blk.band{border-top:1px solid #e5e5e5}
 .kt small{font-size:25px}.land .kt small{font-size:30px}
-.sheet .ps h3{font-size:17px}.sheet .ps .pr{font-size:18px}
+.sheet .ps h3{font-size:calc(17px*var(--k,1))}.sheet .ps .pr{font-size:calc(18px*var(--k,1));margin-top:calc(10px*var(--k,1))}
+.sheet .kt small{font-size:calc(25px*var(--kt,1))}.sheet.land .kt small{font-size:calc(30px*var(--kt,1))}.sheet .kt h1{font-size:calc(22px*var(--kt,1));margin-bottom:calc(16px*var(--kt,1))}
 .ps{padding-bottom:18px}
 .ps h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:800}
 .ps .ds{font-size:18.7px;line-height:1.36}
@@ -367,7 +368,7 @@ function sheetHTML(o){
   const req=S.req.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
   const hasL=o.first&&S.viz.length;
   const left=hasL?`<div class="lc solo ${o.band?'wb':''}">${blk('v',S.vizLbl,S.viz)}</div>`:'';
-  const band=o.band?blk('m band',S.makLbl,S.mak).replace('class="blk m band"',`class="blk m band"${o.bandH?` style="height:${o.bandH}px"`:''}`):'';
+  const band=o.band?blk('m band',S.makLbl,S.mak):'';
   const sum=S.pos.reduce((a,p)=>a+(num(p.p)||0),0);
   const ftL=o.last?[S.note,S.phone?'Тел.: '+S.phone:''].filter(x=>String(x).trim()).map(esc).join('<br>'):'';
   const ftR=(o.last&&S.showTotal&&sum?`<div>Разом: <b>${money(sum)}</b></div>`:'')+(o.pages>1?`<div class="pn">сторінка ${o.no} з ${o.pages}</div>`:'');
@@ -378,43 +379,44 @@ function sheetHTML(o){
   const cols=o.slots.map(sl=>`<div class="col">${sl.map(([p,n])=>posHTML(p,n)).join('')}</div>`).join('');
   return`<div class="sheet ${land?'land':''} ${S.frames?'fr':''}"><img class="wm" src="${WM}" alt="">${head}
     ${!o.first?'<div style="height:18px"></div>':''}
-    <div class="bd ${hasL?'':'full'}">${left}<div class="rw"><div class="tx">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div></div>${land?band:''}</div></div>${!land&&band?`<div class="pband">${band}</div>`:''}
+    <div class="bd ${hasL?'':'full'}">${left}<div class="rw"><div class="tx" style="--k:${o.k||1};--kt:${Math.max(o.k||1,.75)}">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div></div>${land?band:''}</div></div>${!land&&band?`<div class="pband">${band}</div>`:''}
     ${ftL||ftR?`<div class="ft"><div>${ftL}</div><div style="text-align:right">${ftR}</div></div>`:''}
   </div>`}
-function slotCount(first){const land=S.orient==='l',hasL=first&&S.viz.length;return hasL?1:2}
-function paginate(items){
-  const box=$('#measure');const pages=[];let rest=items.slice(),first=true,guard=0;
-  while((rest.length||first)&&guard++<40){
-    const band=first&&S.mak.length>0,n=slotCount(first);
-    box.innerHTML=sheetHTML({first,band,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:2});
-    const rw=box.querySelector('.rw'),cs=box.querySelector('.cols'),kt=box.querySelector('.kt'),bn=rw.querySelector('.band');
-    const tx=rw.querySelector('.tx'),cst=getComputedStyle(tx),txPad=parseFloat(cst.paddingTop)+parseFloat(cst.paddingBottom)+parseFloat(cst.borderTopWidth)+parseFloat(cst.borderBottomWidth);
-    const L=tx.clientHeight-parseFloat(cst.paddingTop)-parseFloat(cst.paddingBottom)-(kt?kt.offsetHeight:0);
-    const cols=[...cs.children];const slots=cols.map(()=>[]);
-    for(let c=0;c<cols.length&&rest.length;c++){
-      const col=cols[c];
-      while(rest.length){
-        const t=document.createElement('div');t.innerHTML=posHTML(rest[0][0],rest[0][1]);const el=t.firstElementChild;col.appendChild(el);
-        if(col.scrollHeight>L+14&&(slots[c].length||band)){col.removeChild(el);break}
-        slots[c].push(rest.shift());
-        if(col.scrollHeight>L+14)break;
+function fitText(items,n){
+  const o={first:true,band:S.mak.length>0,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:1,k:1};
+  const box=$('#measure');box.innerHTML=sheetHTML(o);
+  const tx=box.querySelector('.tx'),kt=box.querySelector('.kt'),cols=[...box.querySelectorAll('.cols>.col')];
+  const cs=getComputedStyle(tx);
+  const els=items.map(([p,n])=>{const t=document.createElement('div');t.innerHTML=posHTML(p,n);return t.firstElementChild});
+  function place(k){
+    tx.style.setProperty('--k',k);tx.style.setProperty('--kt',Math.max(k,.75));
+    cols.forEach(c=>c.innerHTML='');
+    const avail=tx.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(kt?kt.offsetHeight:0);
+    const slots=cols.map(()=>[]);let c=0;
+    for(let i=0;i<els.length;i++){
+      cols[c].appendChild(els[i]);slots[c].push(items[i]);
+      if(cols[c].scrollHeight>avail+1){
+        if(slots[c].length>1&&c<cols.length-1){cols[c].removeChild(els[i]);slots[c].pop();c++;i--;continue}
+        return null;
       }
     }
-    let bandH=0;
-    if(band&&!slots.some(x=>x.length)&&rest.length){
-      const col=cols[0];const t=document.createElement('div');t.innerHTML=posHTML(rest[0][0],rest[0][1]);col.appendChild(t.firstElementChild);
-      const free=rw.clientHeight-txPad-(kt?kt.offsetHeight:0)-col.scrollHeight-14;
-      if(free>=110){slots[0].push(rest.shift());bandH=Math.floor(free)}
-    }
-    pages.push({first,band,bandH,slots});first=false;
+    return slots;
   }
-  box.innerHTML='';return pages;
+  let best=place(1),k=1;
+  if(!best){let lo=.4,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;const r=place(m);if(r){lo=m;best=r}else hi=m}k=lo;if(!best){best=null}}
+  box.innerHTML='';
+  return{k,slots:best};
 }
 function render(){
   const items=S.pos.filter(p=>p.t.trim()||p.d.trim()||String(p.p).trim()||p.imgs.length).map((p,i)=>[p,i+1]);
-  const pages=paginate(items);
-  $('#pages').innerHTML=pages.map((pg,i)=>sheetHTML({...pg,last:i===pages.length-1,no:i+1,pages:pages.length})).join('');
-  $('#fitnote').textContent=pages.length>1?`${pages.length} сторінки`:'1 сторінка';
+  let f=fitText(items,1);
+  if(f.k<.8&&items.length>1){const g=fitText(items,2);if(g.slots&&(!f.slots||g.k>f.k+.05))f=g}
+  const over=!f.slots;
+  const half=Math.ceil(items.length/2);
+  const slots=f.slots||(items.length>1?[items.slice(0,half),items.slice(half)]:[items]);
+  if(over)f.k=.4;
+  $('#pages').innerHTML=sheetHTML({first:true,band:S.mak.length>0,slots,last:true,no:1,pages:1,k:f.k});
+  $('#fitnote').textContent=over?'⚠ текст не влазить навіть дрібним шрифтом — скоротіть опис':f.k<.995?`1 сторінка · шрифт тексту ${Math.round(f.k*100)}%`:'1 сторінка';
   fit();save();
 }
 const sc=$('#scaler'),pg=$('#pages');
