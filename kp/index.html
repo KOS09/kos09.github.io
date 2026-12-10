@@ -34,11 +34,12 @@ button,input,textarea{font:inherit;color:inherit}
 .btn.pri{background:var(--acc);color:#fff}.btn.pri:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;border-color:#ffffff40;color:#fff}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #e31e2480;outline-offset:2px}
+.tseg{margin:0;border-color:#ffffff40;min-width:260px}.tseg button{color:#ffffffb0;padding:0 12px}.tseg button.on{background:#fff;color:#15171d}
 #msg{flex-basis:100%;font-size:14px;color:#ffd1d1}#msg:empty{display:none}
 </style>
 <header class="top">
   <div class="brand"><img id="toplogo" alt="Prestige"><div>Генератор КП<small>Українська рекламна агенція Prestige</small></div></div>
-  <div class="acts"><button class="btn ghost" id="clear">Нова КП</button><button class="btn pri" id="pdf">Завантажити PDF</button></div>
+  <div class="acts"><div class="seg tseg" role="group" aria-label="Орієнтація аркуша"><button data-or="l">Горизонтальний</button><button data-or="p">Вертикальний</button></div><button class="btn ghost" id="clear">Нова КП</button><button class="btn pri" id="pdf">Завантажити PDF</button></div>
   <div id="msg" role="status"></div>
 </header>
 
@@ -111,8 +112,6 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
   </details>
 
   <div class="box"><h2>Бланк</h2>
-    <span class="lab">Аркуш</span>
-    <div class="seg" role="group" aria-label="Орієнтація аркуша" style="margin-top:5px"><button data-or="p">Вертикальний</button><button data-or="l">Горизонтальний</button></div>
     <label class="chk"><input type="checkbox" id="frames"> Тонкі червоні рамки навколо блоків</label>
     <div class="f"><label for="req">Реквізити під шапкою</label><textarea id="req" data-k="req" style="min-height:110px;font-size:14px"></textarea></div>
     <p class="hint">Перший рядок буде жирним. Реквізити зберігаються для всіх наступних КП.</p>
