@@ -434,6 +434,17 @@ body.t-forest{
 .fcta{display:flex;flex-direction:column;align-items:center;gap:14px}
 .fmid{display:flex;justify-content:center;opacity:0;transform:scale(.94);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}.fmid.in{opacity:1;transform:none}
 .fmid .btn-primary{min-height:80px;padding:18px 60px;font-size:24px;border-radius:18px;white-space:nowrap}
+.fmid .aframe{position:relative;width:340px;height:300px;display:block;padding:0;border:0;background:none!important;box-shadow:none!important;filter:drop-shadow(0 16px 40px color-mix(in srgb,var(--accent) 45%,transparent));transition:transform .35s var(--ease-h),filter .35s}
+.fmid .aframe:hover{transform:translateY(-4px);filter:drop-shadow(0 20px 50px color-mix(in srgb,var(--accent) 70%,transparent))}
+.aframe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.aframe .roof{fill:#16231c;stroke:color-mix(in srgb,var(--accent) 60%,#fff);stroke-width:2;stroke-linejoin:round}
+.aframe .wood{fill:url(#afWood)}
+.aframe .glass{fill:url(#afGlass);transition:filter .35s}
+.aframe:hover .glass{filter:brightness(1.15)}
+.aframe .mull{stroke:#1d2a23;stroke-width:3;stroke-linecap:square}
+.aframe .deck{fill:var(--accent);stroke:color-mix(in srgb,var(--accent) 55%,#fff);stroke-width:1.5;transition:fill .3s}
+.aframe:hover .deck{fill:color-mix(in srgb,var(--accent) 85%,#fff)}
+.aframe span{position:absolute;left:0;right:0;bottom:15px;text-align:center;font-size:22px;font-weight:700;color:#fff;letter-spacing:.02em}
 @media(min-width:961px){.fh>.fcta{display:none}}
 .fcta .btn-primary{min-height:66px;padding:14px 64px;font-size:20px;border-radius:16px}
 .fcta small{font-size:13px;color:rgba(238,243,239,.7);letter-spacing:.04em}
@@ -898,7 +909,7 @@ if (C.theme === "forest") {
   const OK = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
   const cards = (C.heroCards || []).slice(0, 2);
   $("#fCards").innerHTML = cards.map(c => `<div class="fcard${c.img ? " has-im" : ""}">${c.img ? `<div class="fc-im">${img(c.img, "")}</div>` : ""}<div class="fc-b"><span class="ok">${OK}</span><h4>${ICO[c.icon] || ""}<span>${esc(c.title)}${c.hl ? ` <em>${esc(c.hl)}</em>` : ""}</span></h4><p>${esc(c.text)}</p></div></div>`).join("");
-  { const fc = $$("#fCards .fcard"); if (fc[0]) fc[0].insertAdjacentHTML("afterend", '<div class="fmid"><a href="#booking" class="btn btn-primary">Забронювати</a></div>'); }
+  { const fc = $$("#fCards .fcard"); if (fc[0]) fc[0].insertAdjacentHTML("afterend", '<div class="fmid"><a href="#booking" class="btn btn-primary aframe" aria-label="Забронювати"><svg viewBox="0 0 340 300" aria-hidden="true"><defs><linearGradient id="afWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient><linearGradient id="afGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#e59a4f"/></linearGradient></defs><path class="roof" d="M170 4 L336 246 H4 Z"/><path class="wood" d="M170 40 L304 236 H36 Z"/><path class="glass" d="M170 74 L266 222 H74 Z"/><path class="mull" d="M170 80V222M110 166H230M134 222V180M206 222V180"/><rect class="deck" x="0" y="244" width="340" height="56" rx="12"/></svg><span>Забронювати</span></a></div>'); }
   const vh = C.houses.findIndex(h => h.video), vsrc = C.servicesVideo || (vh > -1 ? C.houses[vh].video : "");
   if (vsrc) {
     $("#fCards").insertAdjacentHTML("beforeend", `<div class="fvid" id="fVid" role="button" aria-label="Відео">${C.servicesPoster ? img(C.servicesPoster, "") : `<video src="${vsrc}#t=1" muted playsinline preload="metadata"></video>`}<i></i></div>`);
