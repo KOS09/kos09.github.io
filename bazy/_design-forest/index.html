@@ -484,6 +484,13 @@ body.t-forest{
 .t-forest .mbar{background:rgba(12,19,16,.95)}
 .t-forest .lb{background:rgba(8,13,11,.96)}
 .t-forest .map iframe{filter:grayscale(.6) invert(.9) hue-rotate(80deg) contrast(.85) brightness(.85)}
+
+/* matrix A-frame model (forest, desktop) */
+.mx{display:none}
+@media(min-width:961px){.t-forest .mx{display:block;position:relative;margin-top:40px;width:100%;aspect-ratio:1/1.05;max-height:620px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 60%,rgba(40,120,70,.16),rgba(0,0,0,0) 65%),#070b09}
+.t-forest .book>div:first-child{position:sticky;top:110px}}
+.mx canvas{position:absolute;inset:0;width:100%;height:100%}
+.mx span{position:absolute;left:18px;bottom:14px;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(120,255,160,.55);text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -916,6 +923,54 @@ if (C.theme === "forest") {
     $("#fVid").onclick = () => openLb(0, [vsrc]);
   }
   setTimeout(() => { $("#fTitle").classList.add("in"); $$(".fcard,.fvid,.fmid").forEach(e => e.classList.add("in")); }, $("#intro") ? 900 : 120);
+
+  /* matrix A-frame model */
+  if (matchMedia("(min-width:961px)").matches) {
+    const host = $("#booking .book > div");
+    host.insertAdjacentHTML("beforeend", '<div class="mx rv" aria-hidden="true"><canvas id="mxC"></canvas><span id="mxL"></span></div>');
+    $("#mxL").textContent = `${C.name} · model v1.0`;
+    const cv = $("#mxC"), cx = cv.getContext("2d");
+    const G = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEF:+*<>=";
+    const rc = () => G[Math.random() * G.length | 0];
+    const P = [], add = (x, y, z, w) => P.push({ x, y, z, w, c: rc(), s: Math.random() * 10, k: Math.random() });
+    const seg = (a, b, w, st = .055) => { const d = Math.hypot(b[0]-a[0], b[1]-a[1], b[2]-a[2]), n = Math.max(2, Math.round(d / st)); for (let i = 0; i <= n; i++) { const t = i / n; add(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t, w); } };
+    const W = 1.15, H = 2.7, L = 1.15, B = -1.25;          // half-width, height, half-length, base y
+    const T = B + H;
+    const fl = [-W, B, L], fr = [W, B, L], ft = [0, T, L], bl = [-W, B, -L], br = [W, B, -L], bt = [0, T, -L];
+    [[fl,fr],[fl,ft],[fr,ft],[bl,br],[bl,bt],[br,bt],[ft,bt],[fl,bl],[fr,br]].forEach(([a,b]) => seg(a, b, 1));
+    // roof planes
+    for (let i = 1; i < 18; i++) { const t = i / 18; seg([-W*(1-t), B+H*t, L], [-W*(1-t), B+H*t, -L], .38, .11); seg([W*(1-t), B+H*t, L], [W*(1-t), B+H*t, -L], .38, .11); }
+    // front glass + mullions
+    const g = .78; seg([0, T-.25, L+.01], [0, B, L+.01], .85); seg([-W*g, B+.7, L+.01], [W*g, B+.7, L+.01], .85);
+    seg([-.32, B, L+.01], [-.32, B+.7, L+.01], .7); seg([.32, B, L+.01], [.32, B+.7, L+.01], .7);
+    // deck
+    const D = [[-W-.5, B, L+.9], [W+.5, B, L+.9], [W+.5, B, -L-.2], [-W-.5, B, -L-.2]];
+    for (let i = 0; i < 4; i++) seg(D[i], D[(i+1)%4], .55, .07);
+    for (let i = 1; i < 6; i++) { const z = L+.9 - i*.3; if (z > L) seg([-W-.5, B, z], [W+.5, B, z], .25, .09); }
+    // chan
+    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; add(W+.25+Math.cos(a)*.42, B+.32, L+.45+Math.sin(a)*.32, .8); add(W+.25+Math.cos(a)*.42, B, L+.45+Math.sin(a)*.32, .45); }
+    let vis = false, t0 = performance.now(), dpr = Math.min(2, devicePixelRatio || 1), Wc = 0, Hc = 0;
+    const size = () => { const r = cv.getBoundingClientRect(); Wc = r.width; Hc = r.height; cv.width = Wc * dpr; cv.height = Hc * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(draw); }).observe(cv);
+    function draw(now) {
+      if (!vis) return;
+      const t = (now - t0) / 1000, ang = t * .32, ca = Math.cos(ang), sa = Math.sin(ang), tilt = .22, ct = Math.cos(tilt), st = Math.sin(tilt);
+      cx.fillStyle = "rgba(7,11,9,.34)"; cx.fillRect(0, 0, Wc, Hc);
+      const sc = Math.min(Wc, Hc) * .18, ox = Wc / 2, oy = Hc * .5;
+      const R = P.map(p => { const x = p.x*ca - p.z*sa, z0 = p.x*sa + p.z*ca, y = p.y*ct - z0*st, z = p.y*st + z0*ct, f = 8 / (8 - z); return { p, X: ox + x*sc*f, Y: oy - y*sc*f, z, f }; }).sort((a, b) => a.z - b.z);
+      for (const r of R) {
+        const p = r.p; if (Math.random() < .02) p.c = rc();
+        const rain = ((p.k * 7 - p.y * .9 + t * .9) % 1 + 1) % 1, head = rain > .93;
+        const depth = .45 + .55 * (r.z + 2) / 4;
+        const a = Math.min(1, p.w * depth * (.35 + .9 * rain * rain));
+        cx.font = `${Math.round(10 + 5 * r.f * p.w)}px ui-monospace,Menlo,monospace`;
+        cx.fillStyle = head && p.w > .5 ? `rgba(210,255,220,${a})` : `rgba(70,${Math.round(190 + 60 * rain)},120,${a})`;
+        cx.fillText(p.c, r.X, r.Y);
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+  }
   const SOC = {
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 5 3.7c.8.6 1.9.1 2.1-.9l3-15c.2-1.2-.9-2.1-2.4-1.9zM9.4 14.6l9-7.4-7.1 8.6-.3 3.2z"/></svg>',
