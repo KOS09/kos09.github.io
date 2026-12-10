@@ -930,26 +930,20 @@ if (C.theme === "forest") {
     host.insertAdjacentHTML("beforeend", '<div class="mx rv" aria-hidden="true"><canvas id="mxC"></canvas><span id="mxL"></span></div>');
     $("#mxL").textContent = `${C.name} · model v1.0`;
     const cv = $("#mxC"), cx = cv.getContext("2d");
-    const G = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEF:+*<>=";
-    const rc = () => G[Math.random() * G.length | 0];
-    const P = [], add = (x, y, z, w) => P.push({ x, y, z, w, c: rc(), s: Math.random() * 10, k: Math.random() });
-    const seg = (a, b, w, st = .055) => { const d = Math.hypot(b[0]-a[0], b[1]-a[1], b[2]-a[2]), n = Math.max(2, Math.round(d / st)); for (let i = 0; i <= n; i++) { const t = i / n; add(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t, w); } };
-    const W = 1.15, H = 2.7, L = 1.15, B = -1.25;          // half-width, height, half-length, base y
-    const T = B + H;
+    const S = [], seg = (a, b, w) => S.push({ a: [...a], b: [...b], w });
+    const W = 1.15, H = 2.7, L = 1.15, B = -1.25, T = B + H;
     const fl = [-W, B, L], fr = [W, B, L], ft = [0, T, L], bl = [-W, B, -L], br = [W, B, -L], bt = [0, T, -L];
     [[fl,fr],[fl,ft],[fr,ft],[bl,br],[bl,bt],[br,bt],[ft,bt],[fl,bl],[fr,br]].forEach(([a,b]) => seg(a, b, 1));
-    // roof planes
-    for (let i = 1; i < 18; i++) { const t = i / 18; seg([-W*(1-t), B+H*t, L], [-W*(1-t), B+H*t, -L], .38, .11); seg([W*(1-t), B+H*t, L], [W*(1-t), B+H*t, -L], .38, .11); }
-    // front glass + mullions
-    const g = .78; seg([0, T-.25, L+.01], [0, B, L+.01], .85); seg([-W*g, B+.7, L+.01], [W*g, B+.7, L+.01], .85);
-    seg([-.32, B, L+.01], [-.32, B+.7, L+.01], .7); seg([.32, B, L+.01], [.32, B+.7, L+.01], .7);
-    // deck
+    for (let i = 1; i < 12; i++) { const t = i / 12; seg([-W*(1-t), B+H*t, L], [-W*(1-t), B+H*t, -L], .3); seg([W*(1-t), B+H*t, L], [W*(1-t), B+H*t, -L], .3); }
+    seg([0, T-.25, L], [0, B, L], .8); seg([-W*.78, B+.7, L], [W*.78, B+.7, L], .8);
+    seg([-.32, B, L], [-.32, B+.7, L], .6); seg([.32, B, L], [.32, B+.7, L], .6);
     const D = [[-W-.5, B, L+.9], [W+.5, B, L+.9], [W+.5, B, -L-.2], [-W-.5, B, -L-.2]];
-    for (let i = 0; i < 4; i++) seg(D[i], D[(i+1)%4], .55, .07);
-    for (let i = 1; i < 6; i++) { const z = L+.9 - i*.3; if (z > L) seg([-W-.5, B, z], [W+.5, B, z], .25, .09); }
-    // chan
-    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; add(W+.25+Math.cos(a)*.42, B+.32, L+.45+Math.sin(a)*.32, .8); add(W+.25+Math.cos(a)*.42, B, L+.45+Math.sin(a)*.32, .45); }
-    { const xs = P.map(p => p.x), ys = P.map(p => p.y), zs = P.map(p => p.z), mid = a => (Math.min(...a) + Math.max(...a)) / 2, mx = mid(xs), my = mid(ys), mz = mid(zs); P.forEach(p => { p.x -= mx; p.y -= my; p.z -= mz; }); }
+    for (let i = 0; i < 4; i++) seg(D[i], D[(i+1)%4], .55);
+    for (let i = 1; i < 4; i++) { const z = L+.9 - i*.22; seg([-W-.5, B, z], [W+.5, B, z], .22); }
+    for (let i = 0; i < 24; i++) { const a1 = i / 24 * Math.PI * 2, a2 = (i+1) / 24 * Math.PI * 2, c = (a, y) => [W+.25+Math.cos(a)*.42, y, L+.45+Math.sin(a)*.32];
+      seg(c(a1, B+.32), c(a2, B+.32), .75); seg(c(a1, B), c(a2, B), .4); if (i % 6 === 0) seg(c(a1, B), c(a1, B+.32), .4); }
+    { const all = S.flatMap(s => [s.a, s.b]), mid = k => (Math.min(...all.map(p => p[k])) + Math.max(...all.map(p => p[k]))) / 2, m = [mid(0), mid(1), mid(2)];
+      S.forEach(s => [s.a, s.b].forEach(p => { p[0] -= m[0]; p[1] -= m[1]; p[2] -= m[2]; })); }
     let vis = false, t0 = performance.now(), dpr = Math.min(2, devicePixelRatio || 1), Wc = 0, Hc = 0;
     const size = () => { const r = cv.getBoundingClientRect(); Wc = r.width; Hc = r.height; cv.width = Wc * dpr; cv.height = Hc * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     size(); new ResizeObserver(size).observe(cv);
@@ -957,18 +951,21 @@ if (C.theme === "forest") {
     function draw(now) {
       if (!vis) return;
       const t = (now - t0) / 1000, ang = t * .32, ca = Math.cos(ang), sa = Math.sin(ang), tilt = .22, ct = Math.cos(tilt), st = Math.sin(tilt);
-      cx.fillStyle = "rgba(7,11,9,.34)"; cx.fillRect(0, 0, Wc, Hc);
-      const sc = Math.min(Wc, Hc) * .19, ox = Wc / 2, oy = Hc * .45;
-      const R = P.map(p => { const x = p.x*ca - p.z*sa, z0 = p.x*sa + p.z*ca, y = p.y*ct - z0*st, z = p.y*st + z0*ct, f = 8 / (8 - z); return { p, X: ox + x*sc*f, Y: oy - y*sc*f, z, f }; }).sort((a, b) => a.z - b.z);
+      cx.clearRect(0, 0, Wc, Hc);
+      const sc = Math.min(Wc, Hc) * .19, ox = Wc / 2, oy = Hc * .44;
+      const pr = p => { const x = p[0]*ca - p[2]*sa, z0 = p[0]*sa + p[2]*ca, y = p[1]*ct - z0*st, z = p[1]*st + z0*ct, f = 8 / (8 - z); return [ox + x*sc*f, oy - y*sc*f, z]; };
+      const scan = 1.6 - ((t * .45) % 1) * 3.4;
+      const R = S.map(s => { const A = pr(s.a), Bp = pr(s.b); return { s, A, B: Bp, z: (A[2] + Bp[2]) / 2, y: (s.a[1] + s.b[1]) / 2 }; }).sort((a, b) => a.z - b.z);
+      cx.lineCap = "round";
       for (const r of R) {
-        const p = r.p; if (Math.random() < .02) p.c = rc();
-        const rain = ((p.k * 7 - p.y * .9 + t * .9) % 1 + 1) % 1, head = rain > .93;
-        const depth = .45 + .55 * (r.z + 2) / 4;
-        const a = Math.min(1, p.w * depth * (.35 + .9 * rain * rain));
-        cx.font = `${Math.round(10 + 5 * r.f * p.w)}px ui-monospace,Menlo,monospace`;
-        cx.fillStyle = head && p.w > .5 ? `rgba(210,255,220,${a})` : `rgba(70,${Math.round(190 + 60 * rain)},120,${a})`;
-        cx.fillText(p.c, r.X, r.Y);
+        const depth = .4 + .6 * (r.z + 2) / 4, band = Math.exp(-((r.y - scan) ** 2) / .06);
+        const a = Math.min(1, r.s.w * depth * .9 + band * .6);
+        cx.strokeStyle = `rgba(${Math.round(60 + 150 * band)},${Math.round(200 + 55 * band)},${Math.round(120 + 80 * band)},${a})`;
+        cx.lineWidth = (r.s.w > .5 ? 2 : 1.1) * (1 + band * .6);
+        cx.shadowColor = "rgba(80,255,150,.6)"; cx.shadowBlur = r.s.w > .5 ? 8 + band * 10 : 0;
+        cx.beginPath(); cx.moveTo(r.A[0], r.A[1]); cx.lineTo(r.B[0], r.B[1]); cx.stroke();
       }
+      cx.shadowBlur = 0;
       if (!reduce) requestAnimationFrame(draw);
     }
   }
