@@ -491,6 +491,24 @@ body.t-forest{
 }
 .mx canvas{position:absolute;inset:0;width:100%;height:100%}
 .mx span{position:absolute;left:18px;bottom:14px;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(120,255,160,.55);text-transform:uppercase}
+
+/* forest: primary buttons v2 (pill + A-frame icon + arrow + shine) */
+.t-forest .btn-primary:not(.aframe){position:relative;overflow:hidden;border-radius:999px;padding-left:22px;padding-right:22px;gap:12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000) 100%);
+  border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 28px -12px color-mix(in srgb,var(--accent) 90%,transparent)}
+.t-forest .btn-primary:not(.aframe)::before{content:"";width:18px;height:18px;flex:none;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 22 21.5H2z'/%3E%3Cpath d='M12 10v11.5M8.5 21.5v-5h7v5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 22 21.5H2z'/%3E%3Cpath d='M12 10v11.5M8.5 21.5v-5h7v5'/%3E%3C/svg%3E") center/contain no-repeat}
+.t-forest .btn-primary:not(.aframe)::after{content:"→";font-weight:600;transition:transform .3s var(--ease-h)}
+.t-forest .btn-primary:not(.aframe):hover::after{transform:translateX(4px)}
+.t-forest .btn-primary:not(.aframe) .shine,.t-forest .btn-primary:not(.aframe)>i.sh{display:none}
+.t-forest .btn-primary:not(.aframe){background-size:100% 100%}
+.t-forest .btn-primary:not(.aframe):hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 65%,#fff) 0%,color-mix(in srgb,var(--accent) 90%,#fff) 55%,var(--accent) 100%)}
+.t-forest .btn-primary:not(.aframe){isolation:isolate}
+.t-forest .btn-primary:not(.aframe)>.gl{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.t-forest .btn-primary:not(.aframe):hover>.gl{transform:translateX(120%)}
+.t-forest .btn-primary.pend::after{content:"→";position:static;width:auto;height:auto;background:none;border:0;border-radius:0;animation:none}
+.t-forest .btn-primary.pend{animation:bpulse 2s infinite}
 </style>
 </head>
 <body>
@@ -969,6 +987,7 @@ if (C.theme === "forest") {
       if (!reduce) requestAnimationFrame(draw);
     }
   }
+  $$(".btn-primary:not(.aframe)").forEach(b => b.insertAdjacentHTML("beforeend", '<span class="gl" aria-hidden="true"></span>'));
   const SOC = {
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 5 3.7c.8.6 1.9.1 2.1-.9l3-15c.2-1.2-.9-2.1-2.4-1.9zM9.4 14.6l9-7.4-7.1 8.6-.3 3.2z"/></svg>',
