@@ -140,11 +140,10 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
 .sheet.land>.wm{width:30%}
 .lh{display:flex;justify-content:space-between;align-items:center}
 .lh .lp{height:58px}.lh .lu{height:62px}
-.land .lh .lp{height:48px}.land .lh .lu{height:52px}
+.land .lh .lp{height:44px}.land .lh .lu{height:50px}
 .ln{position:relative;height:8px;margin:14px 0 7px}
 .ln::before{content:"";position:absolute;right:0;top:0;width:55%;height:3px;background:linear-gradient(90deg,#1d5f8a00,#1d5f8a)}
 .ln::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#e31e24}
-.land .ln{margin:10px 0 5px}
 .req{text-align:center;font-size:9.6px;line-height:1.45;color:#222}
 .req p{margin:0}.req p:first-child{font-weight:700;font-size:10.4px}
 .ttl{text-align:center;margin:14px 0 14px}
@@ -157,9 +156,18 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
 .blk .lb{font-size:11.5px;font-weight:800;margin-bottom:6px;color:#333}
 .ims{display:flex;flex-direction:column;gap:8px}
 .ims img{display:block;max-width:100%;max-height:420px;width:auto;height:auto}
-.land .ims img{max-height:250px}
+.land .ims img{max-height:300px}
 .empty{height:180px;border:1.5px dashed #d4d1ca;border-radius:6px;color:#9a978f;display:grid;place-items:center;font-weight:600;font-size:12px;text-align:center;padding:8px;background:#fff}
-.rc{position:relative;min-height:0;overflow:hidden}
+.rw{display:flex;flex-direction:column;min-height:0}
+.cols{flex:1;min-height:0;display:grid;gap:26px}
+.cols>.col{min-height:0;overflow:hidden}
+.kt small{display:block;color:#e31e24;font-weight:800;font-size:13px}
+.kt h1{font-size:23px;line-height:1.2;margin:3px 0 16px;font-weight:800;text-wrap:balance}
+.lhl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px}
+.lhl .req{font-size:9px;line-height:1.5}.lhl .req p:first-child{font-size:10px}
+.land .ln{margin:12px 0 0}
+.land .bd{margin-top:16px;gap:26px}
+.land .ps h3{font-size:19px}.land .ps .pr{font-size:20px}
 .ps{padding-bottom:18px}
 .ps h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:800}
 .ps .ds{font-size:18.7px;line-height:1.36}
@@ -331,28 +339,40 @@ function sheetHTML(o){
   const land=S.orient==='l';
   const title=['Комерційна пропозиція',S.client,S.subj].filter(x=>String(x).trim()).map(esc).join('<br>');
   const req=S.req.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
-  const hasL=o.first&&(S.viz.length||S.mak.length||S.showEmpty);
-  const left=hasL?`<div class="lc">${blk(S.mak.length||S.showEmpty?'v':'only',S.vizLbl,S.viz)}${S.mak.length||S.showEmpty?blk('m',S.makLbl,S.mak):''}</div>`:'';
+  const hasL=o.first&&(S.viz.length||S.mak.length);
+  const left=hasL?`<div class="lc">${blk('v',S.vizLbl,S.viz)}${S.mak.length?blk('m',S.makLbl,S.mak):''}</div>`:'';
   const sum=S.pos.reduce((a,p)=>a+(num(p.p)||0),0);
   const ftL=o.last?[S.note,S.phone?'Тел.: '+S.phone:''].filter(x=>String(x).trim()).map(esc).join('<br>'):'';
   const ftR=(o.last&&S.showTotal&&sum?`<div>Разом: <b>${money(sum)}</b></div>`:'')+(o.pages>1?`<div class="pn">сторінка ${o.no} з ${o.pages}</div>`:'');
-  return`<div class="sheet ${land?'land':''}"><img class="wm" src="${WM}" alt="">
-    <div class="lh"><img class="lp" src="${LOGO}" alt="Prestige"><img class="lu" src="${UAVI}" alt="УАВІ"></div>
-    <div class="ln"></div><div class="req">${req}</div>
-    ${o.first?`<div class="ttl"><h1>${title}</h1></div>`:'<div style="height:16px"></div>'}
-    <div class="bd ${hasL?'':'full'}">${left}<div class="rc">${o.items.map(([p,n])=>posHTML(p,n)).join('')}</div></div>
+  const head=land
+    ?`<div class="lh lhl"><img class="lp" src="${LOGO}" alt="Prestige"><div class="req">${req}</div><img class="lu" src="${UAVI}" alt="УАВІ"></div><div class="ln"></div>`
+    :`<div class="lh"><img class="lp" src="${LOGO}" alt="Prestige"><img class="lu" src="${UAVI}" alt="УАВІ"></div><div class="ln"></div><div class="req">${req}</div>`;
+  const kt=land&&o.first?`<div class="kt"><small>Комерційна пропозиція</small><h1>${[S.client,S.subj].filter(x=>String(x).trim()).map(esc).join('<br>')||'Тема пропозиції'}</h1></div>`:'';
+  const cols=o.slots.map(sl=>`<div class="col">${sl.map(([p,n])=>posHTML(p,n)).join('')}</div>`).join('');
+  return`<div class="sheet ${land?'land':''}"><img class="wm" src="${WM}" alt="">${head}
+    ${!land&&o.first?`<div class="ttl"><h1>${title}</h1></div>`:''}${!o.first?'<div style="height:18px"></div>':''}
+    <div class="bd ${hasL?'':'full'}">${left}<div class="rw">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div></div></div>
     ${ftL||ftR?`<div class="ft"><div>${ftL}</div><div style="text-align:right">${ftR}</div></div>`:''}
   </div>`}
+function slotCount(first){const land=S.orient==='l',hasL=first&&(S.viz.length||S.mak.length);return land?(hasL?2:3):1}
 function paginate(items){
   const box=$('#measure');const pages=[];let rest=items.slice(),first=true,guard=0;
-  while(guard++<30){
-    box.innerHTML=sheetHTML({first,items:rest,last:true,no:1,pages:2});
-    const rc=box.querySelector('.rc'),H=rc.clientHeight;const ps=[...rc.children];
-    let k=ps.findIndex(e=>e.offsetTop+e.offsetHeight-14>H);if(k<0)k=ps.length;
-    if(k===0)k=1;
-    pages.push({first,items:rest.slice(0,k)});rest=rest.slice(k);first=false;
-    if(!rest.length)break;
+  while(rest.length&&guard++<40){
+    const n=slotCount(first);
+    box.innerHTML=sheetHTML({first,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:2});
+    const cols=[...box.querySelectorAll('.cols>.col')];const slots=cols.map(()=>[]);
+    for(let c=0;c<cols.length&&rest.length;c++){
+      const col=cols[c];
+      while(rest.length){
+        const it=rest[0];const tmp=document.createElement('div');tmp.innerHTML=posHTML(it[0],it[1]);const el=tmp.firstElementChild;col.appendChild(el);
+        if(col.scrollHeight>col.clientHeight+18&&slots[c].length){col.removeChild(el);break}
+        slots[c].push(rest.shift());
+        if(col.scrollHeight>col.clientHeight+18)break;
+      }
+    }
+    pages.push({first,slots});first=false;
   }
+  if(!pages.length)pages.push({first:true,slots:Array.from({length:slotCount(true)},()=>[])});
   box.innerHTML='';return pages;
 }
 function render(){
