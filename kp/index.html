@@ -48,7 +48,7 @@ button,input,textarea{font:inherit;color:inherit}
 body:not(.v-ed) .wrap,body:not(.v-ed) .only-ed{display:none!important}
 body:not(.v-cab) #cab,body:not(.v-cab) .only-cab{display:none!important}
 body:not(.v-auth) #gate{display:none!important}
-.cst{font-size:13px;color:#ffffffb0;align-self:center;min-width:120px}.cst.bad{color:#ffb4b4}
+.cst{font-size:13px;color:#ffffffb0;align-self:center;width:190px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cst.bad{color:#ffb4b4}
 .who{font-size:14px;color:#ffffffc0;align-self:center;overflow-wrap:anywhere}
 #gate{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:32px 16px}
 .gc{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px}
@@ -104,7 +104,7 @@ body:not(.v-auth) #gate{display:none!important}
   body.v-ed{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
   .top{flex:none}
   .wrap{flex:1;min-height:0;width:100%;align-items:stretch;padding-top:0;padding-bottom:0}
-  .ed,.pv{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:24px 4px 40px}
+  .ed,.pv{height:100%;overflow-y:scroll;scrollbar-gutter:stable;overscroll-behavior:contain;padding:24px 4px 40px}
   .pv{position:static}
   .ed{align-content:start}
 }
@@ -470,8 +470,9 @@ function render(){
   fit();save();
 }
 const sc=$('#scaler'),pg=$('#pages');
-function fit(){const W=S.orient==='l'?1123:794;pg.style.width=W+'px';const k=Math.min(1,sc.clientWidth/W);pg.style.transform=`scale(${k})`;sc.style.height=pg.scrollHeight*k+'px'}
-const ro=new ResizeObserver(fit);ro.observe(sc);
+let lastW=0;
+function fit(){const W=S.orient==='l'?1123:794;pg.style.width=W+'px';const cw=sc.clientWidth;const k=Math.min(1,cw/W);pg.style.transform=`scale(${k})`;sc.style.height=Math.ceil(pg.scrollHeight*k)+'px';lastW=cw}
+const ro=new ResizeObserver(()=>{if(Math.abs(sc.clientWidth-lastW)>1)fit()});ro.observe(sc);
 document.fonts&&document.fonts.ready.then(render);
 
 /* pdf */
