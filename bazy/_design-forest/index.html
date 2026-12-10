@@ -509,6 +509,18 @@ body.t-forest{
 .t-forest .btn-primary:not(.aframe):hover>.gl{transform:translateX(120%)}
 .t-forest .btn-primary.pend::after{content:"→";position:static;width:auto;height:auto;background:none;border:0;border-radius:0;animation:none}
 .t-forest .btn-primary.pend{animation:bpulse 2s infinite}
+
+/* hero cutout: house in front of the title */
+.hcut{display:none}
+.t-forest.has-cut .hero-ph{height:100%}
+.t-forest.has-cut .hcut{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;background-repeat:no-repeat;background-size:cover;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;will-change:transform;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.t-forest.has-cut .hero::after{z-index:1}
+.t-forest.has-cut .fh{z-index:auto}
+.t-forest.has-cut .ft{position:relative;z-index:2}
+@media(min-width:961px){.t-forest.has-cut .ft{font-size:clamp(56px,7.2vw,140px);display:grid;grid-template-columns:1fr 1fr;column-gap:23vw;transform:translateX(.8vw)}.t-forest.has-cut .ft span:first-child{justify-self:end}.t-forest.has-cut .ft span:last-child{justify-self:start}}
+@media(max-width:960px){.t-forest.has-cut .hcut{display:none}}
+.t-forest.has-cut .fcards,.t-forest.has-cut .fh>.fcta{position:relative;z-index:4}
+@media(min-width:961px){.t-forest.has-cut .fmid{visibility:hidden}.t-forest.has-cut .fh>.fcta{display:flex}}
 </style>
 </head>
 <body>
@@ -535,6 +547,7 @@ body.t-forest{
 <main>
 <section class="hero" id="top">
   <div class="hero-ph ph" id="heroPh"><img id="heroImg" alt="" fetchpriority="high"></div>
+  <div class="hcut" id="hCut" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <span class="badge" id="badge"><i></i><span></span></span>
     <h1 id="h1"></h1>
@@ -678,10 +691,11 @@ const CONFIG = {
   logo: "img/logo.png",
   favicon: "img/logo.png",
   badge: "Струцівка · Житомир / Коростишів",
-  heroImg: "img/bh-front.jpg",
-  heroPos: "58% 60%",
+  heroImg: "img/hero-ai.jpg",
+  heroCut: "img/hero-cut.png",
+  heroPos: "50% 70%",
   heroTitle: "Hata A-Frame",
-  heroGap: ".22em",
+  heroGap: "2.35em",
   heroCards: [
     { icon:"trees", title:"Відпочинок біля лісу", hl:"і річки", text:"Трикутні екобудиночки та геокупол на закритих територіях. У кожного — тераса, чан-джакузі, зона вогнища й мангал." },
     { icon:"fire", title:"Чан", hl:"під зорями", text:"Гарячий чан з гідромасажем просто біля будиночка. До чану видаємо халати.", img:"img/a1-chan.jpg" }
@@ -988,6 +1002,12 @@ if (C.theme === "forest") {
     }
   }
   $$(".btn-primary:not(.aframe)").forEach(b => b.insertAdjacentHTML("beforeend", '<span class="gl" aria-hidden="true"></span>'));
+  if (C.heroCut) {
+    document.body.classList.add("has-cut");
+    const hc = $("#hCut"), pos = C.heroPos || "center";
+    hc.style.backgroundImage = `url(${C.heroImg})`; hc.style.backgroundPosition = pos;
+    hc.style.webkitMaskImage = hc.style.maskImage = `url(${C.heroCut})`; hc.style.webkitMaskPosition = hc.style.maskPosition = pos;
+  }
   const SOC = {
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 5 3.7c.8.6 1.9.1 2.1-.9l3-15c.2-1.2-.9-2.1-2.4-1.9zM9.4 14.6l9-7.4-7.1 8.6-.3 3.2z"/></svg>',
@@ -1023,7 +1043,7 @@ function onScroll() {
   const vh = innerHeight, y = scrollY;
   hdr.classList.toggle("sc", y > 40);
   if (!reduce) {
-    if (y < vh * 1.2) heroPh.style.transform = `translate3d(0,${y * 0.2}px,0)`;
+    if (y < vh * 1.2) { heroPh.style.transform = `translate3d(0,${y * 0.2}px,0)`; const hc = $("#hCut"); if (hc) hc.style.transform = heroPh.style.transform; }
     prs.forEach(el => { const r = el.getBoundingClientRect(); const p = clamp((vh - r.top) / (vh * 0.7)); el.style.clipPath = `inset(0 ${30 * (1 - p)}%)`; });
     lines.forEach(el => { const r = el.getBoundingClientRect(); el.style.transform = `scaleX(${clamp((vh - r.top) / (vh * 0.4))})`; });
   }
