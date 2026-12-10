@@ -487,8 +487,8 @@ body.t-forest{
 
 /* matrix A-frame model (forest, desktop) */
 .mx{display:none}
-@media(min-width:961px){.t-forest .mx{display:block;position:relative;margin-top:40px;width:100%;aspect-ratio:1/1.05;max-height:620px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 60%,rgba(40,120,70,.16),rgba(0,0,0,0) 65%),#070b09}
-.t-forest .book>div:first-child{position:sticky;top:110px}}
+@media(min-width:961px){.t-forest .book{align-items:stretch}.t-forest .book>div:first-child{display:flex;flex-direction:column}.t-forest .mx{display:block;position:relative;margin-top:32px;width:100%;flex:1;min-height:220px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 60%,rgba(40,120,70,.16),rgba(0,0,0,0) 65%),#070b09}
+}
 .mx canvas{position:absolute;inset:0;width:100%;height:100%}
 .mx span{position:absolute;left:18px;bottom:14px;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(120,255,160,.55);text-transform:uppercase}
 </style>
@@ -949,15 +949,16 @@ if (C.theme === "forest") {
     for (let i = 1; i < 6; i++) { const z = L+.9 - i*.3; if (z > L) seg([-W-.5, B, z], [W+.5, B, z], .25, .09); }
     // chan
     for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; add(W+.25+Math.cos(a)*.42, B+.32, L+.45+Math.sin(a)*.32, .8); add(W+.25+Math.cos(a)*.42, B, L+.45+Math.sin(a)*.32, .45); }
+    { const xs = P.map(p => p.x), ys = P.map(p => p.y), zs = P.map(p => p.z), mid = a => (Math.min(...a) + Math.max(...a)) / 2, mx = mid(xs), my = mid(ys), mz = mid(zs); P.forEach(p => { p.x -= mx; p.y -= my; p.z -= mz; }); }
     let vis = false, t0 = performance.now(), dpr = Math.min(2, devicePixelRatio || 1), Wc = 0, Hc = 0;
     const size = () => { const r = cv.getBoundingClientRect(); Wc = r.width; Hc = r.height; cv.width = Wc * dpr; cv.height = Hc * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size(); addEventListener("resize", size);
+    size(); new ResizeObserver(size).observe(cv);
     new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(draw); }).observe(cv);
     function draw(now) {
       if (!vis) return;
       const t = (now - t0) / 1000, ang = t * .32, ca = Math.cos(ang), sa = Math.sin(ang), tilt = .22, ct = Math.cos(tilt), st = Math.sin(tilt);
       cx.fillStyle = "rgba(7,11,9,.34)"; cx.fillRect(0, 0, Wc, Hc);
-      const sc = Math.min(Wc, Hc) * .18, ox = Wc / 2, oy = Hc * .5;
+      const sc = Math.min(Wc, Hc) * .19, ox = Wc / 2, oy = Hc * .45;
       const R = P.map(p => { const x = p.x*ca - p.z*sa, z0 = p.x*sa + p.z*ca, y = p.y*ct - z0*st, z = p.y*st + z0*ct, f = 8 / (8 - z); return { p, X: ox + x*sc*f, Y: oy - y*sc*f, z, f }; }).sort((a, b) => a.z - b.z);
       for (const r of R) {
         const p = r.p; if (Math.random() < .02) p.c = rc();
