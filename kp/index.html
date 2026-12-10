@@ -84,6 +84,7 @@ body:not(.v-auth) #gate{display:none!important}
       <label class="chk" id="gremw"><input type="checkbox" id="grem" checked> Запамʼятати мене на цьому пристрої</label>
       <button class="btn pri" id="gb" type="submit">Увійти</button>
       <p id="gmsg" role="status"></p>
+      <button type="button" class="lnk" id="gresend" style="display:none">Надіслати лист підтвердження ще раз</button>
       <button type="button" class="lnk" id="gforgot">Забули пароль?</button>
       <button type="button" class="lnk" id="gback">← Назад до входу</button>
     </form>
@@ -643,7 +644,7 @@ function gate(m){gm=m;
   $('#gsub').textContent=m==='reset'?'Вкажіть пошту, і ми надішлемо посилання для зміни пароля.':m==='newpass'?'Придумайте новий пароль для входу.':'Ваші комерційні пропозиції зберігаються в особистому кабінеті.';
   gmsg('');
 }
-const gmsg=(t,k)=>{const e=$('#gmsg');e.textContent=t;e.className=k||''};
+const gmsg=(t,k)=>{if(!t&&$('#gresend'))$('#gresend').style.display='none';const e=$('#gmsg');e.textContent=t;e.className=k||''};
 function uaErr(e){const m=(e&&e.message||'').toLowerCase();
   if(m.includes('invalid login'))return'Невірна пошта або пароль.';
   if(m.includes('already registered')||m.includes('already been registered'))return'Ця пошта вже зареєстрована. Увійдіть або відновіть пароль.';
@@ -654,6 +655,9 @@ function uaErr(e){const m=(e&&e.message||'').toLowerCase();
   if(m.includes('fetch')||m.includes('network'))return'Немає звʼязку з сервером. Перевірте інтернет.';
   return'Щось пішло не так: '+(e&&e.message||'спробуйте ще раз')+'.'}
 document.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>gate(b.dataset.gm)));
+$('#gresend').addEventListener('click',async()=>{const email=$('#ge').value.trim();if(!email){gmsg('Вкажіть пошту.','bad');return}
+  const{error}=await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(error)gmsg(uaErr(error),'bad');else{gmsg('Лист надіслано ще раз на '+email+'.','ok');$('#gresend').style.display='none'}});
 $('#gforgot').addEventListener('click',()=>gate('reset'));$('#gback').addEventListener('click',()=>gate('login'));
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();
   if(!sb){gmsg('Немає звʼязку з сервером. Перевірте інтернет і оновіть сторінку.','bad');return}
@@ -670,7 +674,7 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();
       if(!data.session){gate('login');gmsg('Ми надіслали лист на '+email+'. Підтвердіть пошту й увійдіть.','ok')}}
     else if(gm==='reset'){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});if(error)throw error;gmsg('Лист надіслано на '+email+'. Перейдіть за посиланням у ньому.','ok')}
     else{const{error}=await sb.auth.updateUser({password:pass});if(error)throw error;recovering=false;gmsg('Пароль змінено.','ok');const s=await sb.auth.getSession();if(s.data.session){user=null;onUser(s.data.session.user)}}
-  }catch(x){gmsg(uaErr(x),'bad')}
+  }catch(x){gmsg(uaErr(x),'bad');if(/not confirmed/i.test(x&&x.message||''))$('#gresend').style.display=''}
   b.disabled=false;b.textContent=bt;
 });
 
