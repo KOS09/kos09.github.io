@@ -411,9 +411,11 @@ body.t-forest{
 .ft .fl{color:var(--acc2);font-size:1.18em;line-height:.8;display:inline-block;vertical-align:bottom;margin-right:.02em}
 .fsub{margin-top:22px;font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,243,239,.78);text-align:center}
 .fcards{position:relative;flex:1;width:100%;min-height:220px;margin-top:3vh}
-.fcard{position:absolute;top:14%;width:min(470px,33vw);display:flex;gap:0;border-radius:16px;opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.fcards{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;align-content:center;gap:3vw}
+.fcard{position:relative;width:100%;max-width:470px;display:flex;gap:0;border-radius:16px;opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .fcard.in{opacity:1;transform:none}
-.fcard:nth-child(1){left:0;transition-delay:.35s}.fcard:nth-child(2){right:0;transition-delay:.5s}
+.fcard:nth-child(1){justify-self:start;transition-delay:.35s}.fcard:nth-child(3){justify-self:end;transition-delay:.5s}
+.fcard:nth-child(2){transition-delay:.5s}
 .fcard .fc-b{flex:1;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:34px 30px 30px;position:relative}
 .fcard .fc-im{width:40%;flex:none;position:relative;border-radius:16px 0 0 16px;overflow:hidden;border:1px solid var(--line);border-right:0;margin-right:-14px}
 .fcard .fc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -430,7 +432,10 @@ body.t-forest{
 .fvid i{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center}
 .fvid i::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .fcta{display:flex;flex-direction:column;align-items:center;gap:14px}
-.fcta .btn-primary{min-height:62px;padding:14px 64px;font-size:19px;border-radius:14px}
+.fmid{display:flex;justify-content:center;opacity:0;transform:scale(.94);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}.fmid.in{opacity:1;transform:none}
+.fmid .btn-primary{min-height:80px;padding:18px 60px;font-size:24px;border-radius:18px;white-space:nowrap}
+@media(min-width:961px){.fh>.fcta{display:none}}
+.fcta .btn-primary{min-height:66px;padding:14px 64px;font-size:20px;border-radius:16px}
 .fcta small{font-size:13px;color:rgba(238,243,239,.7);letter-spacing:.04em}
 @media(max-width:960px){
   .t-forest .fh{padding:104px 16px 28px}
@@ -440,6 +445,8 @@ body.t-forest{
   .fcard{position:relative;top:auto;left:auto!important;right:auto!important;width:82%;flex:none;scroll-snap-align:center;margin-top:12px}
   .fcard .fc-im{display:none}
   .fvid{display:none}
+  .fmid{display:none}
+  .fh>.fcta{width:100%}
   .fcta .btn-primary{width:100%;padding:14px 20px;font-size:17px}
 }
 /* sections */
@@ -891,12 +898,13 @@ if (C.theme === "forest") {
   const OK = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
   const cards = (C.heroCards || []).slice(0, 2);
   $("#fCards").innerHTML = cards.map(c => `<div class="fcard${c.img ? " has-im" : ""}">${c.img ? `<div class="fc-im">${img(c.img, "")}</div>` : ""}<div class="fc-b"><span class="ok">${OK}</span><h4>${ICO[c.icon] || ""}<span>${esc(c.title)}${c.hl ? ` <em>${esc(c.hl)}</em>` : ""}</span></h4><p>${esc(c.text)}</p></div></div>`).join("");
+  { const fc = $$("#fCards .fcard"); if (fc[0]) fc[0].insertAdjacentHTML("afterend", '<div class="fmid"><a href="#booking" class="btn btn-primary">Забронювати</a></div>'); }
   const vh = C.houses.findIndex(h => h.video), vsrc = C.servicesVideo || (vh > -1 ? C.houses[vh].video : "");
   if (vsrc) {
     $("#fCards").insertAdjacentHTML("beforeend", `<div class="fvid" id="fVid" role="button" aria-label="Відео">${C.servicesPoster ? img(C.servicesPoster, "") : `<video src="${vsrc}#t=1" muted playsinline preload="metadata"></video>`}<i></i></div>`);
     $("#fVid").onclick = () => openLb(0, [vsrc]);
   }
-  setTimeout(() => { $("#fTitle").classList.add("in"); $$(".fcard,.fvid").forEach(e => e.classList.add("in")); }, $("#intro") ? 900 : 120);
+  setTimeout(() => { $("#fTitle").classList.add("in"); $$(".fcard,.fvid,.fmid").forEach(e => e.classList.add("in")); }, $("#intro") ? 900 : 120);
   const SOC = {
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 5 3.7c.8.6 1.9.1 2.1-.9l3-15c.2-1.2-.9-2.1-2.4-1.9zM9.4 14.6l9-7.4-7.1 8.6-.3 3.2z"/></svg>',
