@@ -156,20 +156,26 @@ details.box summary{cursor:pointer;font-weight:800;min-height:28px;list-style-po
 .blk .lb{font-size:11.5px;font-weight:800;margin-bottom:6px;color:#333}
 .ims{display:flex;flex-direction:column;gap:8px;container-type:inline-size}
 .ims .im{width:100%;background:center/cover no-repeat}
-.lc{--mhv:440px;--mhm:300px}.lc.solo{--mhv:820px}
-.land .lc{--mhv:370px;--mhm:200px}.land .lc.solo{--mhv:560px}
-.blk.v{--mh:var(--mhv)}.blk.m{--mh:var(--mhm);margin-top:auto}
+.lc{--mhv:820px}
+.land .lc{--mhv:640px}
+.rw{--mhm:260px}.land .rw{--mhm:190px}
+.blk.v{--mh:var(--mhv)}
+.blk.band{flex:1 1 auto;min-height:150px;margin-top:auto;padding-top:10px;border-top:1px solid #e5e5e5}
+.blk.band .ims{flex:1;min-height:0;container-type:normal}
+.blk.band .im{flex:1 1 0;min-height:0;height:auto!important;background-size:contain;background-position:left center}
 .empty{height:180px;border:1.5px dashed #d4d1ca;border-radius:6px;color:#9a978f;display:grid;place-items:center;font-weight:600;font-size:12px;text-align:center;padding:8px;background:#fff}
 .rw{display:flex;flex-direction:column;min-height:0}
-.cols{flex:1;min-height:0;display:grid;gap:26px}
-.cols>.col{min-height:0;overflow:hidden}
+.cols{flex:none;display:grid;gap:26px;align-items:start}
+.rw{overflow:hidden}
 .kt small{display:block;color:#e31e24;font-weight:800;font-size:30px;line-height:1.1}
 .kt h1{font-size:22px;line-height:1.2;margin:6px 0 16px;font-weight:800;text-wrap:balance}
 .lhl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px}
 .lhl .req{font-size:9px;line-height:1.5}.lhl .req p:first-child{font-size:10px}
 .land .ln{margin:12px 0 0}
-.land .bd{margin-top:16px;gap:26px}
-.land .ps h3{font-size:19px}.land .ps .pr{font-size:20px}
+.land .bd{margin-top:16px;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.land .bd.full{grid-template-columns:minmax(0,1fr)}
+.land .ps .ds{font-size:16px;line-height:1.38}.land .ps figure,.land .ps figure div{width:100px}.land .ps figure div{height:75px}.land .ps{padding-bottom:14px}
+.land .ps h3{font-size:17px}.land .ps .pr{font-size:18px}
 .ps{padding-bottom:18px}
 .ps h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:800}
 .ps .ds{font-size:18.7px;line-height:1.36}
@@ -343,8 +349,9 @@ function sheetHTML(o){
   const land=S.orient==='l';
   const title='<span class="kp">Комерційна пропозиція</span>'+[S.client,S.subj].filter(x=>String(x).trim()).map(esc).join('<br>');
   const req=S.req.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('');
-  const hasL=o.first&&(S.viz.length||S.mak.length);
-  const left=hasL?`<div class="lc ${S.mak.length?'':'solo'}">${blk('v',S.vizLbl,S.viz)}${S.mak.length?blk('m',S.makLbl,S.mak):''}</div>`:'';
+  const hasL=o.first&&S.viz.length;
+  const left=hasL?`<div class="lc solo">${blk('v',S.vizLbl,S.viz)}</div>`:'';
+  const band=o.band?blk('m band',S.makLbl,S.mak):'';
   const sum=S.pos.reduce((a,p)=>a+(num(p.p)||0),0);
   const ftL=o.last?[S.note,S.phone?'Тел.: '+S.phone:''].filter(x=>String(x).trim()).map(esc).join('<br>'):'';
   const ftR=(o.last&&S.showTotal&&sum?`<div>Разом: <b>${money(sum)}</b></div>`:'')+(o.pages>1?`<div class="pn">сторінка ${o.no} з ${o.pages}</div>`:'');
@@ -355,28 +362,38 @@ function sheetHTML(o){
   const cols=o.slots.map(sl=>`<div class="col">${sl.map(([p,n])=>posHTML(p,n)).join('')}</div>`).join('');
   return`<div class="sheet ${land?'land':''}"><img class="wm" src="${WM}" alt="">${head}
     ${!land&&o.first?`<div class="ttl"><h1>${title}</h1></div>`:''}${!o.first?'<div style="height:18px"></div>':''}
-    <div class="bd ${hasL?'':'full'}">${left}<div class="rw">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div></div></div>
+    <div class="bd ${hasL?'':'full'}">${left}<div class="rw">${kt}<div class="cols" style="grid-template-columns:repeat(${o.slots.length},minmax(0,1fr))">${cols}</div>${band}</div></div>
     ${ftL||ftR?`<div class="ft"><div>${ftL}</div><div style="text-align:right">${ftR}</div></div>`:''}
   </div>`}
-function slotCount(first){const land=S.orient==='l',hasL=first&&(S.viz.length||S.mak.length);return land?(hasL?2:3):1}
+function slotCount(first){const land=S.orient==='l',hasL=first&&S.viz.length;return land?(hasL?1:2):1}
 function paginate(items){
-  const box=$('#measure');const pages=[];let rest=items.slice(),first=true,guard=0;
-  while(rest.length&&guard++<40){
-    const n=slotCount(first);
-    box.innerHTML=sheetHTML({first,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:2});
-    const cols=[...box.querySelectorAll('.cols>.col')];const slots=cols.map(()=>[]);
-    for(let c=0;c<cols.length&&rest.length;c++){
-      const col=cols[c];
-      while(rest.length){
-        const it=rest[0];const tmp=document.createElement('div');tmp.innerHTML=posHTML(it[0],it[1]);const el=tmp.firstElementChild;col.appendChild(el);
-        if(col.scrollHeight>col.clientHeight+18&&slots[c].length){col.removeChild(el);break}
-        slots[c].push(rest.shift());
-        if(col.scrollHeight>col.clientHeight+18)break;
+  const box=$('#measure');const pages=[];let rest=items.slice(),first=true,bandDue=S.mak.length>0,guard=0;
+  const RES=190;
+  while((rest.length||bandDue)&&guard++<40){
+    let page=null;
+    for(const tryBand of bandDue?[true,false]:[false]){
+      const n=slotCount(first);
+      box.innerHTML=sheetHTML({first,band:false,slots:Array.from({length:n},()=>[]),last:true,no:1,pages:2});
+      const rw=box.querySelector('.rw'),cs=box.querySelector('.cols'),kt=box.querySelector('.kt');
+      const L=rw.clientHeight-(kt?kt.offsetHeight:0)-(tryBand?RES:0);
+      const cols=[...cs.children];const slots=cols.map(()=>[]);let r=rest.slice(),forced=false;
+      for(let c=0;c<cols.length&&r.length;c++){
+        const col=cols[c];
+        while(r.length){
+          const t=document.createElement('div');t.innerHTML=posHTML(r[0][0],r[0][1]);const el=t.firstElementChild;col.appendChild(el);
+          if(col.scrollHeight>L+18){if(slots[c].length){col.removeChild(el);break}forced=true}
+          slots[c].push(r.shift());
+          if(col.scrollHeight>L+18)break;
+        }
       }
+      if(tryBand&&forced&&rest.length)continue;
+      let useBand=tryBand;
+      if(!tryBand&&bandDue){const used=Math.max(0,...cols.map(c=>c.scrollHeight));if(L-used>=170)useBand=true}
+      page={first,band:useBand,slots};rest=r;if(useBand)bandDue=false;break;
     }
-    pages.push({first,slots});first=false;
+    pages.push(page);first=false;
   }
-  if(!pages.length)pages.push({first:true,slots:Array.from({length:slotCount(true)},()=>[])});
+  if(!pages.length)pages.push({first:true,band:false,slots:Array.from({length:slotCount(true)},()=>[])});
   box.innerHTML='';return pages;
 }
 function render(){
