@@ -333,11 +333,11 @@ document.querySelectorAll('[data-k]').forEach(el=>{el.value=S[el.dataset.k]??'';
 $('#showTotal').checked=!!S.showTotal;$('#showTotal').addEventListener('change',e=>{S.showTotal=e.target.checked;render()});
 
 /* images */
-function shrink(file,max){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};im.onerror=()=>res(null);im.src=fr.result};fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
+function shrink(file,max){const keepPng=file.type==='image/png'&&max>1000;return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');if(!keepPng){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);res(keepPng?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.92))};im.onerror=()=>res(null);im.src=fr.result};fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
 async function addFiles(target,files){
   for(const f of files){if(!/^image\//.test(f.type))continue;
-    if(target==='viz'||target==='mak'){const u=await upImg(await shrink(f,1800));if(u)S[target].push(u)}
-    else{const u=await upImg(await shrink(f,600));if(u)S.pos[+target].imgs.push({u,c:''})}}
+    if(target==='viz'||target==='mak'){const u=await upImg(await shrink(f,2600));if(u)S[target].push(u)}
+    else{const u=await upImg(await shrink(f,900));if(u)S.pos[+target].imgs.push({u,c:''})}}
   thumbs();posUI();render();
 }
 function wireDrop(root){
@@ -487,11 +487,37 @@ $('#pdf').addEventListener('click',async()=>{
     await document.fonts.ready;
     const land=S.orient==='l',sheets=[...document.querySelectorAll('#pages .sheet')];
     const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait',compress:true});
+    const PW=land?297:210,PH=land?210:297,CW=land?1123:794;
+    const loadImg=u=>new Promise(r=>{const im=new Image();if(/^https?:/.test(u))im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
     for(let i=0;i<sheets.length;i++){
-      const c=await html2canvas(sheets[i],{scale:2.2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1600,
-        onclone:doc=>{doc.getElementById('pages').style.transform='none';doc.querySelectorAll('#pages .sheet').forEach(x=>x.style.boxShadow='none');doc.querySelectorAll('[data-ph]').forEach(x=>x.parentNode.removeChild(x))}});
+      const sh=sheets[i],sr=sh.getBoundingClientRect(),k=sr.width/CW;
+      const els=[...sh.querySelectorAll('.im,.ps figure div')];
+      const jobs=[];
+      for(let n=0;n<els.length;n++){
+        const el=els[n],cs=getComputedStyle(el),m=cs.backgroundImage.match(/url\(["']?(.*?)["']?\)$/);if(!m)continue;
+        const im=await loadImg(m[1]);if(!im)continue;
+        const r=el.getBoundingClientRect();
+        const pos=cs.backgroundPosition.split(' ').map(v=>v.endsWith('%')?parseFloat(v)/100:.5);
+        jobs.push({n,im,x:(r.left-sr.left)/k,y:(r.top-sr.top)/k,w:r.width/k,h:r.height/k,cover:cs.backgroundSize==='cover',px:pos[0]??.5,py:pos[1]??.5,png:/^data:image\/png|\.png($|\?)/i.test(m[1])});
+      }
+      const skip=new Set(jobs.map(j=>j.n));
+      const c=await html2canvas(sh,{scale:3,useCORS:true,backgroundColor:'#ffffff',windowWidth:1600,
+        onclone:doc=>{doc.getElementById('pages').style.transform='none';doc.querySelectorAll('#pages .sheet').forEach(x=>x.style.boxShadow='none');doc.querySelectorAll('[data-ph]').forEach(x=>x.parentNode.removeChild(x));
+          const ce=[...doc.querySelectorAll('#pages .sheet')[i].querySelectorAll('.im,.ps figure div')];ce.forEach((e,n)=>{if(skip.has(n))e.style.backgroundImage='none'})}});
       if(i)pdf.addPage('a4',land?'landscape':'portrait');
-      pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,land?297:210,land?210:297);
+      pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,PW,PH,undefined,'FAST');
+      const mm=v=>v*PW/CW;
+      for(const j of jobs){
+        const iw=j.im.naturalWidth,ih=j.im.naturalHeight;if(!iw||!ih||j.w<1||j.h<1)continue;
+        let sx=0,sy=0,sw=iw,sh2=ih,dx=j.x,dy=j.y,dw=j.w,dh=j.h;
+        if(j.cover){const s=Math.max(j.w/iw,j.h/ih);sw=Math.min(iw,j.w/s);sh2=Math.min(ih,j.h/s);sx=(iw-sw)*j.px;sy=(ih-sh2)*j.py}
+        else{const s=Math.min(j.w/iw,j.h/ih);dw=iw*s;dh=ih*s;dx=j.x+(j.w-dw)*j.px;dy=j.y+(j.h-dh)*j.py}
+        const cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh2);const x=cv.getContext('2d');
+        if(!j.png){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}
+        x.drawImage(j.im,sx,sy,sw,sh2,0,0,cv.width,cv.height);
+        let data;try{data=j.png?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.95)}catch(e){continue}
+        pdf.addImage(data,j.png?'PNG':'JPEG',mm(dx),mm(dy),mm(dw),mm(dh),undefined,'NONE');
+      }
     }
     const name=('КП '+(S.client||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,80)+'.pdf';
     const blob=pdf.output('blob');
@@ -574,8 +600,8 @@ async function upImg(u){
     cst('Завантажую фото…');
     const blob=await (await fetch(u)).blob();
     const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
-    const path=`${user.id}/${id}.jpg`;
-    const{error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});
+    const png=/^data:image\/png/.test(u),path=`${user.id}/${id}.${png?'png':'jpg'}`;
+    const{error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:png?'image/png':'image/jpeg',cacheControl:'31536000',upsert:false});
     if(error)throw error;
     cst('');return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   }catch(e){cst('⚠ Фото не вдалося завантажити в хмару, воно збережеться в самій КП',true);return u}
