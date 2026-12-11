@@ -279,17 +279,18 @@ $('#toplogo').src=LOGO;
 const LKEY='prestige-lists-v1';
 const LIST_DEF={
   type:['Вивіска','Обʼємні літери','Лайтбокс','Логотип','Вивіска на підкладці'],
-  place:['на існуючому фризі','на новому фризі','на фасаді','на козирку','на даху'],
-  face:['акп','акрил опаловий','акрил прозорий','акрил з плівкою','ПВХ','композит','нержавіюча сталь'],
-  side:['алюміній','акп','ПВХ','нержавіюча сталь','поліетилен фрезерований'],
+  place:['існуючий','облицювання акп'],
+  face:['акрил молочний 3мм','акрил молочний 4мм','акрил кольоровий 3мм','акп','акрил молочний 3мм + плівка 8500'],
+  side:['пвх 3мм','пвх 4мм','пвх 5мм','акрил молочний 3мм','акрил кольоровий 3мм','алюміній','алюміній тонований плівкою'],
+  sideH:['60','80','100'],
   light:['контражурна','фронтальна','торцева','фронтальна + контражурна','фронтальна + торцева'],
-  mount:['на дистанціонери','на дистанціонери та акрил прозорий 4мм','на металокаркас','на композитну підкладку','на шпильки'],
+  mount:['на існуючу поверхню','на композитний короб','на дистанціонери','на дистанціонери та акрил прозорий 4мм','на металокаркас','на композитну підкладку','на шпильки'],
   color:['білий 9003','чорний матовий','золото брашоване','срібло брашоване','у кольорі логотипу']};
-const LIST_LBL={type:'Виріб',place:'Місце монтажу',face:'Лице — матеріал',side:'Борт — матеріал',light:'Підсвітка',mount:'Монтаж',color:'Кольори (підказки)'};
+const LIST_LBL={type:'Виріб',place:'Фриз',face:'Лице — матеріал',side:'Борт — матеріал',sideH:'Борт — висота, мм',light:'Підсвітка',mount:'Монтаж',color:'Кольори (підказки)'};
 let L;try{L=JSON.parse(localStorage.getItem(LKEY))}catch(e){}
 L=Object.assign({},LIST_DEF,L&&typeof L==='object'?L:{});
 const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
-const blankC=()=>({type:'Вивіска',lit:true,w:'',h:'',dem:true,place:'на існуючому фризі',face:'акп',faceCol:'',side:'алюміній',sideH:'60',sideCol:'',light:'контражурна',mount:'на дистанціонери',extra:''});
+const blankC=()=>({type:'Вивіска',lit:true,w:'',h:'',dem:true,place:'існуючий',face:'акрил молочний 3мм',faceCol:'',side:'алюміній',sideH:'60',sideCol:'',light:'контражурна',mount:'на існуючу поверхню',extra:''});
 const blankPos=()=>({mode:'c',c:blankC(),t:'',d:'',p:'',imgs:[]});
 function adj(type,lit){const w=(type.trim().split(/\s+/)[0]||'').toLowerCase();const base=lit?'світлов':'несвітлов';
   if(/[иі]$/.test(w))return base+'і';if(/[ая]$/.test(w))return base+'а';if(/[оe]$/.test(w))return base+'е';return base+'ий'}
@@ -302,10 +303,10 @@ function gen(c){
   const d=[];
   if(c.dem)d.push('Демонтаж існуючої вивіски');
   d.push(`виготовлення та монтаж${what[0]===':'?'':' '}${what}`+(c.lit&&c.light?` з ${instr(c.light)} підсвіткою`:c.lit?'':' без підсвітки'));
-  if(c.place)d.push(c.place);
   d.push('');
+  if(c.place)d.push(`- фриз - ${c.place}`);
   if(c.face)d.push(`- лице - ${[c.face,c.faceCol].filter(Boolean).join(' ')}`);
-  if(c.side)d.push(`- борт - ${[c.side,c.sideCol].filter(Boolean).join(' ')}${c.sideH?' '+c.sideH+'мм':''}`);
+  if(c.side)d.push(`- борт - ${[c.side,c.sideCol].filter(Boolean).join(' ')}${c.sideH?', висота '+c.sideH+'мм':''}`);
   if(c.lit&&c.light)d.push(`- підсвітка - світлодіодна ${c.light}`);
   if(c.mount)d.push(`- монтаж - ${c.mount}`);
   if(c.extra.trim())d.push(...c.extra.split('\n'));
@@ -376,14 +377,14 @@ function conUI(c,i){return`
     <div class="f"><span class="lab">Світлова?</span><div class="seg" style="margin:0"><button data-lit="${i}:1" class="${c.lit?'on':''}">Світлова</button><button data-lit="${i}:0" class="${c.lit?'':'on'}">Несвітлова</button></div></div>
     ${txt(i,'w',c.w,'Ширина, мм','2180',1)}${txt(i,'h',c.h,'Висота, мм','1495',1)}
     <label class="chk full"><input type="checkbox" data-ci="${i}" data-cf="dem" ${c.dem?'checked':''}> Демонтаж існуючої вивіски</label>
-    <div class="full">${sel(i,'place',c.place,'Місце монтажу',L.place)}</div></div>
+    <div class="full">${sel(i,'place',c.place,'Фриз',L.place)}</div></div>
   <div class="sub">Лице</div><div class="cg">${sel(i,'face',c.face,'Матеріал',L.face)}${txt(i,'faceCol',c.faceCol,'Колір','золото брашоване')}</div>
-  <div class="sub">Борт</div><div class="cg">${sel(i,'side',c.side,'Матеріал',L.side)}${txt(i,'sideH',c.sideH,'Висота, мм','60',1)}<div class="full">${txt(i,'sideCol',c.sideCol,'Колір','золото брашоване')}</div></div>
+  <div class="sub">Борт</div><div class="cg">${sel(i,'side',c.side,'Матеріал',L.side)}${sel(i,'sideH',c.sideH,'Висота, мм',L.sideH)}<div class="full">${txt(i,'sideCol',c.sideCol,/плівк/.test(c.side)?'Номер плівки':'Колір / номер плівки',/плівк/.test(c.side)?'8500-…':'білий 9003')}</div></div>
   <div class="cg">${c.lit?sel(i,'light',c.light,'Підсвітка',L.light):''}${sel(i,'mount',c.mount,'Монтаж',L.mount)}</div>
   <div class="f"><label class="lab" for="cextra${i}">Додаткові рядки опису</label><textarea class="in" id="cextra${i}" data-ci="${i}" data-cf="extra" style="min-height:70px" placeholder="- фарбування - у колір фасаду">${esc(c.extra)}</textarea></div>
   <p class="hint" style="margin:-4px 0 12px">Назва й опис нижче складаються самі. Їх можна підправити, але при зміні параметрів вони складуться заново.</p>`}
 function regen(i){const p=S.pos[i];const g=gen(p.c);p.t=g.t;p.d=g.d;const a=$(`#pt${i}`),b=$(`#pd${i}`);if(a)a.value=g.t;if(b)b.value=g.d;render()}
-$('#poss').addEventListener('change',e=>{const t=e.target;if(t.dataset.ci==null)return;const i=+t.dataset.ci;S.pos[i].c[t.dataset.cf]=t.type==='checkbox'?t.checked:t.value;regen(i)});
+$('#poss').addEventListener('change',e=>{const t=e.target;if(t.dataset.ci==null)return;const i=+t.dataset.ci;S.pos[i].c[t.dataset.cf]=t.type==='checkbox'?t.checked:t.value;regen(i);if(t.dataset.cf==='side'){posUI();const n=$(`#cside${i}`);n&&n.focus()}});
 $('#poss').addEventListener('input',e=>{const t=e.target;
   if(t.dataset.ci!=null&&t.tagName!=='SELECT'&&t.type!=='checkbox'){const i=+t.dataset.ci;S.pos[i].c[t.dataset.cf]=t.value;regen(i);return}
   if(t.dataset.p!=null){S.pos[+t.dataset.p][t.dataset.f]=t.value;render()}
@@ -585,7 +586,7 @@ async function flush(){clearTimeout(saveT);for(let i=0;i<40&&busy;i++)await new 
 let setT;
 function settingsSave(){clearTimeout(setT);setT=setTimeout(async()=>{
   if(!sb||!user)return;
-  const d={lists:L,req:S.req,orient:S.orient,frames:!!S.frames};const j=JSON.stringify(d);if(j===lastSet)return;
+  const d={listsVer:2,lists:L,req:S.req,orient:S.orient,frames:!!S.frames};const j=JSON.stringify(d);if(j===lastSet)return;
   const{error}=await sb.from('kp_settings').upsert({user_id:user.id,data:d,updated_at:new Date().toISOString()});
   if(!error){lastSet=j;SET=d}
 },800)}
@@ -711,6 +712,7 @@ async function onUser(u){
   user=u;$('#who').textContent=u.email||'';
   try{const{data}=await sb.from('kp_settings').select('data').maybeSingle();SET=(data&&data.data)||{};lastSet=JSON.stringify(SET)}catch(e){SET={}}
   if(SET.lists&&typeof SET.lists==='object')L=Object.assign({},LIST_DEF,SET.lists);
+  if((SET.listsVer||1)<2){for(const k of['face','side','sideH','place','mount'])L[k]=LIST_DEF[k].slice();setTimeout(settingsSave,500)}
   listsUI();
   await importLocal();
   showCab();
