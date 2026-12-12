@@ -521,6 +521,11 @@ body.t-forest{
 @media(max-width:960px){.t-forest.has-cut .hcut{display:none}}
 .t-forest.has-cut .fcards,.t-forest.has-cut .fh>.fcta{position:relative;z-index:4}
 @media(min-width:961px){.t-forest.has-cut .fmid{visibility:hidden}.t-forest.has-cut .fh>.fcta{display:flex}}
+
+/* classic hero inside forest theme */
+.t-forest.hero-classic .hero-in{display:block}
+.t-forest.hero-classic .cue{display:block}
+.t-forest.hero-classic .fh{display:none!important}
 </style>
 </head>
 <body>
@@ -560,7 +565,7 @@ body.t-forest{
       <label><span class="label">Заїзд</span><input type="date" id="qIn"></label>
       <label><span class="label">Виїзд</span><input type="date" id="qOut"></label>
       <label><span class="label">Гостей</span><select id="qG"></select></label>
-      <button class="btn btn-primary" id="qBtn">Перевірити →</button>
+      <button class="btn btn-primary" id="qBtn">Перевірити</button>
     </div>
   </div>
   <div class="fh" id="fh">
@@ -687,6 +692,7 @@ body.t-forest{
 const CONFIG = {
   name: "Volya Resort",
   theme: "forest",
+  heroStyle: "classic",            // перший екран як у класичному шаблоні
   accent: "#B08A48",
   logo: "img/logo.png",
   favicon: "img/logo.png",
@@ -935,6 +941,7 @@ $$(".privacy").forEach(a => a.onclick = e => { e.preventDefault(); alert("Ім'�
 /* theme: forest */
 if (C.theme === "forest") {
   document.body.classList.add("t-forest");
+  if (C.heroStyle === "classic") document.body.classList.add("hero-classic");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const words = (C.heroTitle || C.name).trim().split(/\s+/);
   const mid = Math.ceil(words.length / 2), parts = words.length > 1 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : [words[0]];
