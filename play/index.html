@@ -4,17 +4,574 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Пісочниця</title>
+<title>Кидай — Кубок двору 3×3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;box-sizing:border-box}
-  html,body{height:100%}
-  body{background:#0b0b0c;color:#eee;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center}
-  main{text-align:center;opacity:.35;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+  :root{
+    --court:#1D44B8;
+    --court-deep:#16348F;
+    --chalk:#F4F6F0;
+    --ball:#F26A1B;
+    --seam:#3A1A08;
+    --score:#FFD23F;
+    --ink:#0F1E52;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--court);color:var(--chalk);font:400 17px/1.55 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--score);outline-offset:3px}
+
+  /* ---------- hero / playground ---------- */
+  .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;user-select:none;-webkit-user-select:none}
+  #court{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #court.grabbing{cursor:grabbing}
+  .score{position:absolute;left:clamp(20px,4vw,56px);top:clamp(18px,4vh,44px);pointer-events:none}
+  .score b{display:block;font:900 clamp(64px,11vw,150px)/.85 "Unbounded",sans-serif;color:var(--score);font-variant-numeric:tabular-nums;transform-origin:0 80%;transition:transform .35s cubic-bezier(.2,1.8,.4,1)}
+  .score b.pop{transform:scale(1.18) rotate(-4deg);transition:none}
+  .score span{display:block;margin-top:10px;font-size:15px;opacity:.8}
+  .event{position:absolute;right:clamp(20px,4vw,56px);top:clamp(22px,4.4vh,48px);text-align:right;font-size:15px;line-height:1.4}
+  .event a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--score);padding-bottom:1px}
+  .hint{position:absolute;left:0;top:0;font-size:15px;pointer-events:none;white-space:nowrap;transition:opacity .4s;transform:translate(-50%,0)}
+  .hint.gone{opacity:0}
+  .auto{position:absolute;right:clamp(20px,4vw,56px);top:clamp(120px,15vh,150px);font:500 14px "Golos Text",sans-serif;color:var(--chalk);background:transparent;border:2px solid rgba(244,246,240,.55);border-radius:999px;padding:9px 18px;cursor:pointer}
+  .auto:hover{border-color:var(--chalk)}
+
+  /* ---------- info ---------- */
+  .info{background:var(--chalk);color:var(--ink);padding:clamp(56px,10vw,120px) clamp(20px,6vw,88px)}
+  .info-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+  .info h2{font:800 clamp(38px,5.6vw,78px)/.95 "Unbounded",sans-serif;letter-spacing:-.02em;color:var(--court)}
+  .info p.lead{margin-top:28px;max-width:34em;font-size:19px}
+  dl{display:grid;grid-template-columns:auto 1fr;border-top:3px solid var(--court)}
+  dt,dd{padding:16px 0;border-bottom:1px solid rgba(29,68,184,.25)}
+  dt{padding-right:28px;color:var(--court);font-weight:600}
+  dd{font-weight:500}
+  .register{margin-top:32px;display:inline-block;font:800 17px "Unbounded",sans-serif;background:var(--ball);color:#fff;border:0;border-radius:999px;padding:18px 30px;cursor:pointer;transition:transform .15s}
+  .register:hover{transform:translateY(-2px)}
+  .register:active{transform:translateY(1px)}
+  .note{margin-top:14px;min-height:1.5em;font-size:15px;color:var(--court-deep)}
+  footer{background:var(--chalk);color:rgba(15,30,82,.55);font-size:13px;padding:0 clamp(20px,6vw,88px) 28px}
+  footer div{max-width:1180px;margin:0 auto}
+
+  @media (max-width:760px){
+    .info-grid{grid-template-columns:1fr}
+    .event{font-size:13px;max-width:46vw}
+    .score span{font-size:13px}
+    .auto{top:118px;font-size:13px;padding:7px 14px}
+  }
 </style>
 </head>
 <body>
-<main>пісочниця</main>
+
+<section class="hero" aria-label="Інтерактивний майданчик">
+  <canvas id="court" aria-label="Баскетбольний майданчик: перетягни м'яч і кинь у кошик"></canvas>
+  <div class="score" aria-live="polite"><b id="score">0</b><span id="scoreLabel">влучань</span></div>
+  <div class="event">Кубок двору 3×3<br>Житомир, 7 червня<br><a href="#info">Деталі турніру</a></div>
+  <div class="hint" id="hint">Тягни м'яч і кидай у кошик</div>
+  <button class="auto" id="auto" type="button">Кинути за мене</button>
+</section>
+
+<section class="info" id="info">
+  <div class="info-grid">
+    <div>
+      <h2>Кубок двору 3×3</h2>
+      <p class="lead">Вуличний турнір на шкільному майданчику. Троє на троє, один кошик, гра до 21 очка або 10 хвилин. Приходь командою або знайди її на місці.</p>
+    </div>
+    <div>
+      <dl>
+        <dt>Коли</dt><dd>7 червня 2027, з 10:00</dd>
+        <dt>Де</dt><dd>Житомир, шкільний майданчик</dd>
+        <dt>Склад</dt><dd>3 гравці й 1 запасний</dd>
+        <dt>Вік</dt><dd>від 14 років</dd>
+        <dt>Внесок</dt><dd>безкоштовно</dd>
+      </dl>
+      <button class="register" id="register" type="button">Зареєструвати команду</button>
+      <p class="note" id="note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<footer><div>Вигадана подія. Пісочниця kos09.github.io/play</div></footer>
+
 <script>
+(() => {
+  const canvas = document.getElementById('court');
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  const scoreEl = document.getElementById('score');
+  const scoreLabel = document.getElementById('scoreLabel');
+  const hintEl = document.getElementById('hint');
+  const C = {court:'#1D44B8', deep:'#16348F', chalk:'#F4F6F0', ball:'#F26A1B', seam:'#3A1A08', rim:'#F26A1B'};
+  const WORD = 'КИДАЙ';
+
+  let W = 0, H = 0, dpr = 1, floorY = 0, G = 2200;
+  let mask = null, maskW = 0, maskH = 0;
+  let glyphs = [];
+  let fontPx = 0, baseline = 0;
+  const ball = {x:0, y:0, vx:0, vy:0, r:24, a:0, held:false};
+  const hoop = {x:0, y:0, w:0, board:{x:0, y1:0, y2:0}};
+  let net = [];           // strands of verlet points
+  let score = 0, thrown = false, wasAbove = false;
+  const trail = [];
+
+  /* ---------- layout ---------- */
+  function layout(){
+    const rect = hero.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const portrait = W < H * 0.9;
+    floorY = H - Math.max(26, H * 0.055);
+    G = 2300 * (H / 900);
+    ball.r = Math.max(17, Math.min(32, Math.min(W, H) * 0.034));
+
+    hoop.w = ball.r * 3.0;
+    hoop.x = portrait ? W * 0.66 : W * 0.80;
+    hoop.y = portrait ? H * 0.34 : H * 0.36;
+    hoop.board.x = hoop.x + hoop.w / 2 + ball.r * 0.55;
+    hoop.board.y1 = hoop.y - ball.r * 4.2;
+    hoop.board.y2 = hoop.y + ball.r * 0.9;
+
+    // word: sized to fill most of the width, sitting on the floor
+    const target = portrait ? W * 0.92 : W * 0.64;
+    ctx.font = `900 100px Unbounded, sans-serif`;
+    const w100 = ctx.measureText(WORD).width;
+    fontPx = Math.min(target / w100 * 100, H * (portrait ? 0.26 : 0.42));
+    ctx.font = `900 ${fontPx}px Unbounded, sans-serif`;
+    baseline = floorY - (ctx.measureText(WORD).actualBoundingBoxDescent || 0) - 2;
+    buildGlyphs(portrait ? (W - target) / 2 : W * 0.035);
+    buildMask();
+    buildNet();
+  }
+
+  function buildGlyphs(x0){
+    ctx.font = `900 ${fontPx}px Unbounded, sans-serif`;
+    const keep = glyphs;
+    glyphs = [];
+    let x = x0;
+    for (let i = 0; i < WORD.length; i++){
+      const ch = WORD[i];
+      const m = ctx.measureText(ch);
+      const w = m.width;
+      glyphs.push({ch, x, w, top: baseline - (m.actualBoundingBoxAscent || fontPx * .72),
+        ox: keep[i] ? keep[i].ox : 0, oy: 0, vy: 0, rot: 0, vr: 0, flash: 0});
+      x += w - fontPx * 0.02;
+    }
+  }
+
+  function buildMask(){
+    maskW = Math.ceil(W); maskH = Math.ceil(H);
+    const off = document.createElement('canvas');
+    off.width = maskW; off.height = maskH;
+    const o = off.getContext('2d');
+    o.font = `900 ${fontPx}px Unbounded, sans-serif`;
+    o.textBaseline = 'alphabetic';
+    o.fillStyle = '#000';
+    for (const g of glyphs) o.fillText(g.ch, g.x, baseline);
+    const data = o.getImageData(0, 0, maskW, maskH).data;
+    mask = new Uint8Array(maskW * maskH);
+    for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] > 110 ? 1 : 0;
+  }
+  const solid = (x, y) => {
+    x |= 0; y |= 0;
+    if (x < 0 || y < 0 || x >= maskW || y >= maskH) return 0;
+    return mask[y * maskW + x];
+  };
+
+  function buildNet(){
+    const strands = 5, pts = 6, seg = ball.r * 0.34;
+    net = [];
+    for (let s = 0; s < strands; s++){
+      const t = s / (strands - 1);
+      const ax = hoop.x - hoop.w / 2 + t * hoop.w;
+      const col = [];
+      for (let j = 0; j < pts; j++){
+        const taper = (t - .5) * hoop.w * (1 - j * 0.07);
+        const x = hoop.x + taper, y = hoop.y + j * seg;
+        col.push({x, y, px:x, py:y, anchor: j === 0 ? ax : null});
+      }
+      net.push(col);
+    }
+    net.seg = seg;
+  }
+
+  function resetBall(drop){
+    ball.held = false;
+    ball.x = Math.min(W * 0.3, glyphs.length ? glyphs[1].x + glyphs[1].w / 2 : W * 0.2);
+    ball.y = drop ? -ball.r * 2 : floorY - fontPx - ball.r * 3;
+    ball.vx = drop ? 60 : 0; ball.vy = 0;
+    placeHint();
+  }
+  function placeHint(){
+    hintEl.style.left = ball.x + 'px';
+    hintEl.style.top = Math.max(16, (glyphs[0] ? glyphs[0].top : floorY) - ball.r * 5.2) + 'px';
+  }
+
+  /* ---------- physics ---------- */
+  const SAMPLES = 36;
+  const dirs = Array.from({length: SAMPLES}, (_, i) => [Math.cos(i / SAMPLES * Math.PI * 2), Math.sin(i / SAMPLES * Math.PI * 2)]);
+
+  function collideMask(){
+    let hit = false, nx = 0, ny = 0;
+    for (let iter = 0; iter < 24; iter++){
+      let sx = 0, sy = 0, n = 0;
+      for (const [dx, dy] of dirs){
+        if (solid(ball.x + dx * ball.r, ball.y + dy * ball.r) || solid(ball.x + dx * ball.r * .55, ball.y + dy * ball.r * .55)){ sx += dx; sy += dy; n++; }
+      }
+      if (!n) break;
+      let len = Math.hypot(sx, sy);
+      if (len < 1e-3){ sx = 0; sy = 1; len = 1; } // fully inside: push up
+      nx = -sx / len; ny = -sy / len;
+      ball.x += nx; ball.y += ny;
+      hit = true;
+    }
+    if (hit){
+      const vn = ball.vx * nx + ball.vy * ny;
+      if (vn < 0){
+        bounce(nx, ny, vn, 0.62);
+        if (-vn > 260) knockGlyph(ball.x - nx * ball.r, -vn, nx);
+      }
+    }
+  }
+
+  function bounce(nx, ny, vn, e){
+    ball.vx -= (1 + e) * vn * nx;
+    ball.vy -= (1 + e) * vn * ny;
+    // tangential friction gives spin
+    const tx = -ny, ty = nx;
+    const vt = ball.vx * tx + ball.vy * ty;
+    ball.vx -= vt * 0.04 * tx; ball.vy -= vt * 0.04 * ty;
+  }
+
+  function collidePoint(px, py, pr, e){
+    const dx = ball.x - px, dy = ball.y - py, d = Math.hypot(dx, dy), min = ball.r + pr;
+    if (d < min && d > 0){
+      const nx = dx / d, ny = dy / d;
+      ball.x = px + nx * min; ball.y = py + ny * min;
+      const vn = ball.vx * nx + ball.vy * ny;
+      if (vn < 0) bounce(nx, ny, vn, e);
+      return true;
+    }
+    return false;
+  }
+
+  function knockGlyph(x, speed, nx){
+    for (const g of glyphs){
+      if (x >= g.x && x <= g.x + g.w){
+        const k = Math.min(speed, 1600) / 1600;
+        g.vy += 260 * k;
+        g.vr += (nx > 0 ? 1 : -1) * 0.9 * k + (Math.random() - .5) * 0.6 * k;
+        g.flash = Math.max(g.flash, k);
+        break;
+      }
+    }
+  }
+
+  function step(dt){
+    if (!ball.held){
+      ball.vy += G * dt;
+      ball.vx *= (1 - 0.08 * dt); ball.vy *= (1 - 0.02 * dt);
+      ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    }
+    // walls
+    if (ball.x < ball.r){ ball.x = ball.r; if (ball.vx < 0) ball.vx *= -0.6; }
+    if (ball.x > W - ball.r){ ball.x = W - ball.r; if (ball.vx > 0) ball.vx *= -0.6; }
+    if (ball.y < -H){ ball.y = -H; ball.vy = Math.max(ball.vy, 0); }
+    if (ball.y > floorY - ball.r){
+      ball.y = floorY - ball.r;
+      if (ball.vy > 0){ ball.vy *= ball.vy > 120 ? -0.66 : 0; ball.vx *= 0.97; }
+    }
+    // backboard (vertical segment)
+    const b = hoop.board;
+    const cy = Math.max(b.y1, Math.min(b.y2, ball.y));
+    collidePoint(b.x, cy, 3, 0.55);
+    // rim ends
+    const l = hoop.x - hoop.w / 2, r = hoop.x + hoop.w / 2;
+    collidePoint(l, hoop.y, 3, 0.5);
+    collidePoint(r, hoop.y, 3, 0.5);
+    // rim connector to board
+    if (ball.x > r && ball.x < b.x) collidePoint(ball.x, hoop.y, 2, 0.5);
+    // letters
+    collideMask();
+
+    // scoring: centre crosses rim plane downward between rim ends
+    const above = ball.y < hoop.y;
+    if (wasAbove && !above && ball.vy > 0 && ball.x > l + ball.r * 0.2 && ball.x < r - ball.r * 0.2 && !ball.held) scored();
+    wasAbove = above;
+
+    ball.a += (ball.vx / ball.r) * dt;
+    stepNet(dt);
+    stepGlyphs(dt);
+  }
+
+  function stepNet(dt){
+    const seg = net.seg, g = G * dt * dt * 0.5;
+    for (const col of net) for (const p of col){
+      if (p.anchor !== null){ p.x = p.anchor; p.y = hoop.y; continue; }
+      const vx = (p.x - p.px) * 0.96, vy = (p.y - p.py) * 0.96;
+      p.px = p.x; p.py = p.y;
+      p.x += vx; p.y += vy + g;
+      // ball pushes net
+      const dx = p.x - ball.x, dy = p.y - ball.y, d = Math.hypot(dx, dy);
+      if (d < ball.r + 2 && d > 0){ p.x = ball.x + dx / d * (ball.r + 2); p.y = ball.y + dy / d * (ball.r + 2); }
+      if (p.y < hoop.y + 2) p.y = hoop.y + 2;   // the net never flips over the rim
+    }
+    for (let it = 0; it < 6; it++){
+      for (let s = 0; s < net.length; s++){
+        const col = net[s];
+        for (let j = 1; j < col.length; j++) constrain(col[j - 1], col[j], seg);
+        if (s > 0){
+          const prev = net[s - 1];
+          for (let j = 1; j < col.length; j++){
+            const gap = hoop.w / (net.length - 1) * (1 - j * 0.07);
+            constrain(prev[j], col[j], gap);
+          }
+        }
+      }
+    }
+  }
+  function constrain(a, b, len){
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, diff = (d - len) / d;
+    const fa = a.anchor !== null ? 0 : (b.anchor !== null ? 1 : .5);
+    const fb = b.anchor !== null ? 0 : (a.anchor !== null ? 1 : .5);
+    a.x += dx * diff * fa; a.y += dy * diff * fa;
+    b.x -= dx * diff * fb; b.y -= dy * diff * fb;
+  }
+
+  function stepGlyphs(dt){
+    for (const g of glyphs){
+      g.vy += (-g.oy * 180 - g.vy * 11) * dt;
+      g.oy += g.vy * dt;
+      g.vr += (-g.rot * 160 - g.vr * 10) * dt;
+      g.rot += g.vr * dt;
+      g.flash = Math.max(0, g.flash - dt * 2.2);
+    }
+  }
+
+  function scored(){
+    score++;
+    scoreEl.textContent = score;
+    scoreLabel.textContent = plural(score);
+    scoreEl.classList.add('pop');
+    requestAnimationFrame(() => requestAnimationFrame(() => scoreEl.classList.remove('pop')));
+    swish = 1;
+  }
+  function plural(n){
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return 'влучання';
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'влучання';
+    return 'влучань';
+  }
+  let swish = 0;
+
+  /* ---------- drawing ---------- */
+  function draw(){
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.court; ctx.fillRect(0, 0, W, H);
+
+    // court markings
+    ctx.strokeStyle = 'rgba(244,246,240,.22)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(hoop.x, floorY, Math.min(W, H) * 0.62, Math.PI, Math.PI * 2); ctx.stroke();
+    const keyW = hoop.w * 3.2;
+    ctx.strokeRect(hoop.x - keyW / 2, hoop.y + ball.r * 3, keyW, floorY - hoop.y - ball.r * 3);
+    ctx.beginPath(); ctx.arc(hoop.x, hoop.y + ball.r * 3, keyW / 2, Math.PI, Math.PI * 2); ctx.stroke();
+
+    // floor
+    ctx.fillStyle = C.deep; ctx.fillRect(0, floorY, W, H - floorY);
+    ctx.fillStyle = C.chalk; ctx.fillRect(0, floorY - 1.5, W, 3);
+
+    // swish flash on the key
+    if (swish > 0){
+      ctx.fillStyle = `rgba(255,210,63,${swish * 0.28})`;
+      ctx.fillRect(hoop.x - keyW / 2, hoop.y + ball.r * 3, keyW, floorY - hoop.y - ball.r * 3);
+      swish = Math.max(0, swish - 0.025);
+    }
+
+    // backboard + pole
+    const b = hoop.board;
+    ctx.fillStyle = 'rgba(244,246,240,.9)';
+    ctx.fillRect(b.x, b.y1, 5, b.y2 - b.y1);
+    ctx.fillRect(b.x + 5, b.y1 + (b.y2 - b.y1) * 0.35, ball.r * 1.2, 4);
+    ctx.fillRect(b.x + 5 + ball.r * 1.2, b.y1 + (b.y2 - b.y1) * 0.35, 6, floorY - b.y1 - (b.y2 - b.y1) * 0.35);
+
+    // ball shadow
+    const h = Math.max(0, floorY - ball.y - ball.r);
+    const sh = Math.max(0.15, 1 - h / (H * 0.8));
+    ctx.fillStyle = `rgba(10,22,70,${0.35 * sh})`;
+    ctx.beginPath(); ctx.ellipse(ball.x, floorY + 4, ball.r * 1.1 * sh + 4, ball.r * 0.22 * sh + 1, 0, 0, Math.PI * 2); ctx.fill();
+
+    // word
+    ctx.font = `900 ${fontPx}px Unbounded, sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    for (const g of glyphs){
+      const cx = g.x + g.w / 2;
+      ctx.save();
+      ctx.translate(cx, baseline - g.oy * 0);
+      ctx.translate(0, g.oy);
+      ctx.rotate(g.rot * 0.04);
+      ctx.fillStyle = g.flash > 0 ? mix('#F4F6F0', '#FFD23F', g.flash) : C.chalk;
+      ctx.fillText(g.ch, -g.w / 2, 0);
+      ctx.restore();
+    }
+
+    // trail
+    if (trail.length > 1){
+      for (let i = 1; i < trail.length; i++){
+        const a = i / trail.length;
+        ctx.strokeStyle = `rgba(242,106,27,${a * 0.35})`;
+        ctx.lineWidth = ball.r * 2 * a * 0.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(trail[i - 1][0], trail[i - 1][1]); ctx.lineTo(trail[i][0], trail[i][1]); ctx.stroke();
+      }
+    }
+
+    // net behind-front: draw back half first
+    drawNet();
+
+    // ball
+    drawBall();
+
+    // rim (front)
+    ctx.strokeStyle = C.rim; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(hoop.x - hoop.w / 2, hoop.y); ctx.lineTo(b.x, hoop.y); ctx.stroke();
+  }
+
+  function drawNet(){
+    ctx.strokeStyle = 'rgba(244,246,240,.85)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let s = 0; s < net.length - 1; s++){
+      const a = net[s], c = net[s + 1];
+      for (let j = 0; j < a.length - 1; j++){
+        // diamond lacing
+        ctx.moveTo(a[j].x, a[j].y); ctx.lineTo(c[j + 1].x, c[j + 1].y);
+        ctx.moveTo(c[j].x, c[j].y); ctx.lineTo(a[j + 1].x, a[j + 1].y);
+      }
+    }
+    ctx.stroke();
+  }
+
+  function drawBall(){
+    const {x, y, r, a} = ball;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = C.ball;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    // shading
+    const gr = ctx.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
+    gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(60,20,0,.28)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    ctx.clip();
+    ctx.rotate(a);
+    ctx.strokeStyle = C.seam; ctx.lineWidth = Math.max(1.4, r * 0.07);
+    ctx.beginPath();
+    ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+    ctx.moveTo(0, -r); ctx.lineTo(0, r);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(-r * 1.25, 0, r * 0.85, -1.1, 1.1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(r * 1.25, 0, r * 0.85, Math.PI - 1.1, Math.PI + 1.1); ctx.stroke();
+    ctx.restore();
+  }
+
+  function mix(c1, c2, t){
+    const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+    const a = p(c1), b = p(c2);
+    return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+  }
+
+  /* ---------- input ---------- */
+  let pointerId = null, samples = [];
+  function local(e){ const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function onBall(x, y){ return Math.hypot(x - ball.x, y - ball.y) < ball.r * 1.9; }
+
+  canvas.addEventListener('pointerdown', e => {
+    const [x, y] = local(e);
+    if (!onBall(x, y)) return;
+    pointerId = e.pointerId;
+    canvas.setPointerCapture(e.pointerId);
+    ball.held = true; ball.vx = ball.vy = 0;
+    samples = [[x, y, performance.now()]];
+    canvas.classList.add('grabbing');
+    hideHint();
+  });
+  canvas.addEventListener('pointermove', e => {
+    const [x, y] = local(e);
+    if (e.pointerId !== pointerId){ canvas.style.cursor = onBall(x, y) ? 'grab' : 'default'; return; }
+    ball.x = x; ball.y = Math.min(y, floorY - ball.r);
+    samples.push([x, y, performance.now()]);
+    if (samples.length > 6) samples.shift();
+  });
+  const release = e => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null; ball.held = false;
+    canvas.classList.remove('grabbing');
+    const now = performance.now();
+    const old = samples.find(s => now - s[2] < 90) || samples[0];
+    const last = samples[samples.length - 1];
+    const dt = Math.max(16, last[2] - old[2]) / 1000;
+    let vx = (last[0] - old[0]) / dt, vy = (last[1] - old[1]) / dt;
+    const max = 4200 * (H / 900), sp = Math.hypot(vx, vy);
+    if (sp > max){ vx *= max / sp; vy *= max / sp; }
+    ball.vx = vx; ball.vy = vy;
+    wasAbove = ball.y < hoop.y;
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  // on touch, block page scroll only when the finger starts on the ball
+  canvas.addEventListener('touchstart', e => {
+    const t = e.touches[0], [x, y] = local(t);
+    if (onBall(x, y)) e.preventDefault();
+  }, {passive: false});
+
+  function hideHint(){ if (!thrown){ thrown = true; hintEl.classList.add('gone'); } }
+
+  document.getElementById('auto').addEventListener('click', () => {
+    hideHint();
+    if (ball.held) return;
+    // lift the ball off whatever it rests on, then solve a lob that drops into the rim
+    ball.y = Math.min(ball.y, floorY - ball.r - 2);
+    const tx = hoop.x + (Math.random() - .5) * hoop.w * 0.55, ty = hoop.y - 2;
+    const peak = Math.min(ball.y, ty) - H * 0.22;           // apex height
+    const vy0 = -Math.sqrt(2 * G * (ball.y - peak));
+    const tUp = -vy0 / G, tDown = Math.sqrt(2 * (ty - peak) / G);
+    ball.vx = (tx - ball.x) / (tUp + tDown);
+    ball.vy = vy0;
+    wasAbove = ball.y < hoop.y;
+  });
+
+  document.getElementById('register').addEventListener('click', () => {
+    document.getElementById('note').textContent = 'Це демо в пісочниці, тож реєстрації поки немає.';
+  });
+
+  /* ---------- loop ---------- */
+  let last = performance.now(), visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+  function frame(now){
+    let dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (visible){
+      const n = Math.ceil(dt / 0.004); // substeps keep the ball from tunnelling through thin strokes
+      for (let i = 0; i < n; i++) step(dt / n);
+      trail.push([ball.x, ball.y]);
+      if (trail.length > 10 || Math.hypot(ball.vx, ball.vy) < 500) trail.shift();
+      if (Math.hypot(ball.vx, ball.vy) < 500) trail.length = 0;
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  let resizeT;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { layout(); if (ball.y > floorY || !thrown) resetBall(false); }, 120);
+  });
+
+  layout();
+  resetBall(true);
+  requestAnimationFrame(frame);
+  // rebuild once the display font has arrived so the collision shape matches the letters
+  if (document.fonts) document.fonts.ready.then(() => { layout(); if (!thrown) resetBall(true); });
+})();
 </script>
 </body>
 </html>
