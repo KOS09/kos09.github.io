@@ -521,6 +521,7 @@ body.t-forest{
 @media(max-width:960px){.t-forest.has-cut .hcut{display:none}}
 .t-forest.has-cut .fcards,.t-forest.has-cut .fh>.fcta{position:relative;z-index:4}
 @media(min-width:961px){.t-forest.has-cut .fmid{visibility:hidden}.t-forest.has-cut .fh>.fcta{display:flex}}
+@media(min-width:961px){.t-forest .fmid{display:none}.t-forest .fcards{grid-template-columns:1fr 1fr}.t-forest .fh>.fcta{display:flex}}
 </style>
 </head>
 <body>
@@ -692,8 +693,6 @@ const CONFIG = {
   favicon: "img/logo.png",
   badge: "Житомир · ліс і річка",
   heroImg: "img/hero-chill.jpg",
-  heroCut: "img/hero-chill-cut.png",
-  heroRoofY: 0.29,                  // де верх даху по центру фото (частка висоти)
   heroPos: "50% 60%",
   heroTitle: "Chill",
   heroGap: "2.35em",
