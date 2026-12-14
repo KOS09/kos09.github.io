@@ -517,7 +517,7 @@ body.t-forest{
 .t-forest.has-cut .hero::after{z-index:1}
 .t-forest.has-cut .fh{z-index:auto}
 .t-forest.has-cut .ft{position:relative;z-index:2}
-@media(min-width:961px){.t-forest.has-cut .ft{font-size:clamp(56px,7.2vw,140px);display:grid;grid-template-columns:1fr 1fr;column-gap:23vw;transform:translateX(.8vw)}.t-forest.has-cut .ft span:first-child{justify-self:end}.t-forest.has-cut .ft span:last-child{justify-self:start}.t-forest.has-cut .ft span:only-child{grid-column:1/-1;justify-self:center}.t-forest.has-cut .ft{margin-top:7vh}}
+@media(min-width:961px){.t-forest.has-cut .ft{font-size:clamp(56px,7.2vw,140px);display:grid;grid-template-columns:1fr 1fr;column-gap:23vw;transform:translateX(.8vw)}.t-forest.has-cut .ft span:first-child{justify-self:end}.t-forest.has-cut .ft span:last-child{justify-self:start}.t-forest.has-cut .ft span:only-child{grid-column:1/-1;justify-self:center}}
 @media(max-width:960px){.t-forest.has-cut .hcut{display:none}}
 .t-forest.has-cut .fcards,.t-forest.has-cut .fh>.fcta{position:relative;z-index:4}
 @media(min-width:961px){.t-forest.has-cut .fmid{visibility:hidden}.t-forest.has-cut .fh>.fcta{display:flex}}
@@ -693,6 +693,7 @@ const CONFIG = {
   badge: "Житомир · ліс і річка",
   heroImg: "img/hero-chill.jpg",
   heroCut: "img/hero-chill-cut.png",
+  heroRoofY: 0.29,                  // де верх даху по центру фото (частка висоти)
   heroPos: "50% 60%",
   heroTitle: "Chill",
   heroGap: "2.35em",
@@ -1001,6 +1002,21 @@ if (C.theme === "forest") {
     const hc = $("#hCut"), pos = C.heroPos || "center";
     hc.style.backgroundImage = `url(${C.heroImg})`; hc.style.backgroundPosition = pos;
     hc.style.webkitMaskImage = hc.style.maskImage = `url(${C.heroCut})`; hc.style.webkitMaskPosition = hc.style.maskPosition = pos;
+  }
+  if (C.heroCut && C.heroRoofY) {
+    const ft = $("#fTitle"), im = $("#heroImg");
+    const place = () => {
+      if (!matchMedia("(min-width:961px)").matches || !im.naturalWidth) { ft.style.marginTop = ""; return; }
+      const ph = $("#heroPh").getBoundingClientRect(), iw = im.naturalWidth, ih = im.naturalHeight;
+      const sc = Math.max(ph.width / iw, ph.height / ih);
+      const py = parseFloat((C.heroPos || "50% 50%").split(" ")[1]) / 100;
+      const roof = ph.top + window.scrollY + (ph.height - ih * sc) * py + C.heroRoofY * ih * sc;
+      ft.style.marginTop = "0px";
+      const r = ft.getBoundingClientRect(), fs = parseFloat(getComputedStyle(ft).fontSize);
+      ft.style.marginTop = Math.max(0, roof + fs * (C.heroOverlap ?? .16) - (r.bottom + window.scrollY)) + "px";
+    };
+    im.complete ? place() : im.addEventListener("load", place);
+    addEventListener("resize", place); document.fonts && document.fonts.ready.then(place);
   }
   const SOC = {
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
