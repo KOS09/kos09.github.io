@@ -531,7 +531,7 @@ body.t-forest{
   <a href="#top" class="wm" id="wm"></a>
   <nav id="nav"><ul>
     <li><a href="#about">Про базу</a></li>
-    <li><a href="#houses">Будиночки</a></li>
+    <li><a href="#houses">Номери</a></li>
     <li><a href="#services">Послуги</a></li>
     <li><a href="#gallery">Фото</a></li>
     <li><a href="#rules">Правила</a></li>
@@ -585,7 +585,7 @@ body.t-forest{
 
 <section id="houses"><div class="wrap">
   <div class="sec-head">
-    <div><div class="st-idx rv"><i></i></div><h2 class="h2" data-mask>Будиночки</h2></div>
+    <div><div class="st-idx rv"><i></i></div><h2 class="h2" data-mask>Номери</h2></div>
     <p class="muted rv" id="housesNote"></p>
   </div>
   <div class="houses" id="housesList"></div>
@@ -635,7 +635,7 @@ body.t-forest{
   <div>
     <form class="bf rv" id="bf" novalidate>
       <div class="bstep" id="bstep" role="status"></div>
-      <label class="fld full"><span>Будиночок</span><select id="fHouse"></select></label>
+      <label class="fld full"><span>Номер</span><select id="fHouse"></select></label>
       <div class="cal hide" id="cal"></div>
       <label class="fld"><span>Заїзд</span><input type="date" id="fIn"><em class="ferr">Оберіть дату заїзду</em></label>
       <label class="fld"><span>Виїзд</span><input type="date" id="fOut"><em class="ferr" id="outErr">Виїзд має бути після заїзду</em></label>
@@ -690,7 +690,7 @@ const CONFIG = {
   accent: "#C8762E",
   logo: "img/logo.png",
   favicon: "img/logo.png",
-  badge: "Струцівка · Житомир / Коростишів",
+  badge: "Житомир · ліс і річка",
   heroImg: "img/hero-chill.jpg",
   heroCut: "img/hero-chill-cut.png",
   heroPos: "50% 60%",
@@ -700,17 +700,17 @@ const CONFIG = {
     { icon:"home", title:"Затишні", hl:"будиночки", text:"Чисті, охайні номери з усім необхідним серед соснового лісу — всього за кілька хвилин від міста." },
     { icon:"fire", title:"Альтанки", hl:"і мангал", text:"Альтанки серед зелені для сімейних обідів і романтичних вечорів. Вугілля й решітки вже чекають." }
   ],
-  tagline: "Трикутні будиночки та геокупол біля лісу",
-  subline: "Чани під відкритим небом · вогнище · тиша",
-  location: "с. Струцівка, Житомирщина",
-  closing: "Ліс, річка і гарячий чан під зорями. Обирайте будиночок і дати.",
+  tagline: "Місце, де зупиняється час",
+  subline: "Затишні номери · альтанки · мангал · риболовля",
+  location: "біля Житомира",
+  closing: "Спокій, натхнення й теплі моменти поруч із тими, кого ви любите. Приїжджайте за атмосферою.",
 
   about: {
-    title: "Екобудиночки біля лісу та річки",
-    text: "Hata A-Frame — трикутні екобудиночки та прозорий геокупол Bubble House у селі Струцівка між Житомиром і Коростишевом. У кожного будиночка своя закрита територія з терасою та чаном-джакузі під відкритим небом. Є альтанка, мангальна зона, вогнище з кріслами й гойдалки. А після чану — халати, які ми видаємо разом із бронюванням чану.",
-    img: "img/swings.jpg",
-    features: ["Чан-джакузі з гідромасажем", "Закрита територія", "Ліс і річка поруч", "Альтанка й мангал", "Зона вогнища", "Халати до чану"],
-    stats: [["4","будиночки"],["до 4","гостей з ночівлею"],["26 тис.","гостей стежать"]]
+    title: "Місце, де зупиняється час",
+    text: "Chill — затишний куточок природи серед соснового лісу, всього за кілька хвилин від Житомира. Чисті, охайні номери з усім необхідним, альтанки серед зелені для сімейних обідів і романтичних вечорів, мангал з вугіллям і решітками, риболовля й прогулянки на човні. Тиша, свіже повітря і краєвиди, що заспокоюють душу.",
+    img: "img/r2-dining.jpg",
+    features: ["Затишні номери", "Альтанки серед зелені", "Мангал і зона барбекю", "Риболовля", "Прогулянки на човні", "Зал до 30 осіб"],
+    stats: [["2 000","грн за номер / доба"],["до 30","гостей у залі"],["5 хв","від міста"]]
   },
 
   phone: "",
@@ -718,66 +718,60 @@ const CONFIG = {
   instagram: "_chill_zt_",
   telegram: null,
   viber: null,
-  address: "с. Струцівка, Житомирська обл.",
-  mapQuery: "Струцівка, Житомирська область",
+  address: "біля Житомира",
+  mapQuery: "Житомир",
   coords: null,
   mapLink: "",
-  howTo: "Село Струцівка між Житомиром і Коростишевом. Точну точку надсилаємо після підтвердження бронювання.",
-  distances: [["Житомир","поруч"],["Коростишів","поруч"]],
+  howTo: "Кілька хвилин від Житомира, сосновий ліс біля річки. Точну локацію надсилаємо після підтвердження бронювання.",
+  distances: [["Житомир","кілька хвилин"]],
   callHours: "щодня",
-  checkin: "з 14:00–15:00", checkout: "до 11:00–12:00",
+  checkin: "з 14:00", checkout: "до 12:00",
   bookLead: "Оберіть будиночок і дати — календар показує вільні ночі. Заявку підтвердимо в Direct.",
   replyNote: "Ми зв'яжемося з вами найближчим часом, щоб підтвердити бронь.",
-  maxGuests: 4,
+  maxGuests: 2,
   weekendDays: [5, 6, 0],
   priceLabels: ["Пн–Чт / доба", "Пт–Нд / доба"],
-  housesNote: "Ціна за добу за будиночок. З ночівлею — до 4 гостей; ще 2 друзів можуть бути на території до 23:00 за доплату.",
+  housesNote: "Ціна за номер на добу — 2 000 грн. Бронювання та деталі — у Direct.",
+  singlePriceLabel: "Ціна / доба",
   extraGuestPrice: 0,
-  priceNote: "Чан нагрівається 3–4 години, тож зазвичай готовий після 17:00. До чану видаємо халати.",
+  priceNote: "Вугілля, решітки й усе для мангалу вже на місці.",
 
   houses: [
-    { name:"A-frame 1", tag:"Темне дерево · круглий чан", guests:4, area:"", rooms:"Спальня + вітальня",
-      desc:"A-frame з теплого темного дерева: зелені оксамитові дивани, обідній стіл, спальня під трикутним вікном, кухня й ванна з підсвіченим дзеркалом. На терасі — круглий чан-джакузі, поруч вогнище з кріслами.",
-      amenities:["Чан-джакузі","Кухня","Душ","Smart TV"],
-      priceWeek:4000, priceWeekend:4500, checkin:"15:00", checkout:"12:00",
-      img:"img/a1-yard.jpg", photos:["img/a1-chan.jpg","img/a1-living.jpg","img/a1-dining.jpg","img/a1-bed.jpg","img/a1-kitchen.jpg","img/a1-bath.jpg"],
-      busy:["2027-01-01","2027-01-02","2027-01-06","2027-01-09","2027-01-10"] },
-    { name:"A-frame 2", tag:"Світле дерево · квадратний чан", guests:4, area:"", rooms:"Спальня + вітальня",
-      desc:"Світлий A-frame з чорними акцентами: вітальня з оксамитовим диваном, стіл на чотирьох, спальня під скатом даху, кухня й ванна з чорною сантехнікою. Біля тераси — квадратний чан-джакузі в дерев'яній обшивці.",
-      amenities:["Чан-джакузі","Кухня","Душ","Smart TV"],
-      priceWeek:4000, priceWeekend:4500, checkin:"14:00", checkout:"11:00",
-      img:"img/a2-yard.jpg", photos:["img/a2-chan.jpg","img/a2-living.jpg","img/a2-dining.jpg","img/a2-bed.jpg","img/a2-kitchen.jpg","img/a2-bath.jpg"],
-      busy:["2027-01-04","2027-01-05","2027-01-06","2027-01-13","2027-01-14"] },
-    { name:"Bubble House", tag:"Геокупол з панорамою", guests:4, area:"", rooms:"Купол-студія",
-      desc:"Прозорий геокупол серед дерев: ліжко з підсвіченою кам'яною стіною, панорамне вікно в ліс, барний стіл, кухня й стильна ванна. На великій терасі — вбудований чан, крісла та гойдалки біля вогнища.",
-      amenities:["Чан на терасі","Панорамне вікно","Кондиціонер","Кухня й душ"],
-      priceWeek:4000, priceWeekend:4500,
-      img:"img/bh-front.jpg", photos:["img/bh-view.jpg","img/bh-bed.jpg","img/bh-table.jpg","img/bh-kitchen.jpg","img/bh-bath.jpg","img/terrace.jpg","img/swings.jpg"],
-      busy:["2027-01-01","2027-01-09","2027-01-30","2027-01-31"] }
+    { name:"Номер 1", tag:"Затишний номер", guests:2, area:"", rooms:"Двомісний",
+      desc:"Теплий номер в дерев'яному будинку серед сосен: велике двоспальне ліжко, шафа, власний санвузол із бойлером.",
+      amenities:["Двоспальне ліжко","Санвузол","Бойлер","Wi‑Fi"],
+      priceWeek:2000, priceWeekend:2000,
+      img:"img/r2-bed.jpg", photos:["img/r2-hall.jpg","img/r2-bath.jpg","img/r2-dining.jpg"],
+      busy:["2026-12-19","2026-12-20","2026-12-31","2027-01-01"] },
+    { name:"Номер 2", tag:"Затишний номер", guests:2, area:"", rooms:"Двомісний",
+      desc:"Номер з дерев'яною обшивкою, двоспальним ліжком і власним санвузлом. Поруч — спільна їдальня з великим столом.",
+      amenities:["Двоспальне ліжко","Санвузол","Бойлер","Їдальня поруч"],
+      priceWeek:2000, priceWeekend:2000,
+      img:"img/r2-hall.jpg", photos:["img/r2-bed.jpg","img/r2-bath.jpg","img/r2-dining.jpg"],
+      busy:["2026-12-26","2026-12-27","2026-12-31","2027-01-01"] }
   ],
 
   services: [
-    { name:"Чан-джакузі", note:"з гідромасажем", price:"уточнюйте", desc:"Гарячий чан під відкритим небом. Готовий зазвичай після 17:00." },
-    { name:"Халати", note:"до чану", price:"включено", desc:"При бронюванні чану видаємо халати." },
-    { name:"Гості без ночівлі", note:"до 23:00", price:"уточнюйте", desc:"На території одночасно до 6 людей, з ночівлею залишаються 4." },
-    { name:"Альтанка й мангал", note:"на території", price:"включено", desc:"Мангальна зона та зона вогнища з кріслами." }
+    { name:"Альтанка з мангалом", note:"серед зелені", price:"включено", desc:"Вугілля, решітки й усе необхідне вже на місці." },
+    { name:"Риболовля", note:"на річці поруч", price:"уточнюйте", desc:"Тихі місця для риболовлі просто біля бази." },
+    { name:"Прогулянки на човні", note:"по річці", price:"уточнюйте", desc:"Спокійні прогулянки на воді серед лісу." },
+    { name:"Зал для свят", note:"до 30 осіб", price:"уточнюйте", desc:"Тепла зала для днів народження, корпоративів і сімейних свят." }
   ],
 
-  gallery: ["img/a1-yard.jpg","img/bh-view.jpg","img/a2-chan.jpg","img/a1-living.jpg","img/swings.jpg","img/bh-bed.jpg","img/a2-yard.jpg","img/a1-chan.jpg","img/terrace.jpg","img/a2-bath.jpg"],
+  gallery: ["img/hero-chill.jpg","img/r2-bed.jpg","img/r2-dining.jpg","img/r2-hall.jpg","img/r2-bath.jpg"],
 
   rules: [
-    ["Заїзд / виїзд","A-frame 1: з 15:00 / до 12:00. A-frame 2: з 14:00 / до 11:00."],
-    ["Гості","Будинок на 4 людей. Ще 2 гостей можуть бути на території до 23:00 за доплату."],
-    ["Куріння","У будиночку не палимо — на терасі є спеціальне місце."],
-    ["Тиша","Режим тиші з 22:00 до 8:00."],
-    ["Майно","Пошкоджене майно відшкодовується повністю."]
+    ["Заїзд / виїзд","Заселення з 14:00, виселення до 12:00."],
+    ["Ціна","2 000 грн за номер на добу."],
+    ["Мангал","Вугілля й решітки надаємо."],
+    ["Бронювання","Заявка на сайті або в Direct."]
   ],
 
   faq: [
-    ["Чи буде чан гарячим одразу після заїзду?","Ні — між виїздом і заїздом чан спускають, миють, набирають свіжу воду й розтоплюють. Нагрівається він 3–4 години, тому зазвичай готовий після 17:00."],
-    ["Як користуватися чаном?","Адміністратор набирає воду й розпалює топку до вашого приїзду, далі ви самі підкидаєте дрова або додаєте холодну воду. З гідромасажем — перерва 10 хв кожні 15 хв. Після чану накрийте його кришкою."],
-    ["Чим відрізняються A-frame 1 і 2?","A-frame 1 — темне дерево, зелений інтер'єр і круглий чан. A-frame 2 — світле дерево, чорні акценти й квадратний чан."],
-    ["Як забронювати?","Оберіть будиночок і дати в календарі, залиште заявку — ми напишемо вам і підтвердимо бронь."]
+    ["Скільки коштує номер?","2 000 грн за номер на добу."],
+    ["Що є на території?","Альтанки, мангал і зона барбекю, риболовля, прогулянки на човні, а також зал для свят до 30 осіб."],
+    ["Чи можна відсвяткувати подію?","Так, тепла зала вміщує до 30 гостей. Напишіть нам — підберемо дату."],
+    ["Як забронювати?","Оберіть номер і дати в календарі, залиште заявку — ми напишемо вам і підтвердимо бронь."]
   ],
 
   reviews: [],
@@ -858,7 +852,7 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="chips">${h.amenities.map(a => `<span class="chip">${a}</span>`).join("")}</div>
       ${h.includes ? `<p class="incl"><b>У вартість входить:</b> ${h.includes}</p>` : ""}
       <div class="prices"${h.priceSat ? ' style="grid-template-columns:repeat(3,1fr)"' : ""}>${h.priceSat ? `<div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div style="border-left:1px solid var(--line);padding-left:12px"><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div><div style="border-left:1px solid var(--line);padding-left:12px"><span class="label">${PL[2] || "Сб"}</span><b>${fmt(h.priceSat)}</b></div>` : h.priceWeek === h.priceWeekend ? `<div style="grid-column:1/-1"><span class="label">${C.singlePriceLabel || "Ціна / доба"}</span><b>${fmt(h.priceWeek)}</b></div>` : `<div><span class="label">${PL[0]}</span><b>${fmt(h.priceWeek)}</b></div><div><span class="label">${PL[1]}</span><b>${fmt(h.priceWeekend)}</b></div>`}</div>
-      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото будинку <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
+      <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото номера <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
@@ -1203,7 +1197,7 @@ $("#bf").addEventListener("submit", async e => {
     catch (err) { return fail("Не вдалося надіслати заявку." + callMe); }
   }
   const n = nightsOf($("#fIn").value, $("#fOut").value).length;
-  const rows = [["Будиночок", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ["Ночей", n], ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
+  const rows = [["Номер", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ["Ночей", n], ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
   $("#ticket").innerHTML = `
     <div class="t-main">
       <div class="t-top"><span class="label">Заявка прийнята</span><b>${C.name}</b></div>
