@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230A0A0A'/><path d='M50 14 78 78H22z' fill='none' stroke='%236B7F5E' stroke-width='8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A0A0A; --surface:#141414; --line:#262626; --edge:#666; --concrete:#8A8A8A; --text:#F2F2F2;
@@ -525,6 +525,105 @@ body.t-forest{
 .t-forest #heroImg{filter:blur(3px);transform:scale(1.04)}
 .t-forest .ft{font-family:'Great Vibes',cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1;font-size:clamp(90px,13vw,240px)}
 .t-forest .ft .fl{font-size:1em;line-height:1}
+
+/* ===== THEME: cream (CONFIG.theme = "cream") — світлий, теплий, «сімейний готель» ===== */
+body.t-cream{
+  --bg:#F5EEE2; --surface:#FFFBF4; --line:#E4D8C4; --edge:#CDBDA3; --concrete:#7C6F5E; --text:#2E2620;
+  --r:18px; --track:.08em; --wordmark:.14em; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  font-family:var(--sans); background-image:none; color:var(--text)
+}
+html:has(body.t-cream){color-scheme:light;background:#F5EEE2}
+.t-cream ::selection{color:#fff}
+.t-cream h1,.t-cream h2,.t-cream h3{font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:0;line-height:1.05}
+.t-cream h4{text-transform:none;letter-spacing:0}
+.t-cream .h2{font-size:40px}
+@media(min-width:640px){.t-cream .h2{font-size:58px}}
+.t-cream .label{letter-spacing:.1em;font-weight:600}
+.t-cream .st-idx::before{color:var(--accent);font-weight:700}
+.t-cream .st-idx i{background:var(--edge)}
+.t-cream .ph{background:#EDE3D2}
+.t-cream #intro{background:var(--bg)}
+.t-cream #intro span{font-family:var(--serif);font-size:40px;font-weight:600;text-transform:none;letter-spacing:.02em}
+/* buttons */
+.t-cream .btn{border-radius:999px;text-transform:none;letter-spacing:0;font-weight:600;font-size:15px;padding:12px 26px}
+.t-cream .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+.t-cream .btn-primary:hover{background:color-mix(in srgb,var(--accent) 85%,#000);color:#fff}
+.t-cream .btn-ghost{border-color:var(--edge);background:rgba(255,255,255,.5)}
+.t-cream .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.t-cream .btn-link{color:var(--text)}.t-cream .btn-link:hover{color:var(--accent)}
+/* header */
+.t-cream header{height:80px}
+.t-cream header.sc{background:rgba(245,238,226,.88);border-color:var(--line)}
+.t-cream .hdr{height:80px}
+.t-cream .wm{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.02em;text-transform:none}
+.t-cream .wm img{width:38px;height:38px;opacity:1;border-radius:50%}
+.t-cream nav a{text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;color:var(--concrete)}
+.t-cream nav a:hover{color:var(--text)}
+.t-cream .hdr-r .btn{font-size:14px;padding:8px 20px}
+.t-cream .burger{border-radius:12px}
+@media(max-width:960px){.t-cream nav{top:80px;height:calc(100svh - 80px);background:var(--bg)}.t-cream nav a{font-family:var(--serif);font-size:32px;font-weight:600;text-transform:none}}
+/* hero: split — text left, rounded photo right */
+.t-cream .hero{min-height:auto;background:var(--bg)}
+.t-cream .hero::after{display:none}
+.t-cream .cue{display:none}
+.t-cream #heroPh{position:relative;inset:auto;height:auto;transform:none!important;border-radius:28px;margin:96px 20px 0;aspect-ratio:4/3.4;box-shadow:0 30px 60px -30px rgba(70,45,20,.45)}
+.t-cream .hero-in{justify-content:flex-start;padding-top:36px;padding-bottom:64px}
+.t-cream .badge{background:var(--surface);border-color:var(--line);color:var(--concrete);letter-spacing:.06em;font-weight:600}
+.t-cream .hero h1{font-size:52px;line-height:1;margin-top:20px}
+.t-cream .hero h1 em{font-style:italic;color:var(--accent)}
+.t-cream .sub{text-transform:none;letter-spacing:0;color:var(--concrete);font-size:17px;font-weight:500;line-height:1.55;margin-top:20px}
+.t-cream .quick{background:var(--surface);border-color:var(--line);box-shadow:0 20px 40px -28px rgba(70,45,20,.4);backdrop-filter:none;border-radius:20px}
+.t-cream .quick input,.t-cream .quick select{font:600 15px var(--sans);color:var(--text);color-scheme:light}
+.t-cream .quick .btn{border-radius:999px}
+@media(min-width:961px){
+  .t-cream .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:56px;padding:120px max(40px,calc((100vw - 1280px)/2)) 72px;min-height:100svh}
+  .t-cream #heroPh{grid-column:2;grid-row:1;margin:0;aspect-ratio:auto;height:calc(100svh - 200px);min-height:520px;max-height:760px}
+  .t-cream .hero-in{grid-column:1;grid-row:1;padding:0;max-width:none}
+  .t-cream .hero h1{font-size:clamp(64px,6.2vw,96px)}
+  .t-cream .quick{grid-template-columns:1fr 1fr;max-width:none}
+  .t-cream .quick label:nth-child(2){border-right:0}
+  .t-cream .quick label:nth-child(3){grid-column:1/-1;border-right:0;border-top:1px solid var(--line)}
+  .t-cream .quick .btn{grid-column:1/-1}
+}
+/* about */
+.t-cream .about p.txt{color:var(--concrete);font-size:17px}
+.t-cream .about-ph{border-radius:28px}
+.t-cream .feat{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.t-cream .feat::before{width:8px;height:8px;border-radius:50%}
+.t-cream .stat b{font-family:var(--serif);font-weight:600;font-size:52px;color:var(--accent)}
+/* rooms */
+.t-cream .house{background:var(--surface);border-color:var(--line);border-radius:24px;box-shadow:0 18px 40px -30px rgba(70,45,20,.35)}
+.t-cream .house:hover{border-color:var(--edge)}
+.t-cream .house h3{font-size:32px}
+.t-cream .tag,.t-cream .pcount{background:rgba(255,251,244,.92);color:var(--text);border-radius:999px;letter-spacing:.04em;backdrop-filter:none}
+.t-cream .chip{color:var(--text);border-radius:999px;text-transform:none;letter-spacing:0;font-size:13px;background:#F3EADB;border-color:transparent}
+.t-cream .prices b{font-family:var(--serif);font-size:32px;font-weight:600}
+/* menu / services / faq / rules */
+.t-cream .menu .pr-v{color:var(--accent)}
+.t-cream .rules b{text-transform:none;letter-spacing:0}
+.t-cream summary h4,.t-cream .menu .nm{text-transform:none;letter-spacing:0}
+/* gallery */
+.t-cream .gal .ph{border-radius:18px}
+.t-cream .gal .ph img{filter:none}
+/* booking */
+.t-cream form.bf,.t-cream .cbox{background:var(--surface);border-color:var(--line);border-radius:24px;box-shadow:0 24px 50px -36px rgba(70,45,20,.4)}
+.t-cream .bf input,.t-cream .bf select,.t-cream .bf textarea{background:#FBF6EC;border-color:var(--line);border-radius:12px;color:var(--text);font-family:var(--sans);color-scheme:light}
+.t-cream .cal{background:#FBF6EC;border-radius:18px}
+.t-cream .cal-h b{text-transform:none;letter-spacing:0;font-family:var(--serif);font-size:22px;font-weight:600}
+.t-cream .cal-g button{background:#fff;font-family:var(--sans);border-radius:10px}
+.t-cream .cal-g button:disabled{background:none;color:#BFB3A2}
+.t-cream .cal-g button.past{color:#D4C9B8}
+.t-cream .cal-g button.sel{background:var(--accent);color:#fff}
+.t-cream .cal-g button.rng{background:color-mix(in srgb,var(--accent) 22%,#fff)}
+.t-cream .closing p{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:34px;font-weight:600}
+.t-cream .stencil .f{fill:var(--accent)}
+.t-cream .mbar{background:rgba(245,238,226,.96)}
+.t-cream .lb{background:rgba(46,38,32,.94)}
+.t-cream .lb *{color:#fff}
+.t-cream .map{border-radius:24px}
+.t-cream .map iframe{filter:sepia(.25) saturate(.8)}
+.t-cream footer{background:#EDE3D2}
+.t-cream .cur{background:var(--accent);mix-blend-mode:normal;opacity:.7}
 </style>
 </head>
 <body>
@@ -690,8 +789,8 @@ body.t-forest{
    ========================================================= */
 const CONFIG = {
   name: "Chill",
-  theme: "forest",                 // "forest" — темно-зелений стиль; порожньо — класичний темний
-  accent: "#C8762E",
+  theme: "cream",                 // "forest" — темно-зелений стиль; порожньо — класичний темний
+  accent: "#B0683A",
   logo: "img/logo.png",
   favicon: "img/logo.png",
   badge: "Житомир · ліс і річка",
@@ -925,6 +1024,7 @@ $$(".privacy").forEach(a => a.onclick = e => { e.preventDefault(); alert("Ім'�
 
 
 /* theme: forest */
+if (C.theme === "cream") document.body.classList.add("t-cream");
 if (C.theme === "forest") {
   document.body.classList.add("t-forest");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
