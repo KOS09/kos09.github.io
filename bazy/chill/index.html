@@ -851,6 +851,9 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 #restaurant .rest-ph .b{grid-row:span 2}
 #restaurant .rest-ph .d{display:none}
 @media(max-width:900px){#restaurant .rest{grid-template-columns:1fr;gap:36px}#restaurant .rest-ph{grid-template-rows:160px 160px}}
+
+.t-lux .rules li{grid-template-columns:170px 1fr;align-items:baseline}
+@media(max-width:480px){.t-lux .rules li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1157,7 +1160,7 @@ const CONFIG = {
   gallery: ["img/houses-summer.jpg","img/lake.jpg","img/winter-pines.jpg","img/gazebo-lake.jpg","img/r7-bed.jpg","img/food-table.jpg","img/winter-sunset.jpg","img/hall-big.jpg","img/gazebo-a.jpg","img/r25-dining.jpg","img/pines.jpg","img/food-grill.jpg","img/winter-terrace.jpg","img/swings2.jpg","img/r8-bed.jpg","img/grill-lake.jpg","img/food-shashlik.jpg","img/main-house.jpg","img/winter-snowfall.jpg","img/winter-houses.jpg","img/winter-branch.jpg","img/gazebo-b.jpg","img/food-greek.jpg","img/houses.jpg"],
 
   rules: [
-    ["Заїзд / виїзд","Заселення з 14:00, виселення до 12:00."],
+    ["Заїзд і виїзд","Заселення з 14:00, виселення до 12:00."],
     ["Ціна","2 000 грн за номер на добу."],
     ["Мангал","Вугілля — 250 грн (2,5 кг), решітка — 50 грн, шампур — 20 грн."],
     ["Сезон","Працюємо цілий рік, номери опалюються."],
@@ -1332,6 +1335,7 @@ if (C.theme === "lux") {
   if (st.length) $(".hero-cta").insertAdjacentHTML("afterend", `<div class="hstats">${st.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>`);
   const kicks = C.kickers || {};
   $$("main section[id]").forEach(sec => { const k = kicks[sec.id], ix = sec.querySelector(".st-idx"); if (ix) ix.dataset.k = k || ""; });
+  { const f = $$("#rules .st-idx")[1]; if (f) f.dataset.k = "Часті питання"; }
   if (C.quote) $(C.quoteBefore || "#booking").insertAdjacentHTML("beforebegin", `<section class="lux-q"><img src="${C.quote.img}" alt="" loading="lazy"><div class="wrap"><p>${esc(C.quote.text)}</p>${C.quote.sub ? `<span>${esc(C.quote.sub)}</span>` : ""}</div></section>`);
 }
 if (C.retro) {
