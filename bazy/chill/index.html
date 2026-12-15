@@ -816,6 +816,26 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 .t-lux .stencil{display:none}
 .t-lux .mbar{background:#1A1816}
 .t-lux .cur{background:var(--gold);mix-blend-mode:normal}
+
+/* lux header v2 — one row, transparent over hero */
+.t-lux header{background:transparent!important;transition:background .4s,box-shadow .4s}
+.t-lux header.sc{background:rgba(26,24,22,.94)!important;backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.t-lux .hdr{display:flex;align-items:center;justify-content:space-between;gap:32px;height:84px;max-width:1280px;margin:0 auto;padding:0 40px}
+.t-lux .wm{order:1;display:inline-flex;align-items:center;gap:14px;padding:0;margin:0;font:italic 400 30px var(--serif);letter-spacing:.01em;text-transform:none}
+.t-lux .wm img{display:block;width:42px;height:42px;border-radius:50%;border:1px solid rgba(230,198,145,.6)}
+.t-lux nav{order:2;flex:1;border:0;display:flex;justify-content:center}
+.t-lux nav ul{gap:38px}
+.t-lux nav a{position:relative;font:500 14px var(--sans);letter-spacing:.03em;text-transform:none;color:rgba(242,235,228,.9)}
+.t-lux nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#E6C691;transform:scaleX(0);transition:transform .35s var(--ease)}
+.t-lux nav a:hover{color:#fff}.t-lux nav a:hover::after{transform:none}
+.t-lux .hdr>.lux-l{order:3;border:0;padding:0;height:auto}
+.t-lux .lux-l span{display:none}
+.t-lux .lux-l a{background:none;color:#F2EBE4;border:1px solid rgba(242,235,228,.35);width:42px;height:42px}
+.t-lux .lux-l a:hover{border-color:#E6C691;background:none;color:#E6C691}
+.t-lux .hdr-r{order:4;border:0;height:auto}
+.t-lux .hdr-r .btn{height:44px;min-height:44px;padding:0 26px;border:1px solid #E6C691;color:#E6C691;font-size:12px;letter-spacing:.2em}
+.t-lux .hdr-r .btn:hover{background:#E6C691;color:#1A1816}
+@media(max-width:960px){.t-lux .hdr{height:68px;padding:0 16px}.t-lux .wm{font-size:24px}.t-lux .wm img{width:34px;height:34px}.t-lux nav{top:68px;height:calc(100svh - 68px)}.t-lux header{background:rgba(26,24,22,.9)!important}}
 </style>
 </head>
 <body>
@@ -1231,7 +1251,7 @@ if (C.theme === "lux") {
   document.body.classList.add("t-lux");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
-  $("#wm").textContent = C.name; $("#sub").textContent = C.subline;
+  $("#wm").innerHTML = `${C.logo ? `<img src="${C.logo}" alt="">` : ""}<span>${esc(C.name)}</span>`; $("#sub").textContent = C.subline;
   $(".hdr").insertAdjacentHTML("afterbegin", `<div class="lux-l">${C.instagram ? `<a href="https://instagram.com/${C.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><span>@${esc(C.instagram)}</span>` : ""}</div>`);
   if (C.heroTitle1) { const h = $("#h1"); delete h.dataset.mask; h.removeAttribute("data-mask"); h.innerHTML = `${esc(C.heroTitle1)}${C.heroTitle2 ? `<em>${esc(C.heroTitle2)}</em>` : ""}`; }
   const st = C.heroStats || [];
