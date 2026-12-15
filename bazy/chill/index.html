@@ -755,6 +755,7 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 .t-lux .hstats{display:flex;justify-content:center;gap:56px;margin-top:48px}
 .t-lux .hstats b{display:block;font:400 30px var(--serif);color:#E6C691}
 .t-lux .hstats span{display:block;margin-top:6px;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+@media(max-width:640px){.t-lux .hstats{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:36px}.t-lux .hstats b{font-size:24px;white-space:nowrap}.t-lux .hstats span{letter-spacing:.14em;font-size:10px}}
 .t-lux .cue{display:none}
 /* about */
 .t-lux .about p.txt{color:#3B3631;font-size:18px;line-height:1.7}
@@ -1009,9 +1010,9 @@ const CONFIG = {
   retro: false,
   heroTitle1: "Місце, де зупиняється час.",
   heroTitle2: "За кілька хвилин від Житомира",
-  heroStats: [["8","затишних номерів"],["2 000 ₴","номер на добу"],["до 30","гостей у залі"]],
+  heroStats: [["8","затишних номерів"],["2 000 ₴","номер на добу"],["до 30","гостей у залі"],["365","днів на рік"]],
   kickers: { about:"Чому саме тут", houses:"Де зупинитись", services:"На території", gallery:"Як це виглядає", rules:"Перед поїздкою", reviews:"Відгуки", booking:"Бронювання", contacts:"Як дістатись" },
-  quote: { text:"Тут час сповільнюється", sub:"ліс · річка · тиша", img:"img/lake.jpg" },
+  quote: { text:"Працюємо цілий рік", sub:"літо · осінь · зима · весна — номери з опаленням", img:"img/winter-sunset.jpg" },
   quoteBefore: "#gallery",
   handNote: "чекаємо на вихідні",
   marquee: ["Сосновий ліс","Річка","Мангал","Риболовля","Човен","Тиша"],                 // "forest" — темно-зелений стиль; порожньо — класичний темний
@@ -1038,7 +1039,7 @@ const CONFIG = {
     img: "img/winter-pines.jpg",
     caption: "Chill взимку",
     features: ["Працюємо цілий рік", "Номери з опаленням", "Альтанки серед зелені", "Мангал і зона барбекю", "Риболовля", "Прогулянки на човні"],
-    stats: [["2 000","грн за номер / доба"],["до 30","гостей у залі"]]
+    stats: [["2 000","грн за номер / доба"],["до 30","гостей у залі"],["365","днів на рік"]]
   },
 
   phone: "",
