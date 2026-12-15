@@ -497,8 +497,8 @@ body.t-forest{
   background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000) 100%);
   border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 28px -12px color-mix(in srgb,var(--accent) 90%,transparent)}
 .t-forest .btn-primary:not(.aframe)::before{content:"";width:18px;height:18px;flex:none;background:#fff;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 22 21.5H2z'/%3E%3Cpath d='M12 10v11.5M8.5 21.5v-5h7v5'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 22 21.5H2z'/%3E%3Cpath d='M12 10v11.5M8.5 21.5v-5h7v5'/%3E%3C/svg%3E") center/contain no-repeat}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 3l9 8'/%3E%3Cpath d='M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 3l9 8'/%3E%3Cpath d='M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat}
 .t-forest .btn-primary:not(.aframe)::after{content:"→";font-weight:600;transition:transform .3s var(--ease-h)}
 .t-forest .btn-primary:not(.aframe):hover::after{transform:translateX(4px)}
 .t-forest .btn-primary:not(.aframe) .shine,.t-forest .btn-primary:not(.aframe)>i.sh{display:none}
@@ -646,7 +646,7 @@ body.t-forest{
       <label class="fld"><span>Гостей</span><select id="fG"></select></label>
       <label class="fld"><span>Ім'я</span><input type="text" id="fName" autocomplete="name" placeholder="Олена"><em class="ferr">Вкажіть ім'я</em></label>
       <label class="fld full"><span>Телефон</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+380 (__) ___-__-__"><em class="ferr">Вкажіть номер повністю</em></label>
-      <label class="fld full"><span>Побажання</span><textarea id="fMsg" rows="3" placeholder="Чан на суботу, приїдемо з собакою…"></textarea></label>
+      <label class="fld full"><span>Побажання</span><textarea id="fMsg" rows="3" placeholder="Приїдемо вдвох, потрібна альтанка з мангалом…"></textarea></label>
       <div class="sum" id="sum"></div>
       <input class="hp" type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="ferr-form" id="fErr" role="alert"></p>
@@ -700,7 +700,7 @@ const CONFIG = {
   heroTitle: "Chill",
   heroGap: "2.35em",
   heroCards: [
-    { icon:"home", title:"Затишні", hl:"будиночки", text:"Чисті, охайні номери з усім необхідним серед соснового лісу — всього за кілька хвилин від міста." },
+    { icon:"home", title:"Затишні", hl:"номери", text:"Чисті, охайні номери з усім необхідним серед соснового лісу — всього за кілька хвилин від міста." },
     { icon:"fire", title:"Альтанки", hl:"і мангал", text:"Альтанки серед зелені для сімейних обідів і романтичних вечорів. Вугілля й решітки вже чекають." }
   ],
   tagline: "Місце, де зупиняється час",
@@ -729,7 +729,7 @@ const CONFIG = {
   distances: [["Житомир","кілька хвилин"]],
   callHours: "щодня",
   checkin: "з 14:00", checkout: "до 12:00",
-  bookLead: "Оберіть будиночок і дати — календар показує вільні ночі. Заявку підтвердимо в Direct.",
+  bookLead: "Оберіть номер і дати — календар показує вільні ночі. Заявку підтвердимо в Direct.",
   replyNote: "Ми зв'яжемося з вами найближчим часом, щоб підтвердити бронь.",
   maxGuests: 2,
   weekendDays: [5, 6, 0],
@@ -940,7 +940,7 @@ if (C.theme === "forest") {
     trees:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2l4 7H9l3 5H9v6H5v-6H2l3-5H3zM17 4l4 7h-2l3 5h-3v4h-4v-4h-3l3-5h-2z"/></svg>',
     fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-2 4-3 5-1-2-2-3-2-6-3 3-5 7-5 11 0 4 3 7 7 7z"/></svg>',
     water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>',
-    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L3 21h18zM9 21v-6h6v6"/></svg>'
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>'
   };
   const OK = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
   const cards = (C.heroCards || []).slice(0, 2);
@@ -960,17 +960,23 @@ if (C.theme === "forest") {
     $("#mxL").textContent = `${C.name} · model v1.0`;
     const cv = $("#mxC"), cx = cv.getContext("2d");
     const S = [], seg = (a, b, w) => S.push({ a: [...a], b: [...b], w });
-    const W = 1.15, H = 2.7, L = 1.15, B = -1.25, T = B + H;
-    const fl = [-W, B, L], fr = [W, B, L], ft = [0, T, L], bl = [-W, B, -L], br = [W, B, -L], bt = [0, T, -L];
-    [[fl,fr],[fl,ft],[fr,ft],[bl,br],[bl,bt],[br,bt],[ft,bt],[fl,bl],[fr,br]].forEach(([a,b]) => seg(a, b, 1));
-    for (let i = 1; i < 12; i++) { const t = i / 12; seg([-W*(1-t), B+H*t, L], [-W*(1-t), B+H*t, -L], .3); seg([W*(1-t), B+H*t, L], [W*(1-t), B+H*t, -L], .3); }
-    seg([0, T-.25, L], [0, B, L], .8); seg([-W*.78, B+.7, L], [W*.78, B+.7, L], .8);
-    seg([-.32, B, L], [-.32, B+.7, L], .6); seg([.32, B, L], [.32, B+.7, L], .6);
-    const D = [[-W-.5, B, L+.9], [W+.5, B, L+.9], [W+.5, B, -L-.2], [-W-.5, B, -L-.2]];
-    for (let i = 0; i < 4; i++) seg(D[i], D[(i+1)%4], .55);
-    for (let i = 1; i < 4; i++) { const z = L+.9 - i*.22; seg([-W-.5, B, z], [W+.5, B, z], .22); }
-    for (let i = 0; i < 24; i++) { const a1 = i / 24 * Math.PI * 2, a2 = (i+1) / 24 * Math.PI * 2, c = (a, y) => [W+.25+Math.cos(a)*.42, y, L+.45+Math.sin(a)*.32];
-      seg(c(a1, B+.32), c(a2, B+.32), .75); seg(c(a1, B), c(a2, B), .4); if (i % 6 === 0) seg(c(a1, B), c(a1, B+.32), .4); }
+    // two-storey wooden guest house with gable roof, windows and outside stairs (Chill)
+    const W = 1.5, L = 1.0, B = -1.1, E = B + 1.9, T = E + 0.9, O = .18;
+    const box = (x0,x1,y0,y1,z0,z1,w) => { const P=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j]) => seg(P[i],P[j],w)); };
+    box(-W, W, B, E, -L, L, 1);
+    const rl = [-W-O, E-.08, L+O], rr = [W+O, E-.08, L+O], rt = [-W*.15, T, L+O], bl2 = [-W-O, E-.08, -L-O], br2 = [W+O, E-.08, -L-O], bt2 = [-W*.15, T, -L-O];
+    [[rl,rt],[rt,rr],[rl,rr],[bl2,bt2],[bt2,br2],[bl2,br2],[rt,bt2],[rl,bl2],[rr,br2]].forEach(([a,b]) => seg(a,b,1));
+    for (let i = 1; i < 10; i++) { const t = i / 10;
+      seg([rl[0]+(rt[0]-rl[0])*t, rl[1]+(rt[1]-rl[1])*t, L+O], [rl[0]+(rt[0]-rl[0])*t, rl[1]+(rt[1]-rl[1])*t, -L-O], .28);
+      seg([rr[0]+(rt[0]-rr[0])*t, rr[1]+(rt[1]-rr[1])*t, L+O], [rr[0]+(rt[0]-rr[0])*t, rr[1]+(rt[1]-rr[1])*t, -L-O], .28); }
+    for (let i = 1; i < 8; i++) { const y = B + i * (E - B) / 8; seg([-W, y, L], [W, y, L], .18); }
+    const win = (x, y, w, h) => { const z = L + .01; seg([x,y,z],[x+w,y,z],.8); seg([x+w,y,z],[x+w,y+h,z],.8); seg([x+w,y+h,z],[x,y+h,z],.8); seg([x,y+h,z],[x,y,z],.8); seg([x+w/2,y,z],[x+w/2,y+h,z],.5); };
+    win(-1.15, B+.35, .5, .45); win(-.25, B+.35, .5, .45); win(-.55, B+1.2, .5, .45); win(.45, B+1.2, .55, .45);
+    const s0 = [.25, B, L+.35], s1 = [1.35, E-.15, L+.35], s2 = [1.35, E-.15, L+.05];
+    seg(s0, s1, .9); seg([s0[0], s0[1]+.35, s0[2]], [s1[0], s1[1]+.35, s1[2]], .7);
+    for (let i = 1; i < 9; i++) { const t = i / 9, p = [s0[0]+(s1[0]-s0[0])*t, s0[1]+(s1[1]-s0[1])*t, L+.35]; seg(p, [p[0], p[1], L+.02], .5); }
+    seg(s1, [W, E-.15, L+.35], .7); seg([1.35, B, L+.35], s1, .5);
     { const all = S.flatMap(s => [s.a, s.b]), mid = k => (Math.min(...all.map(p => p[k])) + Math.max(...all.map(p => p[k]))) / 2, m = [mid(0), mid(1), mid(2)];
       S.forEach(s => [s.a, s.b].forEach(p => { p[0] -= m[0]; p[1] -= m[1]; p[2] -= m[2]; })); }
     let vis = false, t0 = performance.now(), dpr = Math.min(2, devicePixelRatio || 1), Wc = 0, Hc = 0;
@@ -1247,7 +1253,7 @@ function progress() {
   const box = $("#bstep");
   if (!started) { box.classList.remove("on"); }
   else {
-    const left = !steps[0] ? "оберіть будинок" : !steps[1] ? "оберіть дати заїзду й виїзду" : !steps[2] ? "залиште ім'я та телефон" : "натисніть «Надіслати заявку»";
+    const left = !steps[0] ? "оберіть номер" : !steps[1] ? "оберіть дати заїзду й виїзду" : !steps[2] ? "залиште ім'я та телефон" : "натисніть «Надіслати заявку»";
     const name = hi !== "" ? `«${C.houses[hi].name}» · ` : "";
     box.innerHTML = `<span>↓ ${name}<b>ще не заброньовано</b> — ${left}</span><span class="dots">${steps.map(x => `<i class="${x ? "d" : ""}"></i>`).join("")}<i></i></span>`;
     box.classList.add("on");
