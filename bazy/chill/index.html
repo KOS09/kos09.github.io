@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230A0A0A'/><path d='M50 14 78 78H22z' fill='none' stroke='%236B7F5E' stroke-width='8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Yeseva+One&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A0A0A; --surface:#141414; --line:#262626; --edge:#666; --concrete:#8A8A8A; --text:#F2F2F2;
@@ -624,6 +624,64 @@ html:has(body.t-cream){color-scheme:light;background:#F5EEE2}
 .t-cream .map iframe{filter:sepia(.25) saturate(.8)}
 .t-cream footer{background:#EDE3D2}
 .t-cream .cur{background:var(--accent);mix-blend-mode:normal;opacity:.7}
+
+/* ===== RETRO-POSTCARD layer (CONFIG.retro = true) — 70s campsite poster ===== */
+body.t-retro{--mustard:#E2A23B;--rust:#B0683A;--brown:#5A3A22;--sage:#6F7F5A;--serif:'Yeseva One',Georgia,serif;--hand:'Caveat',cursive;
+  background:#F3E9D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bg:#F3E9D8}
+.t-retro h1,.t-retro h2,.t-retro h3,.t-retro .wm,.t-retro .stat b,.t-retro .prices b,.t-retro .closing p,.t-retro .cal-h b{font-family:var(--serif);font-weight:400}
+.t-retro .wm{font-size:28px}
+/* hero: arch photo + sunset stripes + rotating stamp */
+.t-retro #heroPh{border-radius:999px 999px 28px 28px;border:10px solid #FFF8EC;box-shadow:0 30px 60px -30px rgba(90,58,34,.55)}
+.t-retro .hero{position:relative;overflow:hidden}
+.t-retro .sunset{position:absolute;z-index:0;pointer-events:none;right:-6vw;bottom:-2vh;width:min(58vw,980px);aspect-ratio:2/1;opacity:.95}
+.t-retro .hero>*{position:relative;z-index:1}
+.t-retro .hero>.sunset,.t-retro .hero>.stamp{position:absolute}
+.t-retro .hero>.stamp{z-index:3}
+.t-retro .hero h1{font-size:clamp(54px,6vw,92px);color:var(--brown);line-height:1.02}
+.t-retro .hero h1 .mw:last-child>span{color:var(--rust)}
+.t-retro .badge{background:var(--brown);color:#FFF3DF;border:0}
+.t-retro .badge i{background:var(--mustard)}
+.t-retro .hand{font-family:var(--hand);font-size:30px;color:var(--rust);line-height:1;display:inline-flex;align-items:center;gap:8px;transform:rotate(-4deg);margin-top:22px}
+.t-retro .hand svg{width:56px;height:34px}
+.t-retro .stamp{position:absolute;z-index:3;width:150px;height:150px;pointer-events:none}
+.t-retro .stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.t-retro .stamp img{position:absolute;inset:34px;width:82px;height:82px;border-radius:50%;border:3px solid #FFF8EC;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:961px){.t-retro .hero>.stamp{left:calc(50% - 30px);bottom:90px}}
+@media(max-width:960px){.t-retro .hero>.sunset{display:none}.t-retro .stamp{width:100px;height:100px;right:8px;top:300px}.t-retro .stamp img{inset:25px;width:60px;height:60px}}
+/* marquee */
+.t-retro .marq{background:var(--rust);color:#FFF3DF;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:0 -2vw;box-shadow:0 10px 30px -18px rgba(90,58,34,.7);position:relative;z-index:2}
+.t-retro .marq div{display:inline-block;animation:marq 30s linear infinite;font-family:var(--serif);font-size:26px}
+.t-retro .marq span{margin:0 26px;color:var(--mustard)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* section heads */
+.t-retro .h2{color:var(--brown)}
+.t-retro .st-idx::before{width:42px;height:42px;border-radius:50%;border:2px dashed var(--rust);display:grid;place-items:center;font-size:13px;color:var(--rust)}
+.t-retro .st-idx i{background:repeating-linear-gradient(90deg,var(--rust) 0 8px,transparent 8px 14px);height:2px}
+/* about photo as postcard */
+.t-retro .about-ph{overflow:visible;border:12px solid #FFF8EC;border-bottom-width:56px;border-radius:6px;transform:rotate(2deg);box-shadow:0 26px 50px -24px rgba(90,58,34,.5)}
+.t-retro .about-ph::after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:-46px;text-align:center;font:600 28px var(--hand);color:var(--brown)}
+.t-retro .stat b{color:var(--rust)}
+/* room cards as polaroids with price stamp */
+.t-retro .house{background:#FFF8EC;border:0;border-radius:6px;padding:12px 12px 0;box-shadow:0 22px 44px -26px rgba(90,58,34,.6);transition:transform .4s var(--ease-h)}
+.t-retro .house:nth-child(odd){transform:rotate(-1.5deg)}.t-retro .house:nth-child(even){transform:rotate(1.5deg)}
+.t-retro .house:hover{transform:rotate(0) translateY(-6px)}
+.t-retro .house .ph{border-radius:3px}
+.t-retro .house h3{font-size:34px;color:var(--brown)}
+.t-retro .house .prices{position:relative}
+.t-retro .house .prices b{color:var(--rust)}
+.t-retro .tag{background:var(--mustard);color:var(--brown)}
+.t-retro .chip{background:#F1E4CC}
+/* gallery: scattered postcards */
+.t-retro .gal .ph{border:8px solid #FFF8EC;border-radius:4px;box-shadow:0 14px 30px -18px rgba(90,58,34,.55)}
+.t-retro .gal .ph:nth-child(3n){transform:rotate(1.5deg)}.t-retro .gal .ph:nth-child(3n+1){transform:rotate(-1deg)}
+/* booking ticket */
+.t-retro form.bf{background:#FFF8EC;border:2px dashed var(--edge);border-radius:20px;position:relative}
+.t-retro form.bf::before{content:"квиток у тишу";position:absolute;top:-22px;right:24px;font:600 30px var(--hand);color:var(--rust);transform:rotate(-3deg)}
+.t-retro .btn-primary{background:var(--rust)}
+.t-retro .closing p{color:var(--brown);font-size:38px}
+.t-retro footer{background:var(--brown);color:#F3E9D8;border:0}
+.t-retro footer *{color:#E8D6B8!important}
 </style>
 </head>
 <body>
@@ -789,7 +847,10 @@ html:has(body.t-cream){color-scheme:light;background:#F5EEE2}
    ========================================================= */
 const CONFIG = {
   name: "Chill",
-  theme: "cream",                 // "forest" — темно-зелений стиль; порожньо — класичний темний
+  theme: "cream",
+  retro: true,                     // ретро-листівка: сонце-смуги, печатка, бігучий рядок
+  handNote: "чекаємо на вихідні",
+  marquee: ["Сосновий ліс","Річка","Мангал","Риболовля","Човен","Тиша"],                 // "forest" — темно-зелений стиль; порожньо — класичний темний
   accent: "#B0683A",
   logo: "img/logo.png",
   favicon: "img/logo.png",
@@ -811,6 +872,7 @@ const CONFIG = {
     title: "Місце, де зупиняється час",
     text: "Chill — затишний куточок природи серед соснового лісу, всього за кілька хвилин від Житомира. Чисті, охайні номери з усім необхідним, альтанки серед зелені для сімейних обідів і романтичних вечорів, мангал з вугіллям і решітками, риболовля й прогулянки на човні. Тиша, свіже повітря і краєвиди, що заспокоюють душу.",
     img: "img/r2-dining.jpg",
+    caption: "наша їдальня ♥",
     features: ["Затишні номери", "Альтанки серед зелені", "Мангал і зона барбекю", "Риболовля", "Прогулянки на човні", "Зал до 30 осіб"],
     stats: [["2 000","грн за номер / доба"],["до 30","гостей у залі"],["5 хв","від міста"]]
   },
@@ -1025,6 +1087,16 @@ $$(".privacy").forEach(a => a.onclick = e => { e.preventDefault(); alert("Ім'�
 
 /* theme: forest */
 if (C.theme === "cream") document.body.classList.add("t-cream");
+if (C.retro) {
+  document.body.classList.add("t-retro");
+  const hero = $(".hero");
+  hero.insertAdjacentHTML("afterbegin", `<svg class="sunset" viewBox="0 0 200 100" aria-hidden="true">${["#E2A23B","#D9853A","#B0683A","#8A4A2A","#5A3A22"].map((c,i)=>`<path d="M${10+i*12} 100 A${90-i*12} ${90-i*12} 0 0 1 ${190-i*12} 100" fill="none" stroke="${c}" stroke-width="10"/>`).join("")}</svg>`);
+  const txt = (C.stampText || `${C.name} · база відпочинку · ${C.location} · `).toUpperCase();
+  hero.insertAdjacentHTML("beforeend", `<div class="stamp" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="sc" d="M75 75 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs><circle cx="75" cy="75" r="73" fill="#5A3A22"/><text font-family="Manrope" font-weight="700" font-size="11.5" letter-spacing="2.4" fill="#F3E9D8"><textPath href="#sc">${txt}</textPath></text></svg>${C.logo ? `<img src="${C.logo}" alt="">` : ""}</div>`);
+  if (C.handNote) $(".hero-cta").insertAdjacentHTML("afterend", `<div class="hand">${C.handNote}<svg viewBox="0 0 56 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6c14 2 30 8 42 22M44 28l-9-2M44 28l1-9"/></svg></div>`);
+  if (C.marquee) $("#houses").insertAdjacentHTML("beforebegin", `<div class="marq" aria-hidden="true"><div>${(C.marquee.map(w=>`${w}<span>✦</span>`).join("")).repeat(6)}</div></div>`);
+  const ap = $(".about-ph"); if (ap && C.about.caption) ap.dataset.cap = C.about.caption;
+}
 if (C.theme === "forest") {
   document.body.classList.add("t-forest");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
