@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Wasted</title>
-<meta name="claude:search" content="A one-page site showing a single full-screen photo with a red wasted caption: a person sitting on a bus, in muted tones on a dark background. Nothing else on the page.">
+<meta name="claude:search" content="A one-page photo scroll: four full-screen photos one after another on a dark background, snapping as you scroll down, ending with a big red word, канец.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-html,body{margin:0;height:100%;background:#0c0c0e;overflow:hidden}
-.bg{position:fixed;inset:-60px;background:url(img.jpg) center/cover;filter:blur(40px) brightness(.4)}
-img{position:relative;display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+html{background:#0c0c0e;scroll-snap-type:y mandatory}
+body{margin:0}
+section{position:relative;height:100vh;height:100dvh;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center}
+.bg{position:absolute;inset:-60px;background:center/cover;filter:blur(40px) brightness(.4)}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+h1{margin:0;color:#e01010;font:900 clamp(64px,20vw,220px)/1 Impact,"Arial Black",sans-serif}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<img src="img.jpg" alt="Хлопець у білій футболці сидить в автобусі, поверх фото червоний напис wasted">
+<section><div class="bg" style="background-image:url(img.jpg)"></div><img src="img.jpg" alt="Хлопець у білій футболці сидить в автобусі, напис wasted"></section>
+<section><div class="bg" style="background-image:url(img2.jpg)"></div><img src="img2.jpg" alt="Хлопець за партою дивиться в телефон"></section>
+<section><div class="bg" style="background-image:url(img3.jpg)"></div><img src="img3.jpg" alt="Селфі в дзеркалі, обличчя закриває телефон"></section>
+<section><div class="bg" style="background-image:url(img4.jpg)"></div><img src="img4.jpg" alt="Хлопець у майці Bulls показує великий палець за обідом"></section>
+<section><h1>канец</h1></section>
 </body>
 </html>
