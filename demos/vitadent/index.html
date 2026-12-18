@@ -185,6 +185,26 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   .ch{flex-direction:column;align-items:flex-start}
   .fg{grid-template-columns:1fr}
 }
+
+.prices{background:#F4F7F7}
+.ptabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:50px}
+.ptabs button{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border:1px solid #BCD0CF;background:#fff;color:var(--dark);cursor:pointer;transition:.2s}
+.ptabs button.on,.ptabs button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.plist{background:#fff;margin-top:24px;padding:10px 40px}
+.prow{display:flex;justify-content:space-between;gap:30px;padding:20px 0;border-bottom:1px solid var(--line);font-size:17px}
+.prow:last-child{border:0}
+.prow b{font-weight:600;color:var(--dark);white-space:nowrap}
+.pnote{font-size:13px;color:var(--muted);margin-top:16px}
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.fl{list-style:none;border-top:1px solid var(--line)}
+.fl details{border-bottom:1px solid var(--line)}
+.fl summary{cursor:pointer;list-style:none;padding:24px 40px 24px 0;font-size:19px;font-weight:500;color:var(--dark);position:relative}
+.fl summary::-webkit-details-marker{display:none}
+.fl summary:after{content:"+";position:absolute;right:4px;top:18px;font-size:28px;font-weight:300;color:var(--mint);transition:.2s}
+.fl details[open] summary:after{transform:rotate(45deg)}
+.fl p{color:var(--muted);padding:0 0 24px}
+@media(max-width:1100px){.fq{grid-template-columns:1fr;gap:30px}}
+@media(max-width:700px){.plist{padding:4px 18px}.prow{font-size:15px}.fl summary{font-size:17px}}
 </style>
 </head>
 <body>
@@ -224,7 +244,7 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 </div></header>
 
 <div class="drawer" id="drawer"><button class="x" id="menuX" aria-label="Закрити">×</button>
-  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#contacts">Контакти</a>
+  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
 </div>
 
 <main id="top">
@@ -290,6 +310,25 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   <div class="case-t rv"><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
 </div></section>
 
+<section class="prices" id="prices"><div class="wrap">
+  <div class="dh"><div class="rv"><div class="kick">Прайс</div><h2>Ціни на послуги</h2></div><p class="rv">Ціни вказані орієнтовно. Точну вартість лікування лікар назве після огляду — ще до початку роботи.</p></div>
+  <div class="ptabs rv" id="pTabs"></div>
+  <div class="plist rv" id="pList"></div>
+  <p class="pnote rv" id="pUpd"></p>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap fq">
+  <div class="rv"><div class="kick">Питання</div><h2>Часті запитання</h2><p class="lead">Не знайшли відповідь? Зателефонуйте — підкажемо.</p><a class="btn btn-d" href="tel:+380979684893" style="margin-top:30px">Подзвонити</a></div>
+  <ul class="fl rv">
+    <li><details><summary>Чи боляче лікувати зуби у VitaDent?</summary><p>Ні. Ми використовуємо сучасну місцеву анестезію і працюємо делікатно. Перед лікуванням лікар пояснює кожен крок, тому навіть ті, хто боїться стоматолога, почуваються спокійно.</p></details></li>
+    <li><details><summary>Навіщо лікувати зуби під мікроскопом?</summary><p>Дентальний мікроскоп збільшує зображення в кілька разів. Лікар бачить усі канали, мікротріщини й межі пломб, тому лікування точніше, а шанс зберегти власний зуб — вищий.</p></details></li>
+    <li><details><summary>Скільки коштує імплантація зуба в Чорткові?</summary><p>Вартість залежить від системи імпланту, стану кістки та виду коронки. Орієнтовні ціни — у прайсі вище, а точну суму лікар назве після огляду і знімка.</p></details></li>
+    <li><details><summary>Що краще: вініри чи коронки?</summary><p>Вініри підходять, коли зуб здоровий і потрібно змінити форму чи колір. Коронки — коли зуб сильно зруйнований. На консультації лікар порадить варіант саме для вас.</p></details></li>
+    <li><details><summary>Чи лікуєте ви дітей?</summary><p>Так. Проводимо огляди, лікування молочних і постійних зубів, а також консультуємо щодо ортодонтії та виправлення прикусу.</p></details></li>
+    <li><details><summary>Як записатися на прийом?</summary><p>Зателефонуйте за номером +38 (097) 968-48-93, напишіть нам в Instagram @vitadentchortkiv або залиште заявку через форму на сайті — ми передзвонимо.</p></details></li>
+  </ul>
+</div></section>
+
 <section class="contact" id="contacts"><div class="wrap">
   <div class="kick rv">Контакти</div>
   <h2 class="rv">Запис на прийом і контакти</h2>
@@ -321,7 +360,7 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   <div class="fg">
     <div><a href="#top" class="logo"><svg><use href="#tooth"/></svg><span>vita<b>dent</b></span></a><div class="sub">dental clinic · Чортків</div></div>
     <nav><a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#doctors">Лікарі</a></nav>
-    <nav><a href="#micro">Мікроскоп</a><a href="#cases">Кейси</a><a href="#contacts">Контакти</a></nav>
+    <nav><a href="#prices">Ціни</a><a href="#micro">Мікроскоп</a><a href="#cases">Кейси</a><a href="#contacts">Контакти</a></nav>
     <div><a class="btn btn-o" href="#contacts">Консультація</a><div class="soc" style="margin-top:26px"><a href="https://instagram.com/vitadentchortkiv" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a></div></div>
   </div>
   <div class="copy">© <span id="y"></span> VitaDent · клініка стоматології · м. Чортків, вул. Ринок, 23</div>
@@ -368,6 +407,59 @@ $("#f").addEventListener("submit", async e => {
   }
   $("#fBody").style.display = "none"; $("#ok").classList.add("on");
 });
+
+/* ===== ПРАЙС =====
+   Щоб власник міняв ціни сам: Google Таблиця з колонками  Категорія | Послуга | Ціна
+   Файл → Поділитися → Опублікувати в Інтернеті → аркуш, формат CSV → скопіювати посилання сюди.
+   Порожньо — показується прайс нижче. */
+const PRICE_CSV = "";
+let PRICES = [
+  ["Консультація", "Первинна консультація та огляд", "від 300 грн"],
+  ["Консультація", "Складання плану лікування", "безкоштовно"],
+  ["Терапія", "Лікування карієсу з пломбою", "від 1 200 грн"],
+  ["Терапія", "Художня реставрація зуба", "від 1 800 грн"],
+  ["Терапія", "Професійна гігієна (чистка)", "від 1 300 грн"],
+  ["Ендодонтія", "Лікування каналів під мікроскопом (1 канал)", "від 1 500 грн"],
+  ["Ендодонтія", "Перелікування каналу", "від 2 000 грн"],
+  ["Хірургія", "Видалення зуба", "від 800 грн"],
+  ["Хірургія", "Видалення зуба мудрості", "від 1 800 грн"],
+  ["Імплантація", "Встановлення імпланту", "від 14 000 грн"],
+  ["Протезування", "Металокерамічна коронка", "від 3 500 грн"],
+  ["Протезування", "Цирконієва коронка", "від 7 000 грн"],
+  ["Вініри", "Керамічний вінір", "від 9 000 грн"],
+  ["Ортодонтія", "Брекет-система (1 щелепа)", "від 15 000 грн"]
+];
+let pCat = "";
+function renderPrices() {
+  const cats = [...new Set(PRICES.map(r => r[0]))];
+  if (!cats.includes(pCat)) pCat = cats[0];
+  $("#pTabs").innerHTML = cats.map(c => `<button type="button" class="${c === pCat ? "on" : ""}">${c}</button>`).join("");
+  document.querySelectorAll("#pTabs button").forEach(b => b.onclick = () => { pCat = b.textContent; renderPrices(); });
+  $("#pList").innerHTML = PRICES.filter(r => r[0] === pCat).map(r => `<div class="prow"><span>${r[1]}</span><b>${r[2]}</b></div>`).join("");
+}
+function parseCSV(t) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"' && t[i+1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; } else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; } else if (c !== "\r") cur += c; }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+renderPrices();
+if (PRICE_CSV) fetch(PRICE_CSV + (PRICE_CSV.includes("?") ? "&" : "?") + "t=" + Date.now()).then(r => r.text()).then(t => {
+  const rows = parseCSV(t).slice(1).filter(r => r[0] && r[1]).map(r => [r[0].trim(), r[1].trim(), (r[2] || "").trim()]);
+  if (rows.length) { PRICES = rows; renderPrices(); }
+}).catch(() => {});
+
+/* SEO: структуровані дані для Google і ШІ-пошуку */
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "Dentist", name: "VitaDent", description: "Клініка стоматології у Чорткові: лікування під мікроскопом, імплантація, вініри, протезування, ортодонтія, хірургія.",
+    telephone: "+380979684893", url: location.href.split("#")[0], sameAs: ["https://instagram.com/vitadentchortkiv"],
+    address: { "@type": "PostalAddress", streetAddress: "вул. Ринок, 23", addressLocality: "Чортків", addressRegion: "Тернопільська область", addressCountry: "UA" },
+    medicalSpecialty: "Dentistry" },
+  { "@type": "FAQPage", mainEntity: [...document.querySelectorAll("#faq details")].map(d => ({ "@type": "Question", name: d.querySelector("summary").textContent, acceptedAnswer: { "@type": "Answer", text: d.querySelector("p").textContent } })) }
+]};
+const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
 </script>
 </body>
 </html>
