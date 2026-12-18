@@ -871,6 +871,7 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 @media(max-width:600px){#gazebos .alts{grid-template-columns:1fr}}
 
 body.gz #fOutF{display:none}
+body.gzs #fGF{display:none}
 </style>
 </head>
 <body>
@@ -1019,7 +1020,7 @@ body.gz #fOutF{display:none}
       <div class="cal hide" id="cal"></div>
       <label class="fld"><span id="fInL">Заїзд</span><input type="date" id="fIn"><em class="ferr">Оберіть дату заїзду</em></label>
       <label class="fld" id="fOutF"><span>Виїзд</span><input type="date" id="fOut"><em class="ferr" id="outErr">Виїзд має бути після заїзду</em></label>
-      <label class="fld"><span>Гостей</span><select id="fG"></select></label>
+      <label class="fld" id="fGF"><span>Гостей</span><select id="fG"></select></label>
       <label class="fld"><span>Ім'я</span><input type="text" id="fName" autocomplete="name" placeholder="Олена"><em class="ferr">Вкажіть ім'я</em></label>
       <label class="fld full"><span>Телефон</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+380 (__) ___-__-__"><em class="ferr">Вкажіть номер повністю</em></label>
       <label class="fld full"><span>Побажання</span><textarea id="fMsg" rows="3" placeholder="Приїдемо вдвох, потрібна альтанка з мангалом…"></textarea></label>
@@ -1305,6 +1306,7 @@ $$("[data-gz]").forEach(b => b.onclick = () => { $("#fHouse").value = NR + +b.da
 function gzMode() {
   const hi = $("#fHouse").value, h = hi === "" ? null : C.houses[hi], gz = !!(h && h.gz);
   document.body.classList.toggle("gz", gz);
+  document.body.classList.toggle("gzs", gz && h.guests < 80);
   $("#fInL").textContent = gz ? "Дата" : "Заїзд";
   const max = h ? h.guests : C.maxGuests, cur = +$("#fG").value || 2;
   $("#fG").innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
@@ -1699,7 +1701,7 @@ $("#bf").addEventListener("submit", async e => {
     catch (err) { return fail("Не вдалося надіслати заявку." + callMe); }
   }
   const n = nightsOf($("#fIn").value, $("#fOut").value).length;
-  const rows = [[h && h.gz ? "Альтанка" : "Номер", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ...(h && h.gz ? [] : [["Ночей", n]]), ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
+  const rows = [[h && h.gz ? "Альтанка" : "Номер", h ? h.name : "Підберемо разом"], ...(h && h.gz && h.guests < 80 ? [] : [["Гостей", $("#fG").value]]), ...(h && h.gz ? [] : [["Ночей", n]]), ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
   $("#ticket").innerHTML = `
     <div class="t-main">
       <div class="t-top"><span class="label">Заявка прийнята</span><b>${C.name}</b></div>
