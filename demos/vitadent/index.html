@@ -281,7 +281,7 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 </div></header>
 
 <div class="drawer" id="drawer"><button class="x" id="menuX" aria-label="Закрити">×</button>
-  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#reviews">Відгуки</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
+  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
 </div>
 
 <main id="top">
@@ -352,15 +352,6 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   <div class="case-t rv"><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
 </div></section>
 
-<section class="revs" id="reviews"><div class="wrap">
-  <div class="rh">
-    <div class="rv"><h2>Нам довіряють</h2>
-      <div class="rate"><b id="rScore">5.0</b><span class="stars">★★★★★</span><a href="https://www.google.com/maps/place/Vita+Dent/@49.019391,25.7956483,17z/data=!4m8!3m7!1s0x47310b2d08320c69:0x24456dd946fcc795!8m2!3d49.019299!4d25.797875!9m1!1b1!16s%2Fg%2F11ckwz0tdb?hl=uk-UA" id="rAll" target="_blank" rel="noopener">переглянути всі відгуки на Google Maps</a><span class="rcount" id="rCount"></span></div>
-    </div>
-    <div class="rarr rv"><button id="rPrev" aria-label="Назад">←</button><button id="rNext" aria-label="Далі">→</button></div>
-  </div>
-  <div class="rtrack rv" id="rTrack"></div>
-</div></section>
 <section class="prices" id="prices"><div class="wrap">
   <div class="dh"><div class="rv"><div class="kick">Прайс</div><h2>Ціни на послуги</h2></div><p class="rv">Ціни вказані орієнтовно. Точну вартість лікування лікар назве після огляду — ще до початку роботи.</p></div>
   <div class="ptabs rv" id="pTabs"></div>
@@ -443,26 +434,6 @@ $("#dTrack").innerHTML = DOCTORS.map(([f, n, r, img]) => `<div class="dc"><div c
 const dStep = () => { const c = $("#dTrack .dc"); return c ? c.offsetWidth + 18 : 300; };
 $("#dPrev").onclick = () => $("#dTrack").scrollBy({ left: -dStep() });
 $("#dNext").onclick = () => $("#dTrack").scrollBy({ left: dStep() });
-/* ===== ВІДГУКИ — вставте справжні відгуки з Google Maps клініки ===== */
-// Автоматично з Google Карт: вставте сюди посилання …/exec зі скрипта reviews.gs
-const REVIEWS_URL = "";
-let REVIEWS = [
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5],
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5],
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5]
-];
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-const renderRev = () => { $("#rTrack").innerHTML = REVIEWS.map(([n, d, t, st]) => `<div class="rc"><div class="top"><b>${esc(n)}</b><span>${esc(d)}</span></div><span class="stars">${"★".repeat(st || 5)}${"☆".repeat(5 - (st || 5))}</span><p>${esc(t)}</p></div>`).join(""); };
-renderRev();
-if (REVIEWS_URL) fetch(REVIEWS_URL).then(r => r.json()).then(d => {
-  if (!d.ok) return;
-  if (d.rating) $("#rScore").textContent = d.rating.toFixed(1).replace(".", ",");
-  if (d.count) $("#rCount").textContent = `· ${d.count} відгуків`;
-  if (d.reviews && d.reviews.length) { REVIEWS = d.reviews.map(v => [v.name, v.date, v.text, v.stars]); renderRev(); }
-}).catch(() => {});
-const rStep = () => { const c = $("#rTrack .rc"); return c ? c.offsetWidth + 28 : 400; };
-$("#rPrev").onclick = () => $("#rTrack").scrollBy({ left: -rStep() });
-$("#rNext").onclick = () => $("#rTrack").scrollBy({ left: rStep() });
 /* ===== ПРАЙС =====
    Щоб власник міняв ціни сам: Google Таблиця з колонками  Категорія | Послуга | Ціна
    Файл → Поділитися → Опублікувати в Інтернеті → аркуш, формат CSV → скопіювати посилання сюди.
