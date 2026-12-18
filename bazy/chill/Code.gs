@@ -49,6 +49,9 @@ const HOUSES = [
   { name: 'Номер 6', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Номер 7', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Номер 8', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
+  // Цілі будиночки: бронь будиночка блокує його номери, і навпаки
+  { name: 'Будиночок 1', guests: 10, priceWeek: 6000, priceWeekend: 6000, rooms: ['Номер 1', 'Номер 2', 'Номер 3'] },
+  { name: 'Будиночок 2', guests: 10, priceWeek: 6000, priceWeekend: 6000, rooms: ['Номер 4', 'Номер 5', 'Номер 6'] },
   // Альтанки (бронюються на день)
   { name: 'Велика літня альтанка', guests: 80, priceWeek: 6000, priceWeekend: 6000, price80: 10000 },   // до 30 гостей 6000, більше — 10000
   { name: 'Альтанка з опаленням', guests: 20, priceWeek: 3500, priceWeekend: 3500 },
@@ -188,6 +191,11 @@ function busyByHouse_() {
     const a = normDate_(r[COL.IN]), b = normDate_(r[COL.OUT]);
     if (!out[h] || FREE_STATUSES.indexOf(status) !== -1 || !a || !b || b <= a || b < today) return;
     nightsOf_(a, b).forEach(n => { if (n >= today && out[h].indexOf(n) === -1) out[h].push(n); });
+  });
+  const raw = {}; Object.keys(out).forEach(k => raw[k] = out[k].slice());
+  HOUSES.filter(h => h.rooms).forEach(w => {
+    w.rooms.forEach(r => (raw[r] || []).forEach(n => { if (out[w.name].indexOf(n) === -1) out[w.name].push(n); }));
+    w.rooms.forEach(r => { if (out[r]) raw[w.name].forEach(n => { if (out[r].indexOf(n) === -1) out[r].push(n); }); });
   });
   Object.keys(out).forEach(k => out[k].sort());
   return out;

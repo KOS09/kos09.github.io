@@ -872,6 +872,9 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 
 body.gz #fOutF{display:none}
 body.gzs #fGF{display:none}
+
+#nav a{white-space:nowrap}
+@media(min-width:961px) and (max-width:1600px){.t-lux #nav ul{gap:22px!important}.t-lux #nav a{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1118,7 +1121,7 @@ const CONFIG = {
   checkin: "з 14:00", checkout: "до 12:00",
   bookLead: "Оберіть номер і дати — календар показує вільні ночі. Заявку підтвердимо в Direct.",
   replyNote: "Ми зв'яжемося з вами найближчим часом, щоб підтвердити бронь.",
-  maxGuests: 4,
+  maxGuests: 10,
   gazebos: [
     { name:"Велика літня альтанка", guests:80, price:6000, price80:10000 },
     { name:"Альтанка з опаленням", guests:20, price:3500 },
@@ -1129,7 +1132,7 @@ const CONFIG = {
   ],
   weekendDays: [5, 6, 0],
   priceLabels: ["Пн–Чт / доба", "Пт–Нд / доба"],
-  housesNote: "8 номерів серед сосен: шість затишних класичних і два мансардних з новим ремонтом. Ціна за номер на добу — 2 000 грн. Бронювання та деталі — у Direct.",
+  housesNote: "8 номерів серед сосен: шість затишних класичних і два мансардних з новим ремонтом. Ціна за номер на добу — 2 000 грн. Для компанії можна забронювати цілий будиночок — 3 номери, до 10 гостей, 6 000 грн за добу. Бронювання та деталі — у Direct.",
   singlePriceLabel: "Ціна / доба",
   extraGuestPrice: 0,
   priceNote: "Працюємо цілий рік, усі номери опалюються. Вугілля, решітку й шампури можна придбати або взяти в оренду на місці.",
@@ -1182,7 +1185,19 @@ const CONFIG = {
       amenities:["Два ліжка", "Столик і ТВ", "Ванна кімната", "Новий ремонт"],
       priceWeek:2000, priceWeekend:2000,
       img:"img/r7-bed.jpg", photos:["img/r7-room.jpg", "img/r7-shower.jpg"],
-      busy:["2026-12-31", "2027-01-01", "2027-01-02"] }
+      busy:["2026-12-31", "2027-01-01", "2027-01-02"] },
+    { name:"Будиночок 1", tag:"Цілий будиночок", guests:10, area:"", rooms:"Номери 1, 2 і 3",
+      desc:"Весь будиночок для вашої компанії: номери 1, 2 і 3 — дві спальні з вітальнями та номер з їдальнею на 10 осіб. До 10 спальних місць, усе тільки ваше.",
+      amenities:["3 номери", "10 спальних місць", "Їдальня на 10 осіб", "3 санвузли"],
+      priceWeek:6000, priceWeekend:6000, whole:["Номер 1", "Номер 2", "Номер 3"],
+      img:"img/houses-summer.jpg", photos:["img/n1-bed.jpg", "img/r25-dining.jpg", "img/n3-bed.jpg", "img/winter-houses.jpg"],
+      busy:[] },
+    { name:"Будиночок 2", tag:"Цілий будиночок", guests:10, area:"", rooms:"Номери 4, 5 і 6",
+      desc:"Весь будиночок для вашої компанії: номери 4, 5 і 6 — дві спальні з вітальнями та номер з їдальнею на 10 осіб. До 10 спальних місць, усе тільки ваше.",
+      amenities:["3 номери", "10 спальних місць", "Їдальня на 10 осіб", "3 санвузли"],
+      priceWeek:6000, priceWeekend:6000, whole:["Номер 4", "Номер 5", "Номер 6"],
+      img:"img/winter-houses.jpg", photos:["img/n4-bed.jpg", "img/r25-bed2.jpg", "img/n6-bed.jpg", "img/houses-summer.jpg"],
+      busy:[] }
   ],
 
   services: [
@@ -1297,10 +1312,19 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото номера <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
+function linkBusy() {
+  const raw = {}; C.houses.forEach(h => raw[h.name] = [...(h.busy || [])]);
+  C.houses.filter(h => h.whole).forEach(w => {
+    const rooms = C.houses.filter(h => w.whole.includes(h.name));
+    w.busy = [...new Set([...raw[w.name], ...rooms.flatMap(r => raw[r.name])])].sort();
+    rooms.forEach(r => r.busy = [...new Set([...r.busy, ...raw[w.name]])].sort());
+  });
+}
+linkBusy();
 const NR = C.houses.length;
 (C.gazebos || []).forEach(g => C.houses.push({ name: g.name, guests: g.guests, priceWeek: g.price, priceWeekend: g.price, price80: g.price80, gz: true, busy: [] }));
 const opt = (h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.${h.gz ? " · " + (h.price80 ? fmt(h.priceWeek).replace(" грн","") + "–" + fmt(h.price80) : fmt(h.priceWeek)) : ""}</option>`;
-$("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option><optgroup label="Номери">${C.houses.slice(0, NR).map((h, i) => opt(h, i)).join("")}</optgroup>` +
+$("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option><optgroup label="Номери">${C.houses.slice(0, NR).map((h, i) => h.whole ? "" : opt(h, i)).join("")}</optgroup><optgroup label="Цілий будиночок">${C.houses.slice(0, NR).map((h, i) => h.whole ? opt(h, i) : "").join("")}</optgroup>` +
   (NR < C.houses.length ? `<optgroup label="Альтанки (на день)">${C.houses.slice(NR).map((h, i) => opt(h, i + NR)).join("")}</optgroup>` : "");
 $$("[data-gz]").forEach(b => b.onclick = () => { $("#fHouse").value = NR + +b.dataset.gz; gzMode(); calc(); renderCal(); toForm(); });
 function gzMode() {
@@ -1791,7 +1815,7 @@ async function loadBusy() {
   if (!C.backendUrl) return;
   try {
     const r = await (await fetch(C.backendUrl + "?action=busy&t=" + Date.now())).json();
-    if (r.ok) { C.houses.forEach(h => h.busy = r.busy[h.name] || []); renderCal(); }
+    if (r.ok) { C.houses.forEach(h => h.busy = r.busy[h.name] || []); linkBusy(); renderCal(); }
   } catch (err) {}
 }
 loadBusy();
