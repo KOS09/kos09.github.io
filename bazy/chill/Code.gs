@@ -29,6 +29,7 @@
  * ЯК ЦЕ ПРАЦЮЄ ДЛЯ ВЛАСНИКА:
  *  • Заявка з сайту з'являється рядком зі статусом «нова» + приходить у Telegram.
  *  • Дати заявки одразу зникають з календаря на сайті (щоб ніхто не забронював ті самі ночі).
+ *  • Дати на сайті займаються ЛИШЕ після підтвердження.
  *  • Отримали аванс — натисніть «✅ Підтвердити» під заявкою в Telegram (або оберіть «підтверджено» в таблиці).
  *    Відмовились — «❌ Скасувати» (дати знову вільні). Для підтверджених броней є кнопка «Скасувати бронь».
  *  • Бронь з Instagram чи телефону: додайте рядок вручну — Будинок, Заїзд, Виїзд, Статус «підтверджено».
@@ -74,6 +75,7 @@ const SHEET_NAME = 'Бронювання';
 const TZ = 'Europe/Kiev';
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const FREE_STATUSES = ['скасовано'];
+const BLOCK_STATUSES = ['підтверджено', 'завершено'];   // дати на сайті займаються лише після підтвердження (передоплати)
 const HEADERS = ['Створено', 'Статус', 'Будинок', 'Заїзд', 'Виїзд', 'Ночей', 'Гостей', "Ім'я", 'Телефон', 'Побажання', 'Сума, грн', 'Джерело', 'ID', 'Telegram'];
 const COL = { CREATED: 0, STATUS: 1, HOUSE: 2, IN: 3, OUT: 4, NIGHTS: 5, GUESTS: 6, NAME: 7, PHONE: 8, MSG: 9, SUM: 10, SOURCE: 11, ID: 12, TG: 13 };
 
@@ -189,7 +191,7 @@ function busyByHouse_() {
     const status = String(r[COL.STATUS]).trim().toLowerCase();
     const h = String(r[COL.HOUSE]).trim();
     const a = normDate_(r[COL.IN]), b = normDate_(r[COL.OUT]);
-    if (!out[h] || FREE_STATUSES.indexOf(status) !== -1 || !a || !b || b <= a || b < today) return;
+    if (!out[h] || BLOCK_STATUSES.indexOf(status) === -1 || !a || !b || b <= a || b < today) return;
     nightsOf_(a, b).forEach(n => { if (n >= today && out[h].indexOf(n) === -1) out[h].push(n); });
   });
   const raw = {}; Object.keys(out).forEach(k => raw[k] = out[k].slice());
@@ -272,13 +274,19 @@ function handleTelegram_(e) {
   if (!status || !id) { tg_('answerCallbackQuery', { callback_query_id: cb.id }); return; }
 
   const lock = LockService.getScriptLock();
-  let found = false, targets = [];
+  let found = false, conflict = false, targets = [];
   try {
     lock.waitLock(15000);
     const sh = sheet_(), last = sh.getLastRow();
     if (last >= 2) {
       const ids = sh.getRange(2, COL.ID + 1, last - 1, 1).getDisplayValues();
       for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) {
+        if (status === 'підтверджено') {
+          const r = sh.getRange(i + 2, 1, 1, HEADERS.length).getDisplayValues()[0];
+          const taken = busyByHouse_()[String(r[COL.HOUSE]).trim()] || [];
+          const a = normDate_(r[COL.IN]), b = normDate_(r[COL.OUT]);
+          if (a && b && nightsOf_(a, b).some(n => taken.indexOf(n) !== -1)) { conflict = true; found = true; break; }
+        }
         sh.getRange(i + 2, COL.STATUS + 1).setValue(status);
         try { targets = JSON.parse(sh.getRange(i + 2, COL.TG + 1).getDisplayValue() || '[]'); } catch (err) {}
         found = true; break;
@@ -288,6 +296,7 @@ function handleTelegram_(e) {
   } finally { try { lock.releaseLock(); } catch (err) {} }
 
   if (!found) { tg_('answerCallbackQuery', { callback_query_id: cb.id, text: 'Заявку не знайдено в таблиці', show_alert: true }); return; }
+  if (conflict) { tg_('answerCallbackQuery', { callback_query_id: cb.id, text: 'Ці дати вже підтверджені для іншої броні. Перевірте таблицю.', show_alert: true }); return; }
   const who = cb.from.first_name || cb.from.username || '';
   const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО' : '❌ СКАСОВАНО — дати знову вільні на сайті';
   const time = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
