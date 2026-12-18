@@ -854,6 +854,20 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 
 .t-lux .rules li{grid-template-columns:170px 1fr;align-items:baseline}
 @media(max-width:480px){.t-lux .rules li{grid-template-columns:1fr}}
+
+#gazebos .alt-lead{max-width:620px;margin:20px 0 40px;font-size:16px;line-height:1.7}
+#gazebos .alts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#gazebos .alt{border:1px solid #DCCDB8;background:#F7F1EA}
+#gazebos .alt-ph{aspect-ratio:4/3;overflow:hidden}
+#gazebos .alt-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+#gazebos .alt:hover .alt-ph img{transform:scale(1.04)}
+#gazebos .alt-b{padding:20px 22px 24px}
+#gazebos .alt-b h3{font:400 22px var(--serif);margin:0 0 10px}
+#gazebos .alt-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--concrete)}
+#gazebos .alt-m b{font:400 20px var(--serif);color:var(--gold,#A8865A)}
+#gazebos .alt-b p{margin:8px 0 0;font-size:13px;color:var(--concrete)}
+@media(max-width:960px){#gazebos .alts{grid-template-columns:1fr 1fr;gap:18px}}
+@media(max-width:600px){#gazebos .alts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -866,6 +880,7 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
     <li><a href="#about">Про базу</a></li>
     <li><a href="#houses">Номери</a></li>
     <li><a href="#services">Послуги</a></li>
+    <li><a href="#gazebos">Альтанки</a></li>
     <li><a href="#restaurant">Ресторан</a></li>
     <li><a href="#gallery">Фото</a></li>
     <li><a href="#rules">Правила</a></li>
@@ -933,6 +948,19 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
   <ul class="menu cols rv" id="svcList"></ul>
 </div></section>
 
+<section id="gazebos"><div class="wrap">
+  <div class="st-idx rv"><i></i></div><h2 class="h2" data-mask>Альтанки</h2>
+  <p class="alt-lead rv">Шість альтанок серед сосен — від затишної на 6 осіб до великої на 80 гостей. Мангал поруч з кожною, вугілля, решітку й шампури можна взяти на місці.</p>
+  <div class="alts">
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-80.jpg" alt="Велика літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Велика літня альтанка</h3><div class="alt-m"><span>до 80 осіб</span><b>від 8 000 грн</b></div><p>ціна залежить від кількості гостей</p></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-warm.jpg" alt="Альтанка з опаленням" loading="lazy"></div><div class="alt-b"><h3>Альтанка з опаленням</h3><div class="alt-m"><span>до 20 осіб</span><b>3 500 грн</b></div><p>працює і взимку</p></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15a.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15b.jpg" alt="Літня альтанка біля води" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка біля води</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-12.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 12 осіб</span><b>1 800 грн</b></div></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-6.jpg" alt="Затишна альтанка" loading="lazy"></div><div class="alt-b"><h3>Затишна альтанка</h3><div class="alt-m"><span>до 6 осіб</span><b>800 грн</b></div></div></article>
+  </div>
+  <div class="rv" style="margin-top:36px"><a class="btn btn-primary" href="#booking">Забронювати альтанку <span class="arr">→</span></a></div>
+</div></section>
 <section id="restaurant"><div class="wrap rest">
   <div class="rest-txt">
     <div class="kick rv">Кухня на території</div>
@@ -1040,7 +1068,7 @@ const CONFIG = {
   heroTitle1: "Місце, де зупиняється час.",
   heroTitle2: "За кілька хвилин від Житомира",
   heroStats: [["8","затишних номерів"],["2 000 ₴","номер на добу"],["до 80","гостей в альтанці"],["365","днів на рік"]],
-  kickers: { about:"Чому саме тут", houses:"Де зупинитись", services:"На території", gallery:"Як це виглядає", rules:"Перед поїздкою", reviews:"Відгуки", booking:"Бронювання", contacts:"Як дістатись" },
+  kickers: { about:"Чому саме тут", houses:"Де зупинитись", services:"На території", gazebos:"Відпочинок на природі", gallery:"Як це виглядає", rules:"Перед поїздкою", reviews:"Відгуки", booking:"Бронювання", contacts:"Як дістатись" },
   quote: { text:"Працюємо цілий рік", sub:"літо · осінь · зима · весна — номери з опаленням", img:"img/winter-sunset.jpg" },
   quoteBefore: "#gallery",
   handNote: "чекаємо на вихідні",
@@ -1146,12 +1174,12 @@ const CONFIG = {
   ],
 
   services: [
-    { name:"Альтанки з мангалом", note:"на березі серед сосен", price:"включено", desc:"Кілька дерев'яних альтанок з видом на воду й мангалами — для обідів і вечорів на свіжому повітрі." },
+    { name:"Альтанки з мангалом", note:"6 альтанок · від 6 до 80 осіб", price:"від 800 грн", desc:"Кілька дерев'яних альтанок з видом на воду й мангалами — для обідів і вечорів на свіжому повітрі." },
     { name:"Вугілля", note:"2,5 кг", price:"250 грн", desc:"Вугілля для мангалу можна придбати на місці." },
     { name:"Решітка для мангалу", note:"оренда", price:"50 грн", desc:"Решітку для гриля видаємо в оренду." },
     { name:"Шампури", note:"оренда, за 1 шт.", price:"20 грн", desc:"Шампури для шашлику — беріть скільки потрібно." },
     { name:"Будиночок для компанії", note:"3 номери · 10 спальних місць", price:"уточнюйте", desc:"Можна взяти цілий будиночок: три окремі номери й номер з великим столом на 10 осіб — для дружніх компаній і родин." },
-    { name:"Велика альтанка", note:"літня · до 80 осіб", price:"уточнюйте", desc:"Простора літня альтанка серед сосен для весіль, ювілеїв, корпоративів і великих компаній — до 80 гостей." },
+    { name:"Велика альтанка", note:"літня · до 80 осіб", price:"від 8 000 грн", desc:"Простора літня альтанка серед сосен для весіль, ювілеїв, корпоративів і великих компаній — до 80 гостей." },
     { name:"Зала", note:"до 30 осіб · цілий рік", price:"уточнюйте", desc:"Тепла зала з видом на річку, працює і взимку — для днів народження, корпоративів і сімейних свят." },
     { name:"Риболовля", note:"на річці поруч", price:"уточнюйте", desc:"Тихі місця для риболовлі просто біля бази." },
     { name:"Прогулянки на човні", note:"по річці", price:"уточнюйте", desc:"Спокійні прогулянки на воді серед лісу." },
