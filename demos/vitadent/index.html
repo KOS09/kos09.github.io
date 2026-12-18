@@ -231,6 +231,15 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 .rc p{color:#2A3A3A;font-size:16.5px}
 @media(max-width:1100px){.qg{grid-template-columns:1fr 1fr;row-gap:60px}.rc{flex-basis:70%}}
 @media(max-width:700px){.qg{grid-template-columns:1fr;row-gap:50px}.q b{min-height:0;margin-top:30px}.q p{margin-top:16px}.rc{flex-basis:88%;padding:26px 24px}.rh{flex-direction:column}}
+
+.dtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:50px;padding:4px 4px 20px;scrollbar-width:none}
+.dtrack::-webkit-scrollbar{display:none}
+.dc{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;text-align:center}
+.dc .ph{aspect-ratio:4/5;border-radius:22px;box-shadow:0 12px 26px -16px rgba(16,48,47,.35);background:linear-gradient(170deg,#F1F6F6,#E1EFEE)}
+.dc h3{font-weight:500;font-size:21px;text-transform:uppercase;line-height:1.25;color:var(--dark);margin-top:24px}
+.dc span{display:block;color:var(--muted);font-size:16px;margin-top:8px}
+@media(max-width:1100px){.dc{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:700px){.dc{flex-basis:80%}}
 </style>
 </head>
 <body>
@@ -331,12 +340,8 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 </div></section>
 
 <section id="doctors"><div class="wrap">
-  <div class="dh"><div class="rv"><div class="kick">Наші лікарі</div><h2>Ми піклуємось<br>про вашу усмішку</h2></div><p class="rv">Команда VitaDent — лікарі, які постійно навчаються і лікують так, як лікували б своїх рідних.</p></div>
-  <div class="docs rv">
-    <div class="doc"><div class="ph">фото лікаря</div><div class="t"><h3>Ім'я Прізвище</h3><span>головний лікар, стоматолог-терапевт</span></div></div>
-    <div class="doc"><div class="ph">фото лікаря</div><div class="t"><h3>Ім'я Прізвище</h3><span>хірург-імплантолог</span></div></div>
-    <div class="doc"><div class="ph">фото лікаря</div><div class="t"><h3>Ім'я Прізвище</h3><span>ортодонт</span></div></div>
-  </div>
+  <div class="rh"><div class="rv"><div class="kick">Команда</div><h2>Наші лікарі</h2></div><div class="rarr rv"><button id="dPrev" aria-label="Назад">←</button><button id="dNext" aria-label="Далі">→</button></div></div>
+  <div class="dtrack rv" id="dTrack"></div>
 </div></section>
 
 <section class="cases on-dark" id="cases"><div class="wrap">
@@ -423,6 +428,19 @@ let ci = 0; const showCase = d => { ci = (ci + d + CASES.length) % CASES.length;
 $("#cPrev").onclick = () => showCase(-1); $("#cNext").onclick = () => showCase(1);
 
 
+
+/* ===== ЛІКАРІ: [прізвище, ім'я по батькові, посада, фото] ===== */
+const DOCTORS = [
+  ["Прізвище", "Ім'я По батькові", "Засновник, головний лікар", ""],
+  ["Прізвище", "Ім'я По батькові", "Лікар-ортодонт", ""],
+  ["Прізвище", "Ім'я По батькові", "Хірург-імплантолог", ""],
+  ["Прізвище", "Ім'я По батькові", "Стоматолог-терапевт", ""],
+  ["Прізвище", "Ім'я По батькові", "Лікар-ортопед", ""]
+];
+$("#dTrack").innerHTML = DOCTORS.map(([f, n, r, img]) => `<div class="dc"><div class="ph">${img ? `<img src="${img}" alt="${f} ${n}" loading="lazy">` : "фото лікаря"}</div><h3>${f}<br>${n}</h3><span>${r}</span></div>`).join("");
+const dStep = () => { const c = $("#dTrack .dc"); return c ? c.offsetWidth + 18 : 300; };
+$("#dPrev").onclick = () => $("#dTrack").scrollBy({ left: -dStep() });
+$("#dNext").onclick = () => $("#dTrack").scrollBy({ left: dStep() });
 /* ===== ВІДГУКИ — вставте справжні відгуки з Google Maps клініки ===== */
 const REVIEWS = [
   ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
