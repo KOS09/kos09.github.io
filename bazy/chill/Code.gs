@@ -49,6 +49,13 @@ const HOUSES = [
   { name: 'Номер 6', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Номер 7', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Номер 8', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
+  // Альтанки (бронюються на день)
+  { name: 'Велика літня альтанка', guests: 80, priceWeek: 8000, priceWeekend: 8000 },
+  { name: 'Альтанка з опаленням', guests: 20, priceWeek: 3500, priceWeekend: 3500 },
+  { name: 'Літня альтанка на 15 осіб', guests: 15, priceWeek: 2000, priceWeekend: 2000 },
+  { name: 'Літня альтанка біля води', guests: 15, priceWeek: 2000, priceWeekend: 2000 },
+  { name: 'Літня альтанка на 12 осіб', guests: 12, priceWeek: 1800, priceWeekend: 1800 },
+  { name: 'Затишна альтанка на 6 осіб', guests: 6, priceWeek: 800, priceWeekend: 800 },
 ];
 const WEEKEND_DAYS = [5, 6, 0];   // однакова ціна щодня
 const EXTRA_GUEST_PRICE = 0;      // без доплат за гостей
@@ -117,7 +124,7 @@ function doPost(e) {
     const nights = nightsOf_(checkin, checkout);
     if (nights.length > MAX_NIGHTS) return json_({ ok: false, error: 'dates' });
 
-    const guests = Math.max(1, Math.min(50, parseInt(d.guests, 10) || 1));
+    const guests = Math.max(1, Math.min(100, parseInt(d.guests, 10) || 1));
     const house = d.house ? HOUSES.find(h => h.name === d.house) : null;
     if (d.house && !house) return json_({ ok: false, error: 'house' });
     if (house && guests > house.guests) return json_({ ok: false, error: 'guests' });

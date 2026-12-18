@@ -865,9 +865,12 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
 #gazebos .alt-b h3{font:400 22px var(--serif);margin:0 0 10px}
 #gazebos .alt-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--concrete)}
 #gazebos .alt-m b{font:400 20px var(--serif);color:var(--gold,#A8865A)}
+#gazebos .alt-bk{margin-top:14px;padding-left:0}
 #gazebos .alt-b p{margin:8px 0 0;font-size:13px;color:var(--concrete)}
 @media(max-width:960px){#gazebos .alts{grid-template-columns:1fr 1fr;gap:18px}}
 @media(max-width:600px){#gazebos .alts{grid-template-columns:1fr}}
+
+body.gz #fOutF{display:none}
 </style>
 </head>
 <body>
@@ -952,12 +955,12 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
   <div class="st-idx rv"><i></i></div><h2 class="h2" data-mask>Альтанки</h2>
   <p class="alt-lead rv">Шість альтанок серед сосен — від затишної на 6 осіб до великої на 80 гостей. Мангал поруч з кожною, вугілля, решітку й шампури можна взяти на місці.</p>
   <div class="alts">
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-80.jpg" alt="Велика літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Велика літня альтанка</h3><div class="alt-m"><span>до 80 осіб</span><b>від 8 000 грн</b></div><p>ціна залежить від кількості гостей</p></div></article>
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-warm.jpg" alt="Альтанка з опаленням" loading="lazy"></div><div class="alt-b"><h3>Альтанка з опаленням</h3><div class="alt-m"><span>до 20 осіб</span><b>3 500 грн</b></div><p>працює і взимку</p></div></article>
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15a.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div></div></article>
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15b.jpg" alt="Літня альтанка біля води" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка біля води</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div></div></article>
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-12.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 12 осіб</span><b>1 800 грн</b></div></div></article>
-    <article class="alt rv"><div class="alt-ph"><img src="img/alt-6.jpg" alt="Затишна альтанка" loading="lazy"></div><div class="alt-b"><h3>Затишна альтанка</h3><div class="alt-m"><span>до 6 осіб</span><b>800 грн</b></div></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-80.jpg" alt="Велика літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Велика літня альтанка</h3><div class="alt-m"><span>до 80 осіб</span><b>від 8 000 грн</b></div><p>ціна залежить від кількості гостей</p><button type="button" class="btn btn-link alt-bk" data-gz="0">Забронювати <span class="arr">→</span></button></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-warm.jpg" alt="Альтанка з опаленням" loading="lazy"></div><div class="alt-b"><h3>Альтанка з опаленням</h3><div class="alt-m"><span>до 20 осіб</span><b>3 500 грн</b></div><p>працює і взимку</p><button type="button" class="btn btn-link alt-bk" data-gz="1">Забронювати <span class="arr">→</span></button></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15a.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div><button type="button" class="btn btn-link alt-bk" data-gz="2">Забронювати <span class="arr">→</span></button></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-15b.jpg" alt="Літня альтанка біля води" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка біля води</h3><div class="alt-m"><span>до 15 осіб</span><b>2 000 грн</b></div><button type="button" class="btn btn-link alt-bk" data-gz="3">Забронювати <span class="arr">→</span></button></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-12.jpg" alt="Літня альтанка" loading="lazy"></div><div class="alt-b"><h3>Літня альтанка</h3><div class="alt-m"><span>до 12 осіб</span><b>1 800 грн</b></div><button type="button" class="btn btn-link alt-bk" data-gz="4">Забронювати <span class="arr">→</span></button></div></article>
+    <article class="alt rv"><div class="alt-ph"><img src="img/alt-6.jpg" alt="Затишна альтанка" loading="lazy"></div><div class="alt-b"><h3>Затишна альтанка</h3><div class="alt-m"><span>до 6 осіб</span><b>800 грн</b></div><button type="button" class="btn btn-link alt-bk" data-gz="5">Забронювати <span class="arr">→</span></button></div></article>
   </div>
   <div class="rv" style="margin-top:36px"><a class="btn btn-primary" href="#booking">Забронювати альтанку <span class="arr">→</span></a></div>
 </div></section>
@@ -1012,10 +1015,10 @@ html:has(body.t-lux){color-scheme:light;background:#F2EBE4}
   <div>
     <form class="bf rv" id="bf" novalidate>
       <div class="bstep" id="bstep" role="status"></div>
-      <label class="fld full"><span>Номер</span><select id="fHouse"></select></label>
+      <label class="fld full"><span>Номер або альтанка</span><select id="fHouse"></select></label>
       <div class="cal hide" id="cal"></div>
-      <label class="fld"><span>Заїзд</span><input type="date" id="fIn"><em class="ferr">Оберіть дату заїзду</em></label>
-      <label class="fld"><span>Виїзд</span><input type="date" id="fOut"><em class="ferr" id="outErr">Виїзд має бути після заїзду</em></label>
+      <label class="fld"><span id="fInL">Заїзд</span><input type="date" id="fIn"><em class="ferr">Оберіть дату заїзду</em></label>
+      <label class="fld" id="fOutF"><span>Виїзд</span><input type="date" id="fOut"><em class="ferr" id="outErr">Виїзд має бути після заїзду</em></label>
       <label class="fld"><span>Гостей</span><select id="fG"></select></label>
       <label class="fld"><span>Ім'я</span><input type="text" id="fName" autocomplete="name" placeholder="Олена"><em class="ferr">Вкажіть ім'я</em></label>
       <label class="fld full"><span>Телефон</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+380 (__) ___-__-__"><em class="ferr">Вкажіть номер повністю</em></label>
@@ -1115,6 +1118,14 @@ const CONFIG = {
   bookLead: "Оберіть номер і дати — календар показує вільні ночі. Заявку підтвердимо в Direct.",
   replyNote: "Ми зв'яжемося з вами найближчим часом, щоб підтвердити бронь.",
   maxGuests: 4,
+  gazebos: [
+    { name:"Велика літня альтанка", guests:80, price:8000 },
+    { name:"Альтанка з опаленням", guests:20, price:3500 },
+    { name:"Літня альтанка на 15 осіб", guests:15, price:2000 },
+    { name:"Літня альтанка біля води", guests:15, price:2000 },
+    { name:"Літня альтанка на 12 осіб", guests:12, price:1800 },
+    { name:"Затишна альтанка на 6 осіб", guests:6, price:800 }
+  ],
   weekendDays: [5, 6, 0],
   priceLabels: ["Пн–Чт / доба", "Пт–Нд / доба"],
   housesNote: "8 номерів серед сосен: шість затишних класичних і два мансардних з новим ремонтом. Ціна за номер на добу — 2 000 грн. Бронювання та деталі — у Direct.",
@@ -1285,8 +1296,23 @@ $("#housesList").innerHTML = C.houses.map((h, i) => `
       <div class="h-acts"><button class="btn btn-link" data-house="${i}">Забронювати <span class="arr">→</span></button>${h.photos && h.photos.length ? `<button class="btn btn-link" data-photos="${i}">Фото номера <span class="arr">→</span></button>` : ""}${h.video ? `<button class="btn btn-link" data-tour="${i}">▶ Відео-огляд</button>` : ""}</div>
     </div>
   </article>`).join("");
-$("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option>` + C.houses.map((h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.</option>`).join("");
-$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; calc(); toForm(); });
+const NR = C.houses.length;
+(C.gazebos || []).forEach(g => C.houses.push({ name: g.name, guests: g.guests, priceWeek: g.price, priceWeekend: g.price, gz: true, busy: [] }));
+const opt = (h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.${h.gz ? " · " + fmt(h.priceWeek) : ""}</option>`;
+$("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option><optgroup label="Номери">${C.houses.slice(0, NR).map((h, i) => opt(h, i)).join("")}</optgroup>` +
+  (NR < C.houses.length ? `<optgroup label="Альтанки (на день)">${C.houses.slice(NR).map((h, i) => opt(h, i + NR)).join("")}</optgroup>` : "");
+$$("[data-gz]").forEach(b => b.onclick = () => { $("#fHouse").value = NR + +b.dataset.gz; gzMode(); calc(); toForm(); });
+function gzMode() {
+  const hi = $("#fHouse").value, h = hi === "" ? null : C.houses[hi], gz = !!(h && h.gz);
+  document.body.classList.toggle("gz", gz);
+  $("#fInL").textContent = gz ? "Дата" : "Заїзд";
+  const max = h ? h.guests : C.maxGuests, cur = +$("#fG").value || 2;
+  $("#fG").innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  $("#fG").value = Math.min(cur, max);
+  if (gz && $("#fIn").value) { const n = new Date($("#fIn").value + "T12:00"); n.setDate(n.getDate() + 1); $("#fOut").value = iso(n); }
+}
+$("#fHouse").addEventListener("change", gzMode);
+$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; gzMode(); calc(); toForm(); });
 
 if (C.show.services && C.servicesVideo) {
   const list = $("#svcList"), wrap = document.createElement("div");
@@ -1592,7 +1618,7 @@ const today = new Date(), tmr = new Date(Date.now() + 864e5);
 ["#qOut","#fOut"].forEach(s => $(s).min = iso(tmr));
 function syncOut(a, b) { if (!$(a).value) return; const n = new Date($(a).value + "T12:00"); n.setDate(n.getDate() + 1); $(b).min = iso(n); if (!$(b).value || $(b).value <= $(a).value) $(b).value = iso(n); }
 $("#qIn").onchange = () => syncOut("#qIn", "#qOut");
-$("#fIn").onchange = () => { syncOut("#fIn", "#fOut"); calc(); };
+$("#fIn").onchange = () => { syncOut("#fIn", "#fOut"); if (document.body.classList.contains("gz")) gzMode(); calc(); };
 ["#fOut","#fHouse","#fG"].forEach(s => $(s).onchange = calc);
 $("#qBtn").onclick = () => {
   $("#fIn").value = $("#qIn").value; $("#fOut").value = $("#qOut").value; $("#fG").value = $("#qG").value;
@@ -1616,15 +1642,15 @@ function calc() {
   const total = wd * h.priceWeek + (we - sat) * h.priceWeekend + sat * (h.priceSat || 0) + extra;
   const minWe = C.minWeekendNights && we > 0 && n < C.minWeekendNights;
   box.innerHTML = `
-    ${h.priceWeek === h.priceWeekend ? `<div class="row"><span class="muted">${n} × ${fmt(h.priceWeek)}</span><span>${fmt(n * h.priceWeek)}</span></div>` : ""}
+    ${h.gz ? `<div class="row"><span class="muted">Альтанка на ${dm(a)}</span><span>${fmt(h.priceWeek)}</span></div>` : ""}${!h.gz && h.priceWeek === h.priceWeekend ? `<div class="row"><span class="muted">${n} × ${fmt(h.priceWeek)}</span><span>${fmt(n * h.priceWeek)}</span></div>` : ""}
     ${wd && h.priceWeek !== h.priceWeekend ? `<div class="row"><span class="muted">${wd} × ${PL[0].split(" /")[0].toLowerCase()}</span><span>${fmt(wd * h.priceWeek)}</span></div>` : ""}
     ${sat ? `<div class="row"><span class="muted">${sat} × ${(PL[2] || "Сб").split(" /")[0].toLowerCase()}</span><span>${fmt(sat * h.priceSat)}</span></div>` : ""}
     ${we - sat && h.priceWeek !== h.priceWeekend ? `<div class="row"><span class="muted">${we - sat} × ${PL[1].split(" /")[0].toLowerCase()}</span><span>${fmt((we - sat) * h.priceWeekend)}</span></div>` : ""}
     ${extra ? `<div class="row"><span class="muted">+${extraG} ${plural(extraG,"гість","гості","гостей")} × ${n} ${plural(n,"ніч","ночі","ночей")}</span><span>${fmt(extra)}</span></div>` : ""}
-    <div class="row" style="margin-top:8px;align-items:baseline"><span class="label">Разом · ${n} ${plural(n,"ніч","ночі","ночей")}</span><span class="tot">${fmt(total)}</span></div>
+    <div class="row" style="margin-top:8px;align-items:baseline"><span class="label">Разом · ${h.gz ? n + " " + plural(n,"день","дні","днів") : n + " " + plural(n,"ніч","ночі","ночей")}</span><span class="tot">${fmt(total)}</span></div>
     ${g > h.guests ? `<div class="warn">«${h.name}» розрахований до ${h.guests} гостей</div>` : ""}
     ${minWe ? `<div class="warn">На вихідні бронюємо від ${C.minWeekendNights} діб</div>` : ""}
-    ${C.priceNote ? `<div class="muted" style="font-size:12px;margin-top:6px">${C.priceNote}</div>` : ""}`;
+    ${h.gz && h.guests >= 80 ? `<div class="muted" style="font-size:12px;margin-top:6px">Ціна від 8 000 грн — точну суму підтвердимо залежно від кількості гостей.</div>` : C.priceNote ? `<div class="muted" style="font-size:12px;margin-top:6px">${C.priceNote}</div>` : ""}`;
   box.style.display = "block";
   return { total, n };
 }
@@ -1673,11 +1699,11 @@ $("#bf").addEventListener("submit", async e => {
     catch (err) { return fail("Не вдалося надіслати заявку." + callMe); }
   }
   const n = nightsOf($("#fIn").value, $("#fOut").value).length;
-  const rows = [["Номер", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ["Ночей", n], ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
+  const rows = [[h && h.gz ? "Альтанка" : "Номер", h ? h.name : "Підберемо разом"], ["Гостей", $("#fG").value], ...(h && h.gz ? [] : [["Ночей", n]]), ...(c ? [["Орієнтовно", fmt(c.total)]] : []), ["Гість", $("#fName").value]];
   $("#ticket").innerHTML = `
     <div class="t-main">
       <div class="t-top"><span class="label">Заявка прийнята</span><b>${C.name}</b></div>
-      <div class="t-dates">${dm($("#fIn").value)} → ${dm($("#fOut").value)}<small>Заїзд ${(h && h.checkin) || C.checkin} · виїзд ${(h && h.checkout) || C.checkout}</small></div>
+      <div class="t-dates">${h && h.gz ? dm($("#fIn").value) : `${dm($("#fIn").value)} → ${dm($("#fOut").value)}`}<small>${h && h.gz ? "Альтанка на день" : `Заїзд ${(h && h.checkin) || C.checkin} · виїзд ${(h && h.checkout) || C.checkout}`}</small></div>
       <dl class="t-rows">${rows.map(([k, v]) => `<div><dt class="muted">${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <a class="btn btn-link" href="${route}" target="_blank" rel="noopener" style="margin-top:12px">Маршрут <span class="arr">→</span></a>
     </div>
@@ -1705,7 +1731,7 @@ function progress() {
   const box = $("#bstep");
   if (!started) { box.classList.remove("on"); }
   else {
-    const left = !steps[0] ? "оберіть номер" : !steps[1] ? "оберіть дати заїзду й виїзду" : !steps[2] ? "залиште ім'я та телефон" : "натисніть «Надіслати заявку»";
+    const left = !steps[0] ? "оберіть номер або альтанку" : !steps[1] ? (document.body.classList.contains("gz") ? "оберіть дату" : "оберіть дати заїзду й виїзду") : !steps[2] ? "залиште ім'я та телефон" : "натисніть «Надіслати заявку»";
     const name = hi !== "" ? `«${C.houses[hi].name}» · ` : "";
     box.innerHTML = `<span>↓ ${name}<b>ще не заброньовано</b> — ${left}</span><span class="dots">${steps.map(x => `<i class="${x ? "d" : ""}"></i>`).join("")}<i></i></span>`;
     box.classList.add("on");
