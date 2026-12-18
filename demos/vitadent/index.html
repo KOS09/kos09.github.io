@@ -205,6 +205,32 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 .fl p{color:var(--muted);padding:0 0 24px}
 @media(max-width:1100px){.fq{grid-template-columns:1fr;gap:30px}}
 @media(max-width:700px){.plist{padding:4px 18px}.prow{font-size:15px}.fl summary{font-size:17px}}
+
+.qual{background:#fff}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px}
+.q{border-left:1px solid var(--dark);padding:0 30px 6px;overflow:hidden;display:flex;flex-direction:column}
+.qn{display:block;font:300 clamp(110px,11vw,170px)/.82 var(--sans);color:var(--dark);margin-left:-.32em;letter-spacing:-.04em}
+.q b{display:block;font-size:17px;font-weight:600;text-transform:uppercase;line-height:1.35;color:var(--dark);margin:56px 0 0;min-height:4.1em}
+.q p{color:var(--muted);font-size:16px;margin-top:40px}
+.q:hover .qn{color:#2E8A84}
+.revs{background:#F4F7F7}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+.rate{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.rate b{font-size:30px;font-weight:400;color:var(--dark)}
+.stars{color:#F4C20D;font-size:26px;letter-spacing:2px}
+.rate a{text-decoration:underline;text-underline-offset:4px;color:var(--dark);font-weight:500}
+.rarr{display:flex;gap:26px}
+.rarr button{background:none;border:0;font-size:34px;color:var(--dark);cursor:pointer;line-height:1;transition:.2s}
+.rarr button:hover{color:#2E8A84}
+.rtrack{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:50px;padding:6px 6px 30px;scrollbar-width:none}
+.rtrack::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 56px)/2.4);scroll-snap-align:start;background:#fff;border-radius:22px;padding:34px 38px;min-height:290px;box-shadow:0 14px 30px -18px rgba(16,48,47,.3)}
+.rc .top{display:flex;justify-content:space-between;gap:16px;font-size:17px}
+.rc .top b{font-weight:600;color:var(--dark)}.rc .top span{color:var(--muted)}
+.rc .stars{font-size:20px;display:block;margin:8px 0 18px}
+.rc p{color:#2A3A3A;font-size:16.5px}
+@media(max-width:1100px){.qg{grid-template-columns:1fr 1fr;row-gap:60px}.rc{flex-basis:70%}}
+@media(max-width:700px){.qg{grid-template-columns:1fr;row-gap:50px}.q b{min-height:0;margin-top:30px}.q p{margin-top:16px}.rc{flex-basis:88%;padding:26px 24px}.rh{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -244,7 +270,7 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 </div></header>
 
 <div class="drawer" id="drawer"><button class="x" id="menuX" aria-label="Закрити">×</button>
-  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
+  <a href="#services">Послуги</a><a href="#about">Про клініку</a><a href="#micro">Мікроскоп</a><a href="#doctors">Лікарі</a><a href="#cases">Наші роботи</a><a href="#reviews">Відгуки</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
 </div>
 
 <main id="top">
@@ -284,6 +310,15 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   </div>
 </div></section>
 
+<section class="qual" id="quality"><div class="wrap">
+  <h2 class="rv">Якість, комфорт і довіра<br>в кожному візиті</h2>
+  <div class="qg">
+    <div class="q rv"><span class="qn">01</span><b>Кваліфіковані лікарі з досвідом роботи</b><p>наші фахівці постійно вдосконалюють свої навички та працюють за сучасними стандартами</p></div>
+    <div class="q rv"><span class="qn">02</span><b>Лікування під мікроскопом</b><p>сучасне обладнання дозволяє проводити точну діагностику, ефективне та безпечне лікування</p></div>
+    <div class="q rv"><span class="qn">03</span><b>Комплексний підхід до лікування</b><p>розглядаємо кожен випадок індивідуально та підбираємо оптимальне рішення для результату</p></div>
+    <div class="q rv"><span class="qn">04</span><b>Уважний супровід на всіх етапах</b><p>від першої консультації до завершення лікування ми поруч і відповідаємо на всі запитання</p></div>
+  </div>
+</div></section>
 <section class="micro on-dark" id="micro"><div class="wrap">
   <div class="kick rv">Технології</div>
   <h2 class="rv">Лікування під мікроскопом</h2>
@@ -310,6 +345,15 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
   <div class="case-t rv"><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
 </div></section>
 
+<section class="revs" id="reviews"><div class="wrap">
+  <div class="rh">
+    <div class="rv"><h2>Нам довіряють</h2>
+      <div class="rate"><b id="rScore">5.0</b><span class="stars">★★★★★</span><a href="https://www.google.com/maps/search/?api=1&query=VitaDent%20%D0%A7%D0%BE%D1%80%D1%82%D0%BA%D1%96%D0%B2" target="_blank" rel="noopener">переглянути всі відгуки на Google Maps</a></div>
+    </div>
+    <div class="rarr rv"><button id="rPrev" aria-label="Назад">←</button><button id="rNext" aria-label="Далі">→</button></div>
+  </div>
+  <div class="rtrack rv" id="rTrack"></div>
+</div></section>
 <section class="prices" id="prices"><div class="wrap">
   <div class="dh"><div class="rv"><div class="kick">Прайс</div><h2>Ціни на послуги</h2></div><p class="rv">Ціни вказані орієнтовно. Точну вартість лікування лікар назве після огляду — ще до початку роботи.</p></div>
   <div class="ptabs rv" id="pTabs"></div>
@@ -378,6 +422,18 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 let ci = 0; const showCase = d => { ci = (ci + d + CASES.length) % CASES.length; $("#cT").textContent = CASES[ci][0]; $("#cD").textContent = CASES[ci][1]; };
 $("#cPrev").onclick = () => showCase(-1); $("#cNext").onclick = () => showCase(1);
 
+
+/* ===== ВІДГУКИ — вставте справжні відгуки з Google Maps клініки ===== */
+const REVIEWS = [
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."]
+];
+$("#rTrack").innerHTML = REVIEWS.map(([n, d, t]) => `<div class="rc"><div class="top"><b>${n}</b><span>${d}</span></div><span class="stars">★★★★★</span><p>${t}</p></div>`).join("");
+const rStep = () => { const c = $("#rTrack .rc"); return c ? c.offsetWidth + 28 : 400; };
+$("#rPrev").onclick = () => $("#rTrack").scrollBy({ left: -rStep() });
+$("#rNext").onclick = () => $("#rTrack").scrollBy({ left: rStep() });
 /* ===== ПРАЙС =====
    Щоб власник міняв ціни сам: Google Таблиця з колонками  Категорія | Послуга | Ціна
    Файл → Поділитися → Опублікувати в Інтернеті → аркуш, формат CSV → скопіювати посилання сюди.
