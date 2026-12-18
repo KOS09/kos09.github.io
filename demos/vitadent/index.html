@@ -242,6 +242,17 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 .dc span{display:block;color:var(--muted);font-size:16px;margin-top:8px}
 @media(max-width:1100px){.dc{flex-basis:calc((100% - 18px)/2)}}
 @media(max-width:700px){.dc{flex-basis:80%}}
+
+/* fixes: header icons + bold headings */
+.cells{align-items:stretch}
+.cell{align-items:center}
+.menu-b{display:flex;align-items:center;justify-content:center}
+.menu-b>span{display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:auto!important;height:auto!important;background:none!important;margin:0!important}
+.menu-b>span span{margin:0!important}
+@media(max-width:700px){.cell.tel{width:64px;padding:0;justify-content:center}.cell.tel span{display:none}.cell.tel svg{width:24px;height:24px}}
+h1,h2{font-weight:700}
+h3,.card h3,.doc h3,.dc h3,.case-t h3,.ok h3{font-weight:700}
+.mgrid b,.q b,.fl summary{font-weight:700}
 </style>
 </head>
 <body>
