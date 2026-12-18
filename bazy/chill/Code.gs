@@ -50,7 +50,7 @@ const HOUSES = [
   { name: 'Номер 7', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Номер 8', guests: 4, priceWeek: 2000, priceWeekend: 2000 },
   // Альтанки (бронюються на день)
-  { name: 'Велика літня альтанка', guests: 80, priceWeek: 8000, priceWeekend: 8000 },
+  { name: 'Велика літня альтанка', guests: 80, priceWeek: 6000, priceWeekend: 6000, price80: 10000 },   // до 30 гостей 6000, більше — 10000
   { name: 'Альтанка з опаленням', guests: 20, priceWeek: 3500, priceWeekend: 3500 },
   { name: 'Літня альтанка на 15 осіб', guests: 15, priceWeek: 2000, priceWeekend: 2000 },
   { name: 'Літня альтанка біля води', guests: 15, priceWeek: 2000, priceWeekend: 2000 },
@@ -138,6 +138,7 @@ function doPost(e) {
       const taken = busyByHouse_()[house.name] || [];
       if (nights.some(n => taken.indexOf(n) !== -1)) return json_({ ok: false, error: 'busy' });
       sum = nights.reduce((s, n) => s + (WEEKEND_DAYS.indexOf(dow_(n)) !== -1 ? house.priceWeekend : house.priceWeek), 0);
+      if (house.price80 && guests > 30) sum = house.price80 * nights.length;
       if (EXTRA_GUEST_PRICE && house.baseGuests) sum += Math.max(0, guests - house.baseGuests) * EXTRA_GUEST_PRICE * nights.length;
     }
     const row = [];
