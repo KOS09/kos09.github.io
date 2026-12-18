@@ -218,6 +218,8 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 .rate{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
 .rate b{font-size:30px;font-weight:400;color:var(--dark)}
 .stars{color:#F4C20D;font-size:26px;letter-spacing:2px}
+.rcount{color:var(--muted);font-size:15px}
+.rc p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .rate a{text-decoration:underline;text-underline-offset:4px;color:var(--dark);font-weight:500}
 .rarr{display:flex;gap:26px}
 .rarr button{background:none;border:0;font-size:34px;color:var(--dark);cursor:pointer;line-height:1;transition:.2s}
@@ -353,7 +355,7 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 <section class="revs" id="reviews"><div class="wrap">
   <div class="rh">
     <div class="rv"><h2>Нам довіряють</h2>
-      <div class="rate"><b id="rScore">5.0</b><span class="stars">★★★★★</span><a href="https://www.google.com/maps/search/?api=1&query=VitaDent%20%D0%A7%D0%BE%D1%80%D1%82%D0%BA%D1%96%D0%B2" target="_blank" rel="noopener">переглянути всі відгуки на Google Maps</a></div>
+      <div class="rate"><b id="rScore">5.0</b><span class="stars">★★★★★</span><a href="https://www.google.com/maps/place/Vita+Dent/@49.019391,25.7956483,17z/data=!4m8!3m7!1s0x47310b2d08320c69:0x24456dd946fcc795!8m2!3d49.019299!4d25.797875!9m1!1b1!16s%2Fg%2F11ckwz0tdb?hl=uk-UA" id="rAll" target="_blank" rel="noopener">переглянути всі відгуки на Google Maps</a><span class="rcount" id="rCount"></span></div>
     </div>
     <div class="rarr rv"><button id="rPrev" aria-label="Назад">←</button><button id="rNext" aria-label="Далі">→</button></div>
   </div>
@@ -442,13 +444,22 @@ const dStep = () => { const c = $("#dTrack .dc"); return c ? c.offsetWidth + 18 
 $("#dPrev").onclick = () => $("#dTrack").scrollBy({ left: -dStep() });
 $("#dNext").onclick = () => $("#dTrack").scrollBy({ left: dStep() });
 /* ===== ВІДГУКИ — вставте справжні відгуки з Google Maps клініки ===== */
-const REVIEWS = [
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."],
-  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent."]
+// Автоматично з Google Карт: вставте сюди посилання …/exec зі скрипта reviews.gs
+const REVIEWS_URL = "";
+let REVIEWS = [
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5],
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5],
+  ["Ім'я пацієнта", "дата", "Тут буде справжній відгук пацієнта з Google Maps VitaDent.", 5]
 ];
-$("#rTrack").innerHTML = REVIEWS.map(([n, d, t]) => `<div class="rc"><div class="top"><b>${n}</b><span>${d}</span></div><span class="stars">★★★★★</span><p>${t}</p></div>`).join("");
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const renderRev = () => { $("#rTrack").innerHTML = REVIEWS.map(([n, d, t, st]) => `<div class="rc"><div class="top"><b>${esc(n)}</b><span>${esc(d)}</span></div><span class="stars">${"★".repeat(st || 5)}${"☆".repeat(5 - (st || 5))}</span><p>${esc(t)}</p></div>`).join(""); };
+renderRev();
+if (REVIEWS_URL) fetch(REVIEWS_URL).then(r => r.json()).then(d => {
+  if (!d.ok) return;
+  if (d.rating) $("#rScore").textContent = d.rating.toFixed(1).replace(".", ",");
+  if (d.count) $("#rCount").textContent = `· ${d.count} відгуків`;
+  if (d.reviews && d.reviews.length) { REVIEWS = d.reviews.map(v => [v.name, v.date, v.text, v.stars]); renderRev(); }
+}).catch(() => {});
 const rStep = () => { const c = $("#rTrack .rc"); return c ? c.offsetWidth + 28 : 400; };
 $("#rPrev").onclick = () => $("#rTrack").scrollBy({ left: -rStep() });
 $("#rNext").onclick = () => $("#rTrack").scrollBy({ left: rStep() });
