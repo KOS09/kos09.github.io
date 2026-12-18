@@ -1301,7 +1301,7 @@ const NR = C.houses.length;
 const opt = (h, i) => `<option value="${i}">${h.name} — до ${h.guests} гост.${h.gz ? " · " + fmt(h.priceWeek) : ""}</option>`;
 $("#fHouse").innerHTML = `<option value="">Допоможіть обрати</option><optgroup label="Номери">${C.houses.slice(0, NR).map((h, i) => opt(h, i)).join("")}</optgroup>` +
   (NR < C.houses.length ? `<optgroup label="Альтанки (на день)">${C.houses.slice(NR).map((h, i) => opt(h, i + NR)).join("")}</optgroup>` : "");
-$$("[data-gz]").forEach(b => b.onclick = () => { $("#fHouse").value = NR + +b.dataset.gz; gzMode(); calc(); toForm(); });
+$$("[data-gz]").forEach(b => b.onclick = () => { $("#fHouse").value = NR + +b.dataset.gz; gzMode(); calc(); renderCal(); toForm(); });
 function gzMode() {
   const hi = $("#fHouse").value, h = hi === "" ? null : C.houses[hi], gz = !!(h && h.gz);
   document.body.classList.toggle("gz", gz);
@@ -1312,7 +1312,7 @@ function gzMode() {
   if (gz && $("#fIn").value) { const n = new Date($("#fIn").value + "T12:00"); n.setDate(n.getDate() + 1); $("#fOut").value = iso(n); }
 }
 $("#fHouse").addEventListener("change", gzMode);
-$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; gzMode(); calc(); toForm(); });
+$$("[data-house]").forEach(b => b.onclick = () => { $("#fHouse").value = b.dataset.house; gzMode(); calc(); renderCal(); toForm(); });
 
 if (C.show.services && C.servicesVideo) {
   const list = $("#svcList"), wrap = document.createElement("div");
@@ -1761,7 +1761,7 @@ function renderCal() {
   cal.classList.remove("hide");
   const busy = busyOf(), y = calM.getFullYear(), m = calM.getMonth(), todayIso = iso(new Date());
   const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-  const a = $("#fIn").value, b = $("#fOut").value;
+  const GZ = !!C.houses[hi].gz, a = $("#fIn").value, b = GZ ? "" : $("#fOut").value;
   const now = new Date(); const isNow = y === now.getFullYear() && m === now.getMonth();
   let g = ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(d => `<span class="wd">${d}</span>`).join("") + "<span></span>".repeat(first);
   for (let d = 1; d <= days; d++) {
@@ -1777,7 +1777,8 @@ function renderCal() {
   $("#cNext").onclick = () => { calM.setMonth(calM.getMonth() + 1); renderCal(); };
   cal.querySelectorAll("[data-d]").forEach(btn => btn.onclick = () => {
     const d = btn.dataset.d, a = $("#fIn").value, b = $("#fOut").value;
-    if (!a || b || d <= a) { $("#fIn").value = d; $("#fOut").value = ""; }
+    if (C.houses[$("#fHouse").value].gz) { $("#fIn").value = d; const n = new Date(d + "T12:00"); n.setDate(n.getDate() + 1); $("#fOut").value = iso(n); }
+    else if (!a || b || d <= a) { $("#fIn").value = d; $("#fOut").value = ""; }
     else { $("#fOut").value = d; }
     calc(); rangeBusy(); renderCal(); progress();
   });
