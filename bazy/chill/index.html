@@ -875,6 +875,18 @@ body.gzs #fGF{display:none}
 
 #nav a{white-space:nowrap}
 @media(min-width:961px) and (max-width:1600px){.t-lux #nav ul{gap:22px!important}.t-lux #nav a{font-size:14px}}
+
+/* mobile menu fix */
+@media(max-width:960px){
+  .t-lux header,.t-lux .hdr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
+  body.t-lux header#hdr{background:#1A1816!important}
+  .t-lux #nav{position:fixed!important;top:68px!important;left:0;right:0;bottom:0;height:auto!important;display:block!important;justify-content:initial;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#1A1816;z-index:90;padding:8px 24px 40px;transform:none!important}
+  .t-lux #nav:not(.on){opacity:0;visibility:hidden;pointer-events:none}
+  .t-lux #nav ul{display:flex;flex-direction:column;align-items:stretch;gap:0!important;padding:0;width:100%}
+  .t-lux #nav a{display:block;padding:16px 0;font:400 26px var(--serif)!important;border-bottom:1px solid rgba(255,255,255,.12);white-space:normal}
+  .t-lux #nav a::after{display:none}
+  body.menu-open{overflow:hidden;touch-action:none}
+}
 </style>
 </head>
 <body>
@@ -1586,8 +1598,8 @@ onScroll();
 
 /* nav */
 const go = sel => $(sel).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-$("#burger").onclick = () => { $("#nav").classList.toggle("on"); $("#burger").classList.toggle("on"); };
-$$("#nav a").forEach(a => a.onclick = () => { $("#nav").classList.remove("on"); $("#burger").classList.remove("on"); });
+$("#burger").onclick = () => { const on = $("#nav").classList.toggle("on"); $("#burger").classList.toggle("on", on); document.body.classList.toggle("menu-open", on); };
+$$("#nav a").forEach(a => a.onclick = () => { $("#nav").classList.remove("on"); $("#burger").classList.remove("on"); document.body.classList.remove("menu-open"); });
 
 /* mobile bar: hides while a CTA of the page is on screen */
 const vis = new Set();
