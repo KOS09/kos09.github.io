@@ -205,79 +205,6 @@ footer{background:var(--dark);color:#fff;padding:70px 0 40px}
 .fl p{color:var(--muted);padding:0 0 24px}
 @media(max-width:1100px){.fq{grid-template-columns:1fr;gap:30px}}
 @media(max-width:700px){.plist{padding:4px 18px}.prow{font-size:15px}.fl summary{font-size:17px}}
-
-/* ---- own style overrides ---- */
-h1,h2{text-transform:none;font-weight:600;letter-spacing:-.025em}
-h2{font-size:clamp(32px,3.8vw,50px)}
-.kick{letter-spacing:.08em;text-transform:none;font-size:14px;color:#2E8A84;display:inline-flex;align-items:center;gap:10px}
-.kick:before{content:"";width:26px;height:2px;background:var(--mint)}
-.on-dark .kick{color:var(--mint)}
-.btn{height:56px;padding:0 30px;border-radius:999px;letter-spacing:.02em;text-transform:none;font-size:15px}
-.btn-l{background:#fff;color:var(--dark);border:1px solid var(--line)}.btn-l:hover{border-color:var(--dark)}
-.btn-o{border-radius:999px}
-.hdr{border:0;background:rgba(255,255,255,.86);backdrop-filter:blur(14px)}
-.hdr.sc{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--line)}
-.hdr .wrap{height:80px;align-items:center}
-.hdr .logo{color:var(--dark);font-size:28px}.hdr .logo svg{color:#2E8A84}
-.hnav{display:flex;gap:34px;font-weight:500;font-size:15px;color:var(--dark)}
-.hnav a:hover{color:#2E8A84}
-.hr{display:flex;align-items:center;gap:12px}
-.hcall{display:flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;background:var(--dark);color:#fff;font-weight:600;font-size:15px}
-.hcall svg{width:18px;height:18px;color:var(--mint)}
-.menu-b{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.menu-b span{display:block;width:18px;height:2px;background:var(--dark);margin:0}
-.hero{min-height:0;background:linear-gradient(180deg,var(--mint-xl),#fff);color:var(--ink);padding:150px 0 100px;display:block}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:0}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--dark)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(127,209,204,.3)}
-.hero h1{font-size:clamp(40px,5vw,70px);color:var(--dark);margin:24px 0 0;line-height:1.05}
-.hero h1 span{color:#2E8A84;font-style:italic;font-weight:500}
-.hero p{color:var(--muted);margin:22px 0 36px;font-size:18px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-f{display:flex;gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-.hero-f b{display:block;color:var(--dark);font-size:17px}.hero-f span{font-size:14px;color:var(--muted)}
-.hero-v{position:relative}
-.arch{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;background:linear-gradient(170deg,var(--mint-l),#BFE6E3);display:grid;place-items:center;overflow:hidden;position:relative;max-width:470px;margin-left:auto}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.arch-tooth{width:46%;color:#fff}
-.badge{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -18px rgba(16,48,47,.35);font-size:13.5px;color:var(--muted);line-height:1.35}
-.badge b{display:block;color:var(--dark);font-size:15px}
-.badge svg{width:36px;height:36px;padding:7px;border-radius:50%;background:var(--mint-xl);color:#2E8A84;flex:none}
-.badge.b1{left:0;bottom:16%}.badge.b2{right:-10px;top:12%}
-.services{background:#fff}
-.card{border-radius:24px;border:1px solid var(--line);min-height:0}
-.card:after{display:none}
-.card svg{width:64px;height:64px;padding:14px;border-radius:50%;background:var(--mint-xl);color:#2E8A84}
-.card h3{font-weight:600;font-size:22px}
-.about .ph,.doc .ph{border-radius:28px}
-.docs{border:0;gap:24px}.doc{border:1px solid var(--line)!important;border-radius:28px;overflow:hidden}.doc .ph{border-radius:0}
-.micro{border-radius:40px;margin:0 20px}
-.mgrid{background:none;gap:18px}.mgrid div{background:rgba(255,255,255,.05);border-radius:24px;border:1px solid rgba(255,255,255,.1)}
-.cases{background:#fff;color:var(--ink)}
-.cases h2{color:var(--dark)}.cases .kick{color:#2E8A84}
-.cases .case-t p{color:var(--muted)}
-.arrows button{border-color:var(--line);color:var(--dark)}.arrows button:hover{background:var(--dark);color:#fff}
-.ba{position:relative;margin-top:50px;aspect-ratio:16/8;border-radius:28px;overflow:hidden;user-select:none}
-.ba .ph{position:absolute;inset:0}
-.ba-a{background:linear-gradient(160deg,var(--mint-l),#BFE6E3);justify-items:end;padding-right:14%}
-.ba-b{justify-items:start;padding-left:14%}
-.ba-b{background:linear-gradient(160deg,#2B5856,#1A4443);color:rgba(255,255,255,.7);clip-path:inset(0 50% 0 0)}
-.ba .tag{position:absolute;top:18px;left:18px;background:#fff;color:var(--dark);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em}
-.ba .tag.t2{left:auto;right:18px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba-h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
-.ba-h:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--dark);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.prices{background:var(--mint-xl)}
-.ptabs button{border-radius:999px;letter-spacing:.02em;text-transform:none;font-size:14px}
-.plist{border-radius:24px}
-.contact{background:#fff}
-.map{margin:0 20px 20px;border-radius:32px;overflow:hidden}
-footer{border-radius:40px 40px 0 0}
-.call{width:auto;height:56px;padding:0 22px 0 18px;border-radius:999px;display:flex;gap:10px;color:var(--dark);font-weight:600;animation:none;box-shadow:0 14px 30px -10px rgba(16,48,47,.45)}
-.call svg{width:22px;height:22px;color:var(--dark)}
-.call:after{content:"Подзвонити"}
-@media(max-width:1100px){.hnav{display:none}.menu-b{display:flex}.hero .wrap{grid-template-columns:1fr}.arch{margin:0 auto;max-width:400px}}
-@media(max-width:700px){.hero{padding:110px 0 70px}.hero h1{font-size:36px}.hcall span{display:none}.hcall{width:48px;padding:0;justify-content:center}.ba{aspect-ratio:4/5}.badge.b2{right:0}.micro{margin:0 10px;border-radius:28px}.map{margin:0 10px 10px}.hero-f{gap:24px}}
 </style>
 </head>
 <body>
@@ -309,9 +236,11 @@ footer{border-radius:40px 40px 0 0}
 
 <header class="hdr" id="hdr"><div class="wrap">
   <a href="#top" class="logo"><svg><use href="#tooth"/></svg><span>vita<b>dent</b></span></a>
-  <nav class="hnav"><a href="#services">Послуги</a><a href="#doctors">Лікарі</a><a href="#cases">Роботи</a><a href="#prices">Ціни</a><a href="#contacts">Контакти</a></nav>
-  <div class="hr"><a class="hcall" href="tel:+380979684893"><svg><use href="#phone"/></svg><span>097 968 48 93</span></a>
-  <button class="menu-b" id="menuB" aria-label="Меню"><span></span><span></span></button></div>
+  <div class="cells">
+    <a class="cell loc" href="#contacts"><svg><use href="#loc"/></svg><span><small>Клініка стоматології</small>Чортків, вул. Ринок, 23</span></a>
+    <a class="cell tel" href="tel:+380979684893"><svg><use href="#phone"/></svg><span>+38 (097) 968-48-93</span></a>
+    <button class="cell menu-b" id="menuB" aria-label="Меню"><span><span></span><span></span><span></span></span></button>
+  </div>
 </div></header>
 
 <div class="drawer" id="drawer"><button class="x" id="menuX" aria-label="Закрити">×</button>
@@ -319,20 +248,16 @@ footer{border-radius:40px 40px 0 0}
 </div>
 
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-t">
-    <span class="pill rv"><i></i>Клініка стоматології · Чортків</span>
-    <h1 class="rv">Усмішка, якою<br>хочеться <span>ділитися</span></h1>
-    <p class="rv">Лікування під мікроскопом, імплантація, вініри, протезування та ортодонтія — в одній клініці в центрі Чорткова.</p>
-    <div class="hero-cta rv"><a class="btn btn-d" href="tel:+380979684893">Зателефонувати</a><a class="btn btn-l" href="#services">Наші послуги</a></div>
-    <div class="hero-f rv"><div><b>Мікроскоп</b><span>у щоденному лікуванні</span></div><div><b>Центр міста</b><span>вул. Ринок, 23</span></div></div>
+<section class="hero">
+  <div class="hero-bg"><!-- фото клініки: <img src="img/hero.jpg" alt=""> --></div>
+  <svg class="hero-tooth" viewBox="0 0 48 48"><use href="#tooth"/></svg>
+  <div class="wrap">
+    <h1 class="rv">Стоматологічна клініка <span>VitaDent</span></h1>
+    <p class="rv">Сучасна стоматологія в центрі Чорткова. Лікування під мікроскопом, імплантація, вініри, протезування та ортодонтія — в одній клініці.</p>
+    <a class="btn btn-o rv" href="tel:+380979684893">Зателефонувати</a>
+    <div class="soc rv"><a href="https://instagram.com/vitadentchortkiv" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a></div>
   </div>
-  <div class="hero-v rv">
-    <div class="arch"><svg class="arch-tooth" viewBox="0 0 48 48"><use href="#tooth"/></svg><!-- фото: <img src="img/hero.jpg" alt=""> --></div>
-    <div class="badge b1"><svg><use href="#micro"/></svg><span><b>Точність</b>лікування під мікроскопом</span></div>
-    <div class="badge b2"><svg><use href="#heart"/></svg><span><b>Без болю</b>сучасна анестезія</span></div>
-  </div>
-</div></section>
+</section>
 
 <section class="services" id="services"><div class="wrap svc">
   <div class="svc-t rv"><div class="kick">Послуги</div><h2>Повний спектр стоматології</h2></div>
@@ -381,7 +306,7 @@ footer{border-radius:40px 40px 0 0}
 
 <section class="cases on-dark" id="cases"><div class="wrap">
   <div class="ch"><div class="rv"><div class="kick">Кейси</div><h2>Історії наших пацієнтів</h2></div><div class="arrows rv"><button id="cPrev" aria-label="Назад">←</button><button id="cNext" aria-label="Далі">→</button></div></div>
-  <div class="ba rv" id="ba"><div class="ph ba-a">фото «після»<span class="tag t2">Результат</span></div><div class="ph ba-b" id="baB">фото «до»<span class="tag">До лікування</span></div><input type="range" min="0" max="100" value="50" id="baR" aria-label="Порівняти до і після"><i class="ba-h" id="baH"></i></div>
+  <div class="case rv"><div class="ph"><span class="tag">ВИХІДНА СИТУАЦІЯ</span>фото «до»</div><div class="ph"><span class="tag">РЕЗУЛЬТАТ</span>фото «після»</div></div>
   <div class="case-t rv"><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
 </div></section>
 
@@ -453,8 +378,6 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 let ci = 0; const showCase = d => { ci = (ci + d + CASES.length) % CASES.length; $("#cT").textContent = CASES[ci][0]; $("#cD").textContent = CASES[ci][1]; };
 $("#cPrev").onclick = () => showCase(-1); $("#cNext").onclick = () => showCase(1);
 
-
-const baR = $("#baR"); if (baR) baR.oninput = () => { $("#baB").style.clipPath = `inset(0 ${100 - baR.value}% 0 0)`; $("#baH").style.left = baR.value + "%"; };
 /* ===== ПРАЙС =====
    Щоб власник міняв ціни сам: Google Таблиця з колонками  Категорія | Послуга | Ціна
    Файл → Поділитися → Опублікувати в Інтернеті → аркуш, формат CSV → скопіювати посилання сюди.
