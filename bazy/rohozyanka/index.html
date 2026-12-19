@@ -87,6 +87,72 @@ section{padding:120px 0;position:relative}
 .scroll:after{content:"";width:1px;height:60px;background:linear-gradient(var(--blue),transparent);animation:sl 2s infinite}
 @keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* hero photo */
+.hero-ph{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.5) saturate(.85);transform:scale(1.08);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-2%,-1%)}}
+.hero-bg{background:linear-gradient(90deg,var(--bg) 18%,rgba(10,12,15,.55) 55%,rgba(10,12,15,.25)),linear-gradient(0deg,var(--bg),transparent 35%)!important}
+.hcards{position:absolute;right:5%;top:50%;width:min(44vw,600px);height:560px;transform:translateY(-50%)}
+.hcards figure{position:absolute;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px #000;overflow:hidden;opacity:0;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.hcards figure img{width:100%;height:100%;object-fit:cover}
+.hcards figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.hcards .c1{width:58%;height:62%;left:0;top:4%;transform:translateY(40px) rotate(-3deg)}
+.hcards .c2{width:46%;height:52%;right:0;top:0;transform:translateY(60px) rotate(3deg)}
+.hcards .c3{width:50%;height:44%;left:30%;bottom:0;transform:translateY(80px) rotate(-1deg)}
+.loaded .hcards figure{opacity:1}
+.loaded .hcards .c1{transform:rotate(-3deg);transition-delay:.5s}.loaded .hcards .c2{transform:rotate(3deg);transition-delay:.7s}.loaded .hcards .c3{transform:rotate(-1deg);transition-delay:.9s}
+
+/* location strip */
+.loc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px max(24px,calc((100vw - 1240px)/2)) 20px;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:340px;aspect-ratio:4/5;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(5,6,8,.9))}
+.strip figcaption b{display:block;font:600 19px var(--head);text-transform:uppercase}
+.strip figcaption span{font-size:14px;color:#B9C3CD}
+.strip .n{position:absolute;top:16px;left:18px;font:600 12px var(--sans);letter-spacing:.2em;color:var(--blue)}
+.sarr{display:flex;gap:10px}.sarr button{width:52px;height:52px;border:1px solid var(--line);background:none;cursor:pointer;transition:.3s}
+.sarr button:hover{background:var(--blue);color:var(--bg);border-color:var(--blue)}.sarr button:first-child svg{transform:rotate(180deg)}
+
+/* feature split (food / sup) */
+.fx .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+.fx.rev .wrap>:first-child{order:2}
+.col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.col div{overflow:hidden;border:1px solid var(--line);position:relative}
+.col div:first-child{grid-row:span 2}
+.col img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.6s var(--ease)}
+.col.in img{transform:scale(1)}
+.badge{position:absolute;left:16px;bottom:16px;background:var(--blue);color:var(--bg);padding:10px 14px;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pts{list-style:none;margin:34px 0 38px;border-top:1px solid var(--line)}
+.pts li{display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.pts li b{font:600 13px var(--sans);color:var(--blue);letter-spacing:.1em;min-width:28px}
+.pts li span{color:#C9D2DB}
+.fx .acts{display:flex;gap:12px;flex-wrap:wrap}
+.partner{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:14px;color:var(--muted)}
+.partner a{color:var(--blue);font-weight:600}
+
+/* events */
+.ev{background:var(--bg2)}
+.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.evc{position:relative;height:520px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end}
+.evc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.75)}
+.evc:hover img{transform:scale(1.06);filter:brightness(.9)}
+.evc:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(5,6,8,.95))}
+.evc .t{position:relative;z-index:1;padding:30px}
+.evc small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.evc h3{font-size:22px;margin:10px 0}
+.evc p{color:#B9C3CD;font-size:15px;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.evc:hover p{max-height:120px}
+
+/* seasons */
+.stabs{display:flex;gap:0;border:1px solid var(--line);width:max-content;max-width:100%;margin-top:40px}
+.stabs button{background:none;border:0;border-right:1px solid var(--line);padding:14px 26px;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.stabs button:last-child{border-right:0}.stabs button.on{background:var(--blue);color:var(--bg)}
+.gal .soon{grid-column:1/-1;grid-row:span 2;display:grid;place-items:center;text-align:center;border:1px dashed var(--line);color:var(--grey);font-size:14px;padding:20px}
+.gal .soon b{display:block;font:600 18px var(--head);text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
 /* marquee */
 .mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg2)}
 .mq-t{display:flex;gap:50px;width:max-content;animation:mq 38s linear infinite;font:600 clamp(20px,2.4vw,30px) var(--head);text-transform:uppercase;color:#3A4450;white-space:nowrap}
@@ -164,7 +230,7 @@ section{padding:120px 0;position:relative}
 
 /* gallery */
 .gal{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:56px}
-.gal a{overflow:hidden;position:relative;background:#1A2028}
+.gal a{animation:pop .6s var(--ease) both;overflow:hidden;position:relative;background:#1A2028}
 .gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:transform 1s var(--ease),filter .6s}
 .gal a:hover img{transform:scale(1.07);filter:none}
 .gal a:nth-child(1){grid-row:span 2;grid-column:span 2}.gal a:nth-child(4){grid-row:span 2}.gal a:nth-child(7){grid-column:span 2}
@@ -214,6 +280,10 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 @media(max-width:1020px){
+  .hcards{display:none}
+  .fx .wrap{grid-template-columns:1fr;gap:50px}.fx.rev .wrap>:first-child{order:0}
+  .evg{grid-template-columns:1fr 1fr}.evc{height:420px}
+  .evc p{max-height:none}
   .nav{position:fixed;top:78px;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;gap:0;padding:20px 24px;opacity:0;visibility:hidden;transition:.3s}
   .nav.on{opacity:1;visibility:visible}
   .nav a{font:600 24px var(--head);text-transform:uppercase;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -224,6 +294,11 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   .river{width:100%;opacity:.55}
 }
 @media(max-width:640px){
+  .strip figure{width:78vw}
+  .col{grid-template-rows:180px 180px}
+  .evg{grid-template-columns:1fr}.evc{height:380px}
+  .stabs{width:100%}.stabs button{flex:1;padding:13px 6px;font-size:11px;letter-spacing:.08em}
+  .sarr{display:none}
   section{padding:80px 0}
   .wrap{width:calc(100% - 36px)}
   .hero h1{font-size:40px}
@@ -255,12 +330,13 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 
 <header class="hdr" id="hdr"><div class="wrap">
   <a href="#top" class="logo"><svg viewBox="0 0 48 48"><use href="#tent"/></svg><span>Долина<br>Рогозянка<small>кемпінг · Дністер</small></span></a>
-  <nav class="nav" id="nav"><a href="#about">Місце</a><a href="#catalog">Послуги</a><a href="#day">Відпочинок</a><a href="#gallery">Фото</a><a href="#book">Бронювання</a></nav>
+  <nav class="nav" id="nav"><a href="#location">Локація</a><a href="#food">Їжа</a><a href="#sup">SUP</a><a href="#events">Заходи</a><a href="#catalog">Послуги</a><a href="#gallery">Фото</a></nav>
   <div style="display:flex;gap:12px;align-items:center"><a class="btn btn-p" href="#book">Забронювати</a><button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button></div>
 </div></header>
 
 <main id="top">
 <section class="hero">
+  <div class="hero-ph"><img src="img/lanterns.jpg" alt=""></div>
   <div class="hero-bg">
     <svg class="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M-50 620C150 560 250 680 420 600S700 420 880 470 1150 600 1260 540"/><path d="M-50 660C150 600 260 720 430 640S710 460 890 510 1160 640 1260 580"/>
@@ -268,22 +344,19 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
       <path d="M-50 120C120 180 260 80 420 150S690 260 860 200 1120 90 1260 150"/><path d="M-50 80C120 140 260 40 420 110S690 220 860 160 1120 50 1260 110"/>
     </svg>
   </div>
-  <svg class="river" viewBox="0 0 700 800" fill="none" aria-hidden="true">
-    <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA8DC" stop-opacity=".2"/><stop offset=".5" stop-color="#8CCBF5"/><stop offset="1" stop-color="#5FA8DC" stop-opacity=".2"/></linearGradient></defs>
-    <path class="side" d="M120 -20C40 120 140 220 300 240S560 300 540 430 260 520 260 620 420 760 600 820"/>
-    <path class="side" d="M200 -20C120 120 220 200 360 215S620 300 600 440 340 540 330 630 480 750 660 810"/>
-    <path class="glow" d="M160 -20C80 120 180 210 330 228S590 300 570 435 300 530 295 625 450 755 630 815"/>
-    <path class="main" d="M160 -20C80 120 180 210 330 228S590 300 570 435 300 530 295 625 450 755 630 815"/>
-    <circle cx="340" cy="530" r="6"/><circle class="ring" cx="340" cy="530" r="6"/>
-  </svg>
-  <div class="wrap">
+    <div class="wrap">
     <div class="hero-t">
       <div class="kick fade">Кемпінг на березі Дністра · с. Рогізна</div>
-      <h1><span class="ln"><span>Долина</span></span><span class="ln"><span>Рогозянка</span></span><span class="ln"><span>намети · вода · тиша</span></span></h1>
-      <p class="fade">Ставте намет просто біля води, зустрічайте світанок над каньйоном Дністра, катайтеся на SUP і вечеряйте під тентом з гірляндами.</p>
-      <div class="hero-cta fade"><a class="btn btn-p" href="#catalog">Каталог послуг <svg><use href="#arr"/></svg></a><a class="btn" href="#book">Забронювати місце</a></div>
-      <div class="coords fade"><span>Дністер · <b>каньйон</b></span><span>Сезон · <b>весна — осінь</b></span></div>
+      <h1><span class="ln"><span>Долина</span></span><span class="ln"><span>Рогозянка</span></span><span class="ln"><span>каньйон · Дністер · зорі</span></span></h1>
+      <p class="fade">Одне з найкрасивіших місць на Дністрі. Намет просто біля води, їжа з доставкою до галявини, SUP-прогулянки каньйоном і вечори під гірляндами.</p>
+      <div class="hero-cta fade"><a class="btn btn-p" href="#location">Подивитись локацію <svg><use href="#arr"/></svg></a><a class="btn" href="#book">Забронювати місце</a></div>
+      <div class="coords fade"><span>Дністер · <b>каньйон</b></span><span>Село · <b>Рогізна</b></span></div>
     </div>
+  </div>
+  <div class="hcards" aria-hidden="true">
+    <figure class="c1"><img src="img/kuluar-tents.jpg" alt=""><figcaption>Намети біля води</figcaption></figure>
+    <figure class="c2"><img src="img/table-tent.jpg" alt=""><figcaption>Вечері під тентом</figcaption></figure>
+    <figure class="c3"><img src="img/sup.jpg" alt=""><figcaption>SUP каньйоном</figcaption></figure>
   </div>
   <div class="scroll">Гортайте</div>
 </section>
@@ -293,14 +366,20 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   <span><b>Намети</b></span><span>Дністер</span><span><b>SUP</b></span><span>Захід сонця</span><span><b>Кейтеринг</b></span><span>Вогнище</span><span><b>Події</b></span><span>Зоряне небо</span>
 </div></div>
 
-<section class="about" id="about"><div class="wrap">
+<section id="location" style="padding-bottom:60px"><div class="wrap loc-h">
+  <div><div class="kick rv">Локація</div><h2 class="rv">Тут <em>хочеться</em><br>залишитись</h2><p class="lead rv">Береги Дністра, зелені пагорби каньйону, чиста вода і небо, повне зірок. Гортайте — так виглядає долина.</p></div>
+  <div class="sarr rv"><button id="sP" aria-label="Назад"><svg width="20" height="20"><use href="#arr"/></svg></button><button id="sN" aria-label="Далі"><svg width="20" height="20"><use href="#arr"/></svg></button></div>
+</div>
+<div class="strip" id="strip"></div></section>
+
+<section class="about" id="about" style="padding-top:60px"><div class="wrap">
   <div class="stack">
     <div class="ph a rv"><img src="img/moon-tent.jpg" alt="Намет на березі Дністра вночі" loading="lazy"></div>
     <div class="ph b rv d2"><img src="img/table-tent.jpg" alt="Стіл під тентом з видом на Дністер" loading="lazy"></div>
     <div class="tag rv d3">Дністер поруч</div>
   </div>
   <div>
-    <div class="kick rv">Місце</div>
+    <div class="kick rv">Про кемпінг</div>
     <h2 class="rv">Кемпінг, де<br><em>Дністер</em> — твій сусід</h2>
     <p class="lead rv">«Долина Рогозянка» — простора галявина на березі Дністра біля села Рогізна. Зелені пагорби, чиста вода, заходи сонця над каньйоном і тиша, якої так бракує в місті.</p>
     <div class="feats rv">
@@ -312,36 +391,47 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
-<section class="cat" id="catalog"><div class="wrap">
+<section class="fx" id="food"><div class="wrap">
+  <div class="col rv"><div><img src="img/picnic-woman.jpg" alt="Сервірування пікніка біля Дністра" loading="lazy"><span class="badge">Доставка до намету</span></div><div><img src="img/catering.jpg" alt="Страви від кейтерингу" loading="lazy"></div><div><img src="img/picnic-top.jpg" alt="Пікнік-сервіровка" loading="lazy"></div></div>
+  <div>
+    <div class="kick rv">Їжа</div>
+    <h2 class="rv">Готувати<br><em>не треба</em></h2>
+    <p class="lead rv">Наш партнер Catering PAD art food готує і привозить їжу прямо на галявину. Ви відпочиваєте, а сніданок уже чекає біля намету.</p>
+    <ul class="pts rv"><li><b>01</b><span>Сніданки та вечері з доставкою</span></li><li><b>02</b><span>Пікнік-сервіровка з видом на Дністер</span></li><li><b>03</b><span>Банкетні столи під тентом для свят</span></li></ul>
+    <div class="acts rv"><a class="btn btn-p" href="#book" data-pick="Сніданки та вечері">Замовити їжу <svg><use href="#arr"/></svg></a><a class="btn" href="https://instagram.com/catering_pad_art_food" target="_blank" rel="noopener">Меню в Instagram</a></div>
+  </div>
+</div></section>
+
+<section class="fx rev" id="sup" style="padding-top:0"><div class="wrap">
+  <div class="col rv"><div><img src="img/river-trees.jpg" alt="Дністер" loading="lazy"></div><div><img src="img/sup.jpg" alt="SUP на Дністрі" loading="lazy"><span class="badge">SUP</span></div><div><img src="img/moon-tent.jpg" alt="Вечір на Дністрі" loading="lazy"></div></div>
+  <div>
+    <div class="kick rv">Активності</div>
+    <h2 class="rv">Каньйон<br><em>з води</em></h2>
+    <p class="lead rv">Найкращий вид на Дністер — з SUP-дошки. Прогулянки каньйоном від Rogizna SUP Travel стартують просто з кемпінгу.</p>
+    <ul class="pts rv"><li><b>01</b><span>Оренда SUP-дошок</span></li><li><b>02</b><span>Прогулянки каньйоном з інструктором</span></li><li><b>03</b><span>Підходить для новачків</span></li></ul>
+    <div class="acts rv"><a class="btn btn-p" href="#book" data-pick="SUP-прогулянки">Забронювати SUP <svg><use href="#arr"/></svg></a><a class="btn" href="https://instagram.com/rogizna_sup_travel" target="_blank" rel="noopener">@rogizna_sup_travel</a></div>
+  </div>
+</div></section>
+
+<section class="ev" id="events"><div class="wrap">
+  <div class="cat-h"><div><div class="kick rv">Заходи</div><h2 class="rv">Події<br><em>в долині</em></h2></div><p class="lead rv" style="max-width:420px">Вечері під тентом, кемпінгові фестивалі, дні народження та корпоративи на березі Дністра.</p></div>
+  <div class="evg">
+    <a class="evc rv" href="#book" data-pick="Вечеря під тентом"><img src="img/table-tent.jpg" alt="" loading="lazy"><div class="t"><small>Вечері</small><h3>Вечеря під тентом</h3><p>Довгий стіл, гірлянди і захід сонця над річкою. Сервірування та страви — під ключ.</p></div></a>
+    <a class="evc rv d1" href="#book" data-pick="Події та фестивалі"><img src="img/night-tent-blue.jpg" alt="" loading="lazy"><div class="t"><small>Фестивалі</small><h3>Кемпінгові вечори</h3><p>Музика, вогнище і сотні ліхтариків наметів уздовж берега. Анонси — в Instagram.</p></div></a>
+    <a class="evc rv d2" href="#book" data-pick="Події та фестивалі"><img src="img/kuluar-tree.jpg" alt="" loading="lazy"><div class="t"><small>Свята</small><h3>Дні народження і корпоративи</h3><p>Оренда території, тент, їжа та SUP для всієї компанії.</p></div></a>
+  </div>
+</div></section>
+
+<section class="cat" id="catalog" style="background:var(--bg)"><div class="wrap">
   <div class="cat-h"><div><div class="kick rv">Каталог</div><h2 class="rv">Послуги<br><em>кемпінгу</em></h2></div><p class="lead rv" style="max-width:420px">Оберіть, що вам потрібно, — натисніть на картку, щоб побачити деталі й забронювати.</p></div>
   <div class="tabs rv" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="day" id="day"><div class="wrap">
-  <div><div class="kick rv">Один день у долині</div><h2 class="rv">Від світанку<br>до <em>зірок</em></h2><p class="lead rv">Так виглядає звичайний день у кемпінгу — без поспіху, з водою, сонцем і смачною їжею.</p><a class="btn rv" href="#book" style="margin-top:36px">Хочу так само <svg><use href="#arr"/></svg></a></div>
-  <div class="tl">
-    <div class="rv"><time>06:00</time><b>Світанок над водою</b><p>Туман над Дністром, кава біля намету і перші промені над пагорбами.</p></div>
-    <div class="rv"><time>10:00</time><b>Сніданок</b><p>Можна замовити сніданок від Catering PAD art food — привезуть прямо до вас.</p></div>
-    <div class="rv"><time>13:00</time><b>Вода і SUP</b><p>Купання, прогулянка на сапі каньйоном, відпочинок у тіні дерев.</p></div>
-    <div class="rv"><time>19:00</time><b>Вечеря під тентом</b><p>Стіл з гірляндами, вид на річку і захід сонця за пагорбами.</p></div>
-    <div class="rv"><time>23:00</time><b>Зоряне небо</b><p>Ліхтарики наметів уздовж берега, тиша і місяць над водою.</p></div>
-  </div>
-</div></section>
-
-<section id="gallery" style="padding-top:0"><div class="wrap">
-  <div class="cat-h"><div><div class="kick rv">Фото</div><h2 class="rv">Як це<br><em>виглядає</em></h2></div><a class="btn rv" href="https://instagram.com/camping_rohozyanka_valley" target="_blank" rel="noopener">Більше в Instagram <svg><use href="#arr"/></svg></a></div>
+<section id="gallery"><div class="wrap">
+  <div class="cat-h"><div><div class="kick rv">Фото</div><h2 class="rv">Долина<br><em>в будь-який сезон</em></h2></div><a class="btn rv" href="https://instagram.com/camping_rohozyanka_valley" target="_blank" rel="noopener">Більше в Instagram <svg><use href="#arr"/></svg></a></div>
+  <div class="stabs rv" id="stabs"></div>
   <div class="gal" id="gal"></div>
-</div></section>
-
-<section class="tips"><div class="wrap">
-  <div class="kick rv">Перед поїздкою</div><h2 class="rv">Що варто<br><em>взяти з собою</em></h2>
-  <div class="tg">
-    <div class="rv"><div class="n">01</div><b>Намет і спальники</b><p>Свій намет, каремати, теплі речі — ночі біля води прохолодні навіть влітку.</p></div>
-    <div class="rv d1"><div class="n">02</div><b>Ліхтарик і повербанк</b><p>Налобний ліхтарик стане в пригоді ввечері, а повербанк — для фото заходу сонця.</p></div>
-    <div class="rv d2"><div class="n">03</div><b>Засоби від сонця й комах</b><p>Крем, кепка, репелент — і день біля води буде комфортним.</p></div>
-    <div class="rv d3"><div class="n">04</div><b>Пакети для сміття</b><p>Бережімо долину — залиште місце таким же чистим, яким його знайшли.</p></div>
-  </div>
 </div></section>
 
 <section class="book" id="book"><div class="wrap">
@@ -408,7 +498,21 @@ const ITEMS = [
   { cat:"event", t:"Події та фестивалі", d:"Кемпінгові вечори, фестивалі та корпоративи на природі.", img:"img/night-tent-blue.jpg", price:"уточнюйте", unit:"",
     li:["Корпоративи","Тематичні вечори","Оренда території"] }
 ];
-const GAL = ["lanterns","table-tent","moon-tent","kuluar-tree","river-trees","night-tent","kuluar-tents","picnic-top","road","picnic-woman","sup","night-tent-blue"];
+/* ГАЛЕРЕЯ: s — сезон (spring/summer/autumn/winter) */
+const SEASONS = { summer:"Літо", autumn:"Осінь", winter:"Зима", spring:"Весна" };
+const GAL = [
+  ["lanterns","summer"],["table-tent","summer"],["moon-tent","summer"],["kuluar-tree","summer"],["river-trees","summer"],["night-tent","summer"],
+  ["kuluar-tents","summer"],["picnic-top","summer"],["road","summer"],["picnic-woman","summer"],["sup","summer"],["night-tent-blue","summer"]
+];
+/* ЛОКАЦІЯ: [фото, заголовок, підпис] */
+const LOC = [
+  ["river-trees","Берег Дністра","тінь дерев і чиста вода"],
+  ["moon-tent","Ночі біля води","місяць над каньйоном"],
+  ["road","Пагорби каньйону","зелень до самого горизонту"],
+  ["lanterns","Містечко наметів","сотні вогників уздовж берега"],
+  ["kuluar-tents","Галявина","місце під намет біля річки"],
+  ["night-tent","Вечори","гірлянди, тиша і зорі"]
+];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 $("#y").textContent = new Date().getFullYear();
@@ -426,7 +530,7 @@ $("#grid").innerHTML = ITEMS.map((it, i) => `<article class="item" data-c="${it.
 $$("#tabs button").forEach(b => b.onclick = () => {
   cur = b.dataset.c; $$("#tabs button").forEach(x => x.classList.toggle("on", x === b));
   let k = 0;
-  $$(".item").forEach(el => { const show = cur === "all" || el.dataset.c === cur; el.classList.toggle("hide", !show); el.classList.remove("pop");
+  $$("#grid .item").forEach(el => { const show = cur === "all" || el.dataset.c === cur; el.classList.toggle("hide", !show); el.classList.remove("pop");
     if (show) { void el.offsetWidth; el.style.animationDelay = (k++ * 0.06) + "s"; el.classList.add("pop"); } });
 });
 const fill = () => { $("#fS").innerHTML = ITEMS.map(i => `<option>${i.t}</option>`).join(""); };
@@ -440,19 +544,34 @@ function openItem(i) {
   $("#mod").classList.add("on"); document.body.style.overflow = "hidden";
 }
 const closeMod = () => { $("#mod").classList.remove("on"); document.body.style.overflow = ""; };
-$$(".item").forEach(el => { el.onclick = () => openItem(+el.dataset.i); el.onkeydown = e => { if (e.key === "Enter") openItem(+el.dataset.i); }; });
+$$("#grid .item").forEach(el => { el.onclick = () => openItem(+el.dataset.i); el.onkeydown = e => { if (e.key === "Enter") openItem(+el.dataset.i); }; });
 $("#mX").onclick = closeMod; $("#mod").onclick = e => { if (e.target.id === "mod") closeMod(); };
 addEventListener("keydown", e => { if (e.key === "Escape") { closeMod(); $("#lb").classList.remove("on"); } });
 
 /* gallery + lightbox */
-$("#gal").innerHTML = GAL.map(g => `<a href="img/${g}.jpg" class="rv"><img src="img/${g}.jpg" alt="Кемпінг Долина Рогозянка" loading="lazy"></a>`).join("");
-$$("#gal a").forEach(a => a.onclick = e => { e.preventDefault(); $("#lbImg").src = a.getAttribute("href"); $("#lb").classList.add("on"); });
+$("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"><span class="n">0${i + 1}</span><figcaption><b>${l[1]}</b><span>${l[2]}</span></figcaption></figure>`).join("");
+const strip = $("#strip"), step = () => strip.querySelector("figure").offsetWidth + 18;
+$("#sN").onclick = () => strip.scrollBy({ left: step(), behavior: "smooth" }); $("#sP").onclick = () => strip.scrollBy({ left: -step(), behavior: "smooth" });
+let dx = null; strip.onmousedown = e => { dx = [e.pageX, strip.scrollLeft]; strip.style.scrollSnapType = "none"; };
+addEventListener("mouseup", () => { dx = null; strip.style.scrollSnapType = ""; }); strip.onmousemove = e => { if (dx) strip.scrollLeft = dx[1] - (e.pageX - dx[0]); };
+function showSeason(k) {
+  $$("#stabs button").forEach(b => b.classList.toggle("on", b.dataset.s === k));
+  const list = GAL.filter(g => g[1] === k);
+  $("#gal").innerHTML = list.length ? list.map(g => `<a href="img/${g[0]}.jpg" class="gp"><img src="img/${g[0]}.jpg" alt="Кемпінг Долина Рогозянка — ${SEASONS[k]}" loading="lazy"></a>`).join("")
+    : `<div class="soon"><div><b>${SEASONS[k]} на Дністрі</b>фото сезону скоро з'являться</div></div>`;
+  $$("#gal a").forEach(a => a.onclick = e => { e.preventDefault(); $("#lbImg").src = a.getAttribute("href"); $("#lb").classList.add("on"); });
+}
+$("#stabs").innerHTML = Object.entries(SEASONS).map(([k, v]) => `<button data-s="${k}">${v}</button>`).join("");
+$$("#stabs button").forEach(b => b.onclick = () => showSeason(b.dataset.s)); showSeason("summer");
+$$("[data-pick]").forEach(a => a.addEventListener("click", () => { $("#fS").value = a.dataset.pick; }));
 $("#lb").onclick = () => $("#lb").classList.remove("on");
 
 /* reveal */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-$$(".rv,.stack .ph,.tl div").forEach(el => io.observe(el));
+$$(".rv,.stack .ph,.col").forEach(el => io.observe(el));
 
+/* hero cards follow mouse */
+const hc = $(".hcards"); addEventListener("mousemove", e => { if (!hc) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; hc.style.translate = `${x * -18}px ${y * -14}px`; }, { passive: true });
 /* parallax for stack photos */
 const st = $(".stack");
 addEventListener("scroll", () => { if (!st || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
