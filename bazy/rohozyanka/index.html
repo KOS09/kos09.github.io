@@ -192,6 +192,7 @@ section{padding:120px 0;position:relative}
 .tabs button:not(.on):hover{color:var(--text);background:var(--panel)}
 .tabs sup{font-size:10px;margin-left:4px;opacity:.7}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}.item .b{padding:22px 20px 22px}.item h3{font-size:16px}}
 .item{background:var(--panel);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;transition:border-color .3s,transform .5s var(--ease),opacity .5s var(--ease);position:relative}
 .item.hide{display:none}
 .item.pop{animation:pop .6s var(--ease) both}
@@ -404,13 +405,13 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section class="fx" id="food"><div class="wrap">
-  <div class="col rv"><div><img src="img/table-set.jpg" alt="Сервірування столу" loading="lazy"></div><div><img src="img/table-view.jpg" alt="Стіл з видом на Дністер" loading="lazy"></div><div><img src="img/tent-night.jpg" alt="Вечеря під тентом" loading="lazy"></div></div>
+  <div class="col rv"><div><img src="img/dinner.jpg" alt="Вечеря при свічках біля Дністра" loading="lazy"></div><div><img src="img/table-view.jpg" alt="Стіл з видом на Дністер" loading="lazy"></div><div><img src="img/table-set.jpg" alt="Сервірування столу" loading="lazy"></div></div>
   <div>
     <div class="kick rv">Їжа</div>
     <h2 class="rv">Готувати<br><em>не треба</em></h2>
     <p class="lead rv">Наш партнер Catering PAD art food готує і привозить їжу прямо на галявину. Ви відпочиваєте, а сніданок уже чекає біля намету.</p>
     <ul class="pts rv"><li><b>01</b><span>Сніданки та вечері з доставкою</span></li><li><b>02</b><span>Пікнік-сервіровка з видом на Дністер</span></li><li><b>03</b><span>Банкетні столи під тентом для свят</span></li></ul>
-    <div class="acts rv"><a class="btn btn-p" href="#book" data-pick="Пікнік-сервіровка">Замовити їжу <svg><use href="#arr"/></svg></a><a class="btn" href="https://instagram.com/catering_pad_art_food" target="_blank" rel="noopener">Меню в Instagram</a></div>
+    <div class="acts rv"><a class="btn btn-p" href="#book" data-pick="Сніданки та вечері">Замовити їжу <svg><use href="#arr"/></svg></a><a class="btn" href="https://instagram.com/catering_pad_art_food" target="_blank" rel="noopener">Меню в Instagram</a></div>
   </div>
 </div></section>
 
@@ -430,7 +431,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   <div class="evg">
     <a class="evc rv" href="#book" data-pick="Вечеря під тентом"><img src="img/table-view.jpg" alt="" loading="lazy"><div class="t"><small>Вечері</small><h3>Вечеря під тентом</h3><p>Довгий стіл, гірлянди і захід сонця над річкою. Сервірування та страви — під ключ.</p></div></a>
     <a class="evc rv d1" href="#book" data-pick="Події та фестивалі"><img src="img/tent-night.jpg" alt="" loading="lazy"><div class="t"><small>Фестивалі</small><h3>Кемпінгові вечори</h3><p>Музика, вогнище і сотні ліхтариків наметів уздовж берега. Анонси — в Instagram.</p></div></a>
-    <a class="evc rv d2" href="#book" data-pick="Події та фестивалі"><img src="img/tent-river.jpg" alt="" loading="lazy"><div class="t"><small>Свята</small><h3>Дні народження і корпоративи</h3><p>Оренда території, тент, їжа та SUP для всієї компанії.</p></div></a>
+    <a class="evc rv d2" href="#book" data-pick="Події та фестивалі"><img src="img/tent-summer.jpg" alt="" loading="lazy"><div class="t"><small>Свята</small><h3>Дні народження і корпоративи</h3><p>Оренда території, тент, їжа та SUP для всієї компанії.</p></div></a>
   </div>
 </div></section>
 
@@ -491,17 +492,19 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 const WA = "380680002929";
 const CATS = { stay: "Проживання", food: "Їжа", fun: "Активності", event: "Події" };
 const ITEMS = [
-  { cat:"stay", t:"Місце під намет", d:"Галявина на березі Дністра — ставте свій намет біля води.", img:"img/tent-river.jpg", price:"уточнюйте", unit:"за ніч",
+  { cat:"stay", t:"Місце під намет", d:"Галявина на березі Дністра — ставте свій намет біля води.", img:"img/swing.jpg", price:"уточнюйте", unit:"за ніч",
     li:["Місце біля води","Можна з дітьми","Заїзд на авто поруч"] },
   { cat:"stay", t:"Відпочинок для компанії", ic:"fire", d:"Кілька наметів поруч, спільний стіл і вечір біля вогню — для друзів і сімей.", img:"img/hike-view.jpg", price:"уточнюйте", unit:"",
     li:["Місце для кількох наметів","Можна замовити їжу","Підходить для великих компаній"] },
+  { cat:"food", t:"Сніданки та вечері", d:"Catering PAD art food готує і привозить страви прямо до вашого намету.", img:"img/dinner.jpg", price:"за меню", unit:"",
+    li:["Сніданки","Вечері при свічках","Замовлення наперед"], link:["@catering_pad_art_food","https://instagram.com/catering_pad_art_food"] },
   { cat:"food", t:"Пікнік-сервіровка", d:"Красиво накритий стіл з видом на Дністер — для пари, сім'ї чи друзів.", img:"img/table-set.jpg", price:"уточнюйте", unit:"",
     li:["Сервірування","Посуд і текстиль","Страви від кейтерингу"] },
   { cat:"fun", t:"SUP-прогулянки", ic:"sup", d:"Прогулянка на сапі каньйоном Дністра — від нашого партнера.", img:"img/sup-group.jpg", price:"уточнюйте", unit:"",
     li:["Оренда SUP","Прогулянки каньйоном"], link:["@rogizna_sup_travel","https://instagram.com/rogizna_sup_travel"] },
   { cat:"fun", t:"Купання і відпочинок біля води", ic:"wave", d:"Чиста вода, пологий берег і тінь дерев — відпочинок без поспіху.", img:"img/shore.jpg", price:"включено", unit:"",
     li:["Берег поруч з наметами","Тінь дерев"] },
-  { cat:"event", t:"Вечеря під тентом", d:"Великий тент з гірляндами, довгий стіл і захід сонця над річкою.", img:"img/table-view.jpg", price:"уточнюйте", unit:"",
+  { cat:"event", t:"Вечеря під тентом", d:"Великий тент з гірляндами, довгий стіл і захід сонця над річкою.", img:"img/tent-summer.jpg", price:"уточнюйте", unit:"",
     li:["Святкові вечері","Дні народження","Сервірування і страви"] },
   { cat:"event", t:"Події та фестивалі", d:"Кемпінгові вечори, фестивалі та корпоративи на природі.", img:"img/tent-night.jpg", price:"уточнюйте", unit:"",
     li:["Корпоративи","Тематичні вечори","Оренда території"] }
@@ -509,7 +512,7 @@ const ITEMS = [
 /* ГАЛЕРЕЯ: s — сезон (spring/summer/autumn/winter) */
 const SEASONS = { summer:"Літо", autumn:"Осінь", winter:"Зима", spring:"Весна" };
 const GAL = [
-  ["sup-rainbow","summer"],["rocks","summer"],["pier","summer"],["sup-shore","summer"],["shore","summer"],["sup-group","summer"],
+  ["sup-rainbow","summer"],["rocks","summer"],["pier","summer"],["sup-shore","summer"],["shore","summer"],["sup-group","summer"],["tent-summer","summer"],["dinner","summer"],["swing","autumn"],
   ["tent-night","autumn"],["hike-view","autumn"],["table-view","autumn"],["tent-river","autumn"],["table-set","autumn"]
 ];
 /* ЛОКАЦІЯ: [фото, заголовок, підпис] */
@@ -519,6 +522,8 @@ const LOC = [
   ["rocks","Скелі","прогулянки берегом каньйону"],
   ["hike-view","Стежки","вид на Дністер з пагорбів"],
   ["shore","Берег","прозора вода і мушлі під ногами"],
+  ["swing","Сосни","гойдалка на галявині"],
+  ["tent-summer","Тінь","тент під соснами біля води"],
   ["tent-night","Вечори","тент, вогнище і хмари над пагорбами"],
   ["table-view","Вид зі столу","скелі каньйону і вода"],
   ["table-set","Деталі","сервірування для ваших свят"]
