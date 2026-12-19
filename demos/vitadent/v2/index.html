@@ -156,12 +156,13 @@ html.pg body{background:var(--mint-xl)}
 .cl li:last-child{border-bottom:0}.cl span{color:var(--muted)}.cl b{font-weight:700;color:var(--dark);text-align:right}
 .map{border-radius:24px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:#dfecea}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.6)}
-.sndb{position:fixed;z-index:60;top:22px;left:50%;transform:translateX(-50%);height:46px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:10px;color:#fff;background:rgba(16,48,47,.45);border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
-.sndb:hover{background:rgba(16,48,47,.75);border-color:#fff}
-.sndb .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
-.sndb .eq i{width:2px;height:3px;background:var(--mint);border-radius:1px}
-.sndb.on .eq i{animation:eq .9s ease-in-out infinite}.sndb.on .eq i:nth-child(2){animation-delay:.2s}.sndb.on .eq i:nth-child(3){animation-delay:.45s}
-@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.snd{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;transition:.3s;position:relative}
+.snd:hover{background:#fff;color:var(--dark);border-color:#fff}
+.snd svg{width:19px;height:19px}
+.snd.on{border-color:var(--mint);color:var(--mint)}
+.snd.on:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--mint);opacity:0;animation:sring 2.4s ease-out infinite}
+@keyframes sring{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.25);opacity:0}}
+.hero-bar .rt{display:flex;align-items:center;gap:16px}
 .call{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--mint);color:var(--dark);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(16,48,47,.6);transition:transform .3s}
 .call:hover{transform:scale(1.08)}.call svg{width:26px;height:26px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -171,6 +172,9 @@ html.pg body{background:var(--mint-xl)}
   .top{padding:18px 20px}
   .top nav{gap:18px;font-size:13px}
   .top .btn{display:none}
+  .top nav{gap:12px}
+  .top .snd{width:auto;height:auto;border:0;padding:4px}
+  .top .snd.on:after{display:none}
   .tcall{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--dark)}
   .tcall svg{width:18px;height:18px}
   body:has(#home.on) .call{display:none}
@@ -198,8 +202,6 @@ html.pg body{background:var(--mint-xl)}
   .pgrid,.cgrid{grid-template-columns:1fr;padding-top:36px}
 }
 @media(max-width:600px){
-  .sndb{height:40px;padding:0 12px;top:18px}
-  html:not(.pg) .sndb{top:auto;bottom:20px;left:20px;transform:none}
   .w{width:calc(100% - 32px)}
   .top .btn{display:none}
   .hero{height:300px}.hero .w{padding-bottom:30px}
@@ -254,7 +256,7 @@ body{font-weight:400;letter-spacing:.005em}
 <section class="view" id="home">
   <header class="top">
     <a class="logo" href="#/"><i><svg><use href="#tooth"/></svg></i><span>vita<b>dent</b></span></a>
-    <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a><a class="tcall" href="tel:+380979684893" aria-label="Подзвонити"><svg class="i"><use href="#phone"/></svg></a></nav>
+    <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><button class="snd" aria-label="Увімкнути музику"><svg><use href="#mute"/></svg></button><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a><a class="tcall" href="tel:+380979684893" aria-label="Подзвонити"><svg class="i"><use href="#phone"/></svg></a></nav>
   </header>
   <div id="pbg"></div>
   <div class="panels" id="panels"></div>
@@ -265,7 +267,6 @@ body{font-weight:400;letter-spacing:.005em}
 
 <div id="lb"><img alt=""></div>
 <audio id="mus" src="music.mp3" loop preload="none"></audio>
-<button class="sndb" id="sndb" aria-label="Увімкнути музику"><svg class="i"><use href="#mute"/></svg><span class="eq"><i></i><i></i><i></i></span></button>
 <a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
 
 <script>
@@ -371,7 +372,7 @@ document.querySelectorAll(".pn").forEach((el, i) => {
 /* --- сторінки --- */
 function hero(n, t, s, img) {
   return `<div class="hero"><img src="${img}" alt=""><div class="hero-bar w"><a class="circ" href="#/" aria-label="Усі розділи">${svg("back")}</a>
-  <a class="logo" href="#/" style="color:#fff"><span>vita<b>dent</b></span></a></div>
+  <div class="rt"><button class="snd" aria-label="Увімкнути музику"><svg><use href="#mute"/></svg></button><a class="logo" href="#/" style="color:#fff"><span>vita<b>dent</b></span></a></div></div>
   <div class="w"><div class="n">${n}</div><h1>${t}</h1><p>${s}</p></div></div>`;
 }
 const sideCTA = `<div class="cta"><b>Маєте питання?</b><p>Зателефонуйте — підкажемо, з чого почати, і запишемо на зручний час.</p>${telBtn("btn-m", "Зателефонувати")}${igBtn("btn-w")}</div>`;
@@ -441,6 +442,7 @@ function route() {
     if (i >= 0) initBA(DIRS[i].cases || []);
     page.querySelectorAll(".lbx").forEach(a => a.onclick = e => { e.preventDefault(); $("#lb img").src = a.href; $("#lb").classList.add("on"); });
     page.querySelectorAll(".rv").forEach(el => io.observe(el));
+    if (typeof syncSnd === "function") syncSnd();
   }
   scrollTo(0, 0);
 }
@@ -448,18 +450,18 @@ $("#lb").onclick = () => $("#lb").classList.remove("on");
 addEventListener("hashchange", route); route();
 addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "#/"; });
 /* --- музика: вмикається кнопкою, грає між розділами --- */
-const mus = $("#mus"), sndb = $("#sndb"); mus.volume = 0;
+const mus = $("#mus"); mus.volume = 0;
 let musOn = false, fadeT;
 function fade(to, done) { clearInterval(fadeT); fadeT = setInterval(() => { const v = mus.volume + (to > mus.volume ? .03 : -.04); mus.volume = Math.max(0, Math.min(.45, v)); if (Math.abs(mus.volume - to) < .04) { mus.volume = to; clearInterval(fadeT); done && done(); } }, 60); }
 function setMus(on) {
-  musOn = on; sndb.classList.toggle("on", on); sndb.querySelector("use").setAttribute("href", on ? "#snd" : "#mute");
-  sndb.setAttribute("aria-label", on ? "Вимкнути музику" : "Увімкнути музику");
+  musOn = on; syncSnd();
   try { sessionStorage.setItem("vd-mus", on ? "1" : "0"); } catch (e) {}
   if (on) { mus.play().then(() => fade(.45)).catch(() => setMus(false)); } else fade(0, () => mus.pause());
 }
-sndb.onclick = () => setMus(!musOn);
+function syncSnd() { document.querySelectorAll(".snd").forEach(b => { b.classList.toggle("on", musOn); b.querySelector("use").setAttribute("href", musOn ? "#snd" : "#mute"); b.setAttribute("aria-label", musOn ? "Вимкнути музику" : "Увімкнути музику"); }); }
+document.addEventListener("click", e => { if (e.target.closest(".snd")) setMus(!musOn); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && musOn) mus.pause(); else if (!document.hidden && musOn) mus.play().catch(() => {}); });
-try { if (sessionStorage.getItem("vd-mus") === "1") addEventListener("pointerdown", function f(e) { if (!sndb.contains(e.target)) setMus(true); }, { once: true }); } catch (e) {}
+try { if (sessionStorage.getItem("vd-mus") === "1") addEventListener("pointerdown", function f(e) { if (!e.target.closest(".snd")) setMus(true); }, { once: true }); } catch (e) {}
 
 /* --- заставка: раз за сесію --- */
 const intro = $("#intro"), reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
