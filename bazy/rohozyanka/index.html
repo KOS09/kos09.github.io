@@ -237,7 +237,7 @@ section{padding:120px 0;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:transform 1s var(--ease),filter .6s}
 .gal a:hover img{transform:scale(1.07);filter:none}
 .gal a:nth-child(1){grid-row:span 2;grid-column:span 2}.gal a:nth-child(4){grid-row:span 2}.gal a:nth-child(7){grid-column:span 2}
-.gal.few a{grid-row:span 2!important;grid-column:auto!important}
+.gal.even{grid-auto-rows:auto}.gal.even a{grid-row:auto!important;grid-column:auto!important;aspect-ratio:3/4}
 .lb{position:fixed;inset:0;z-index:95;background:rgba(5,6,8,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;cursor:zoom-out}
 .lb.on{opacity:1;visibility:visible}.lb img{max-width:92vw;max-height:88svh}
 
@@ -358,7 +358,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
     </div>
   </div>
   <div class="hcards" aria-hidden="true">
-    <figure class="c1"><img src="img/tent-river.jpg" alt="" style="object-position:50% 70%"></figure>
+    <figure class="c1"><img src="img/sup-shore.jpg" alt=""></figure>
     <figure class="c2"><img src="img/table-view.jpg" alt=""></figure>
     <figure class="c3"><img src="img/table-set.jpg" alt=""></figure>
   </div>
@@ -379,7 +379,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 <section class="about" id="about" style="padding-top:60px"><div class="wrap">
   <div class="stack">
     <div class="ph a rv"><img src="img/tent-night.jpg" alt="Тент над Дністром увечері" loading="lazy"></div>
-    <div class="ph b rv d2"><img src="img/tent-river.jpg" alt="Стіл під тентом з видом на Дністер" loading="lazy"></div>
+    <div class="ph b rv d2"><img src="img/pier.jpg" alt="Стіл під тентом з видом на Дністер" loading="lazy"></div>
   </div>
   <div>
     <div class="kick rv">Про кемпінг</div>
@@ -406,7 +406,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section class="fx rev" id="sup" style="padding-top:0"><div class="wrap">
-  <div class="col one rv"><div><img src="img/tent-river.jpg" alt="Дністер" loading="lazy" style="object-position:70% 60%"></div></div>
+  <div class="col rv"><div><img src="img/sup-shore.jpg" alt="SUP-дошки на березі Дністра" loading="lazy"></div><div><img src="img/sup-rainbow.jpg" alt="SUP-прогулянка і веселка над каньйоном" loading="lazy" style="object-position:50% 85%"></div><div><img src="img/sup-group.jpg" alt="Компанія на SUP-дошках" loading="lazy"></div></div>
   <div>
     <div class="kick rv">Активності</div>
     <h2 class="rv">Каньйон<br><em>з води</em></h2>
@@ -486,15 +486,15 @@ const ITEMS = [
     li:["Місце біля води","Можна з дітьми","Заїзд на авто поруч"] },
   { cat:"stay", t:"Місце для авто чи кемпера", ic:"car", d:"Заїжджайте на авто або кемпері й відпочивайте поруч з річкою.", img:"", price:"уточнюйте", unit:"за ніч",
     li:["Під'їзд до галявини","Місце для авто біля намету"] },
-  { cat:"stay", t:"Відпочинок для компанії", ic:"fire", d:"Кілька наметів поруч, спільний стіл і вечір біля вогню — для друзів і сімей.", img:"", price:"уточнюйте", unit:"",
+  { cat:"stay", t:"Відпочинок для компанії", ic:"fire", d:"Кілька наметів поруч, спільний стіл і вечір біля вогню — для друзів і сімей.", img:"img/hike-view.jpg", price:"уточнюйте", unit:"",
     li:["Місце для кількох наметів","Можна замовити їжу","Підходить для великих компаній"] },
   { cat:"food", t:"Сніданки та вечері", ic:"sun", d:"Catering PAD art food готує і привозить страви прямо до вашого намету.", img:"", price:"за меню", unit:"",
     li:["Сніданки","Вечері","Замовлення наперед"], link:["@catering_pad_art_food","https://instagram.com/catering_pad_art_food"] },
   { cat:"food", t:"Пікнік-сервіровка", d:"Красиво накритий стіл з видом на Дністер — для пари, сім'ї чи друзів.", img:"img/table-set.jpg", price:"уточнюйте", unit:"",
     li:["Сервірування","Посуд і текстиль","Страви від кейтерингу"] },
-  { cat:"fun", t:"SUP-прогулянки", ic:"sup", d:"Прогулянка на сапі каньйоном Дністра — від нашого партнера.", img:"", price:"уточнюйте", unit:"",
+  { cat:"fun", t:"SUP-прогулянки", ic:"sup", d:"Прогулянка на сапі каньйоном Дністра — від нашого партнера.", img:"img/sup-group.jpg", price:"уточнюйте", unit:"",
     li:["Оренда SUP","Прогулянки каньйоном"], link:["@rogizna_sup_travel","https://instagram.com/rogizna_sup_travel"] },
-  { cat:"fun", t:"Купання і відпочинок біля води", ic:"wave", d:"Чиста вода, пологий берег і тінь дерев — відпочинок без поспіху.", img:"", price:"включено", unit:"",
+  { cat:"fun", t:"Купання і відпочинок біля води", ic:"wave", d:"Чиста вода, пологий берег і тінь дерев — відпочинок без поспіху.", img:"img/shore.jpg", price:"включено", unit:"",
     li:["Берег поруч з наметами","Тінь дерев"] },
   { cat:"event", t:"Вечеря під тентом", d:"Великий тент з гірляндами, довгий стіл і захід сонця над річкою.", img:"img/table-view.jpg", price:"уточнюйте", unit:"",
     li:["Святкові вечері","Дні народження","Сервірування і страви"] },
@@ -502,13 +502,18 @@ const ITEMS = [
     li:["Корпоративи","Тематичні вечори","Оренда території"] }
 ];
 /* ГАЛЕРЕЯ: s — сезон (spring/summer/autumn/winter) */
-const SEASONS = { autumn:"Осінь", winter:"Зима", spring:"Весна", summer:"Літо" };
+const SEASONS = { summer:"Літо", autumn:"Осінь", winter:"Зима", spring:"Весна" };
 const GAL = [
-  ["tent-night","autumn"],["table-view","autumn"],["tent-river","autumn"],["table-set","autumn"]
+  ["sup-rainbow","summer"],["rocks","summer"],["pier","summer"],["sup-shore","summer"],["shore","summer"],["sup-group","summer"],
+  ["tent-night","autumn"],["hike-view","autumn"],["table-view","autumn"],["tent-river","autumn"],["table-set","autumn"]
 ];
 /* ЛОКАЦІЯ: [фото, заголовок, підпис] */
 const LOC = [
   ["tent-river","Над каньйоном","галявина з видом на Дністер"],
+  ["pier","Причал","тиша і вода до самого горизонту"],
+  ["rocks","Скелі","прогулянки берегом каньйону"],
+  ["hike-view","Стежки","вид на Дністер з пагорбів"],
+  ["shore","Берег","прозора вода і мушлі під ногами"],
   ["tent-night","Вечори","тент, вогнище і хмари над пагорбами"],
   ["table-view","Вид зі столу","скелі каньйону і вода"],
   ["table-set","Деталі","сервірування для ваших свят"]
@@ -564,13 +569,13 @@ function endDrag() { if (!dx) return; dx = null; strip.style.cursor = ""; const 
 addEventListener("pointerup", endDrag);
 function showSeason(k) {
   $$("#stabs button").forEach(b => b.classList.toggle("on", b.dataset.s === k));
-  const list = GAL.filter(g => g[1] === k); $("#gal").classList.toggle("few", list.length > 0 && list.length <= 4);
+  const list = GAL.filter(g => g[1] === k); const n = list.length, cols = n <= 4 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4; $("#gal").classList.toggle("even", n > 0); $("#gal").style.gridTemplateColumns = n && innerWidth > 640 ? `repeat(${cols},1fr)` : "";
   $("#gal").innerHTML = list.length ? list.map(g => `<a href="img/${g[0]}.jpg" class="gp"><img src="img/${g[0]}.jpg" alt="Кемпінг Долина Рогозянка — ${SEASONS[k]}" loading="lazy"></a>`).join("")
     : `<div class="soon"><div><b>${SEASONS[k]} на Дністрі</b>фото сезону скоро з'являться</div></div>`;
   $$("#gal a").forEach(a => a.onclick = e => { e.preventDefault(); $("#lbImg").src = a.getAttribute("href"); $("#lb").classList.add("on"); });
 }
 $("#stabs").innerHTML = Object.entries(SEASONS).map(([k, v]) => `<button data-s="${k}">${v}</button>`).join("");
-$$("#stabs button").forEach(b => b.onclick = () => showSeason(b.dataset.s)); showSeason("autumn");
+$$("#stabs button").forEach(b => b.onclick = () => showSeason(b.dataset.s)); showSeason("summer");
 $$("[data-pick]").forEach(a => a.addEventListener("click", () => { $("#fS").value = a.dataset.pick; }));
 $("#lb").onclick = () => $("#lb").classList.remove("on");
 
