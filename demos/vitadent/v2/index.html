@@ -57,6 +57,7 @@ svg.i{width:20px;height:20px;flex:none}
 .top nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:14px}
 .top nav a:not(.btn){opacity:.85;transition:opacity .2s}.top nav a:not(.btn):hover{opacity:1}
 .top .btn{height:46px;padding:0 22px}
+.tcall{display:none}
 .panels{display:flex;height:100svh;min-height:620px}
 .pn{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;border-right:1px solid rgba(255,255,255,.08);transition:flex .8s var(--ease);isolation:isolate}
 .pn:last-child{border-right:0}
@@ -74,10 +75,6 @@ svg.i{width:20px;height:20px;flex:none}
 }
 .pn{opacity:0;transform:translateY(30px)}
 .loaded .pn{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease),flex .8s var(--ease)}
-.hub-foot{display:none}
-.hub-intro{position:absolute;left:30px;top:110px;z-index:4;max-width:min(300px,15vw + 90px);pointer-events:none}
-.hub-intro small{font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
-.hub-intro div{font:600 15px/1.6 var(--sans);color:rgba(255,255,255,.75);margin-top:10px}
 
 /* ===== PAGES ===== */
 .hero{position:relative;height:clamp(300px,44vh,460px);overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate;background:var(--dark)}
@@ -161,19 +158,32 @@ svg.i{width:20px;height:20px;flex:none}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:1024px){
-  .top{position:sticky;top:0;background:var(--dark);padding:16px 20px}
-  .top nav a:not(.btn){display:none}
-  .hub-intro{position:static;padding:26px 20px 18px}
-  .panels{flex-direction:column;height:auto;min-height:0;gap:10px;padding:0 14px}
-  .pn{flex:none;height:clamp(140px,22svh,190px);border:0;border-radius:20px}
-  .pn img{filter:blur(6px) saturate(.6) brightness(.55)}
-  .pn .t{padding:0 22px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
-  .pn h2{margin:6px 0 4px}
-  .pn .go{opacity:1;transform:none;margin:0;width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--dark);justify-content:center;flex:none;font-size:0}
-  .pn .bar{display:none}
-  .hub-foot{display:grid;gap:10px;padding:10px 14px 110px}
-  .hub-foot a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:20px;background:var(--dark2);font-weight:700}
-  .hub-foot a span{color:rgba(255,255,255,.6);font-weight:500;font-size:14px}
+  .top{padding:18px 20px}
+  .top nav{gap:18px;font-size:13px}
+  .top .btn{display:none}
+  .tcall{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--dark)}
+  .tcall svg{width:18px;height:18px}
+  body:has(#home.on) .call{display:none}
+  .panels{flex-direction:column;height:100svh;min-height:560px}
+  .pn{flex:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center;transform:translateX(-30px)}
+  .pn:first-child{flex:1.35;align-items:flex-end}
+  .pn:first-child .t{padding-bottom:20px}
+  .pn:last-child{border-bottom:0}
+  .loaded .pn{transform:none}
+  .pn img{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(10px) saturate(.5) brightness(.5)}
+  .pn:after{background:linear-gradient(90deg,rgba(10,32,31,.92),rgba(16,48,47,.45) 70%,rgba(16,48,47,.3))}
+  .pn .t{padding:0 22px;display:flex;align-items:center;gap:16px}
+  .pn .t>div{flex:1}
+  .pn .n{font-size:11px}
+  .pn h2{font-size:clamp(20px,5.6vw,26px);margin:0;flex:1}
+  .pn p{display:none}
+  .pn .go{opacity:.9;transform:none;margin:0;font-size:0;gap:0;color:var(--mint)}
+  .pn .go svg{width:22px;height:22px}
+  .pn .bar{left:0;right:auto;top:0;bottom:0;width:3px;height:auto;transform:scaleY(0);transform-origin:top}
+  .pn:active img{filter:blur(2px) saturate(.9) brightness(.7)}
+  .pn:active .bar{transform:scaleY(1)}
+  .pn:active h2{transform:translateX(4px)}
+  .pn h2{transition:transform .3s var(--ease)}
   .body{grid-template-columns:1fr;gap:34px;padding:40px 0 20px}
   .side{position:static}
   .team{grid-template-columns:1fr 1fr}
@@ -212,14 +222,9 @@ svg.i{width:20px;height:20px;flex:none}
 <section class="view" id="home">
   <header class="top">
     <a class="logo" href="#/"><i><svg><use href="#tooth"/></svg></i><span>vita<b>dent</b></span></a>
-    <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a></nav>
+    <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a><a class="tcall" href="tel:+380979684893" aria-label="Подзвонити"><svg class="i"><use href="#phone"/></svg></a></nav>
   </header>
-  <div class="hub-intro"><small>Чортків · вул. Ринок, 23</small><div>Клініка стоматології. Оберіть розділ, щоб дізнатися більше.</div></div>
   <div class="panels" id="panels"></div>
-  <div class="hub-foot">
-    <a href="#/tsiny">Ціни <span>прайс клініки →</span></a>
-    <a href="#/kontakty">Контакти <span>адреса · телефон →</span></a>
-  </div>
 </section>
 
 <!-- ===== СТОРІНКА РОЗДІЛУ (заповнюється скриптом) ===== -->
