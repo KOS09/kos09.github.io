@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VitaDent — стоматологія у Чорткові</title>
+<meta name="description" content="VitaDent — клініка стоматології у Чорткові, вул. Ринок, 23. Лікування під мікроскопом, хірургія та імплантація, ортопедія, ортодонтія. Ціни та запис: 097 968 48 93.">
+<meta name="theme-color" content="#10302F">
+<meta property="og:title" content="VitaDent — стоматологія у Чорткові">
+<meta property="og:image" content="../img/dr-vitaliy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#10302F;--dark2:#173F3F;--mint:#7FD1CC;--mint-d:#3FA9A2;--mint-l:#D7EFEE;--mint-xl:#F1F8F7;--ink:#142424;--muted:#647878;--line:#DCE8E7;
+  --ease:cubic-bezier(.2,.7,.2,1);--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.7 var(--sans);color:var(--ink);background:var(--mint-xl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:20px;height:20px;flex:none}
+.view{display:none}.view.on{display:block;animation:vin .7s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}}
+.logo{font:800 21px var(--sans);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--dark);font-style:normal}
+.logo i svg{width:18px;height:18px}
+.logo b{color:var(--mint);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;font:700 14px var(--sans);letter-spacing:.04em;border-radius:999px;transition:.3s var(--ease);white-space:nowrap}
+.btn-d{background:var(--dark);color:#fff}.btn-d:hover{background:var(--mint-d)}
+.btn-m{background:var(--mint);color:var(--dark)}.btn-m:hover{background:#fff}
+.btn-o{border:1.5px solid var(--line);background:#fff;color:var(--dark)}.btn-o:hover{border-color:var(--dark)}
+.btn-w{border:1.5px solid rgba(255,255,255,.35);color:#fff}.btn-w:hover{background:#fff;color:var(--dark)}
+
+/* ===== HUB ===== */
+#home{background:var(--dark);min-height:100svh;color:#fff}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 36px;pointer-events:none}
+.top>*{pointer-events:auto}
+.top nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:14px}
+.top nav a:not(.btn){opacity:.85;transition:opacity .2s}.top nav a:not(.btn):hover{opacity:1}
+.top .btn{height:46px;padding:0 22px}
+.panels{display:flex;height:100svh;min-height:620px}
+.pn{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;border-right:1px solid rgba(255,255,255,.08);transition:flex .8s var(--ease);isolation:isolate}
+.pn:last-child{border-right:0}
+.pn img{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;z-index:-2;filter:blur(16px) saturate(.5) brightness(.5);transform:scale(1.05);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.pn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,48,47,.55),rgba(16,48,47,.15) 40%,rgba(10,32,31,.92));transition:opacity .6s}
+.pn .t{padding:0 30px 44px;width:100%}
+.pn .n{font:700 12px var(--sans);letter-spacing:.2em;color:var(--mint)}
+.pn h2{font:700 clamp(22px,1.9vw,32px)/1.1 var(--sans);letter-spacing:-.02em;margin:12px 0 8px}
+.pn p{font-size:13px;color:rgba(255,255,255,.72);line-height:1.5}
+.pn .go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.pn .bar{position:absolute;left:30px;right:30px;bottom:26px;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+@media(hover:hover) and (min-width:1025px){
+  .pn:hover{flex:1.9}.pn:hover img{filter:blur(0) saturate(.95) brightness(.72);transform:scale(1)}
+  .pn:hover .go{opacity:1;transform:none}.pn:hover .bar{transform:scaleX(1)}
+}
+.pn{opacity:0;transform:translateY(30px)}
+.loaded .pn{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease),flex .8s var(--ease)}
+.hub-foot{display:none}
+.hub-intro{position:absolute;left:30px;top:110px;z-index:4;max-width:min(300px,15vw + 90px);pointer-events:none}
+.hub-intro small{font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
+.hub-intro div{font:600 15px/1.6 var(--sans);color:rgba(255,255,255,.75);margin-top:10px}
+
+/* ===== PAGES ===== */
+.hero{position:relative;height:clamp(300px,44vh,460px);overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate;background:var(--dark)}
+.hero img{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;z-index:-2;filter:blur(14px) saturate(.6) brightness(.5);animation:hz 14s ease-in-out infinite alternate}
+@keyframes hz{to{transform:scale(1.08)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,48,47,.5),rgba(16,48,47,.88))}
+.hero .w{padding-bottom:44px}
+.hero .n{font:700 12px var(--sans);letter-spacing:.22em;color:var(--mint)}
+.hero h1{font:800 clamp(36px,5vw,68px)/1 var(--sans);letter-spacing:-.03em;margin:12px 0 10px}
+.hero p{color:rgba(255,255,255,.78);font-weight:500}
+.hero-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 0;z-index:2}
+.circ{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;transition:.3s}
+.circ:hover{background:#fff;color:var(--dark);border-color:#fff}
+.w{width:min(1180px,100% - 48px);margin:0 auto}
+.body{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;padding:64px 0 40px;align-items:start}
+.body h2{font:700 clamp(24px,2.6vw,36px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--dark)}
+.body .txt p{color:#3E5454;margin-top:18px;font-size:16.5px}
+.body .txt ul{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.body .txt li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.body .txt li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint-d);flex:none}
+.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.card h3{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin-bottom:12px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.pr:last-child{border-bottom:0}
+.pr span{color:#2C4242}.pr b{font-weight:700;color:var(--dark);white-space:nowrap;text-align:right}
+.card .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+.cta{background:var(--dark);color:#fff;border-radius:24px;padding:30px}
+.cta b{display:block;font-size:20px;font-weight:700;line-height:1.3}
+.cta p{color:rgba(255,255,255,.7);font-size:14px;margin:8px 0 20px}
+.cta .btn{width:100%}.cta .btn+.btn{margin-top:10px}
+.sub{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin:56px 0 18px}
+/* before/after */
+.ba{position:relative;aspect-ratio:2/1;border-radius:22px;overflow:hidden;background:#cfe0df;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .a{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .lb{position:absolute;top:14px;padding:6px 12px;border-radius:999px;background:rgba(16,48,47,.7);backdrop-filter:blur(6px);color:#fff;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.ba .lb.l{left:14px}.ba .lb.r{right:14px}
+.ba .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.ba .hd i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);display:grid;place-items:center;color:var(--dark)}
+.ba.hint .a{animation:hint 2.2s var(--ease) .4s}.ba.hint .hd{animation:hintH 2.2s var(--ease) .4s}
+@keyframes hint{30%{clip-path:inset(0 0 0 30%)}70%{clip-path:inset(0 0 0 68%)}}
+@keyframes hintH{30%{left:30%}70%{left:68%}}
+.ba-cap{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;font-size:14px;color:var(--muted)}
+.ba-cap b{color:var(--dark);font-weight:700}
+.ba-nav{display:flex;gap:8px}
+.ba-nav button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;transition:.25s}
+.ba-nav button:hover{border-color:var(--dark)}
+.ba-nav button:first-child svg{transform:rotate(180deg)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:30px 0 0;padding:34px 38px;border-radius:24px;background:#fff;border:1px solid var(--line);transition:.35s var(--ease)}
+.next:hover{border-color:var(--mint-d);transform:translateY(-3px)}
+.next small{font:700 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.next b{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:800;color:var(--dark);letter-spacing:-.02em}
+.next .circ{border-color:var(--line);color:var(--dark);flex:none}
+.next:hover .circ{background:var(--dark);color:#fff;border-color:var(--dark)}
+.pfoot{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 0 70px}
+.pfoot .btn{height:60px;width:100%}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.dc .ph{aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--mint-l),#BFE3E0);display:grid;place-items:center;font:800 54px var(--sans);color:var(--dark2)}
+.dc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.dc:hover .ph img{transform:scale(1.04)}
+.dc b{display:block;font-size:18px;font-weight:700;color:var(--dark);margin-top:16px}
+.dc span{color:var(--muted);font-size:14.5px}
+/* prices page */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:56px 0 30px}
+/* contacts */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding:56px 0 30px}
+.cl{list-style:none}
+.cl li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.cl li:last-child{border-bottom:0}.cl span{color:var(--muted)}.cl b{font-weight:700;color:var(--dark);text-align:right}
+.map{border-radius:24px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:#dfecea}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.6)}
+.call{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--mint);color:var(--dark);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(16,48,47,.6);transition:transform .3s}
+.call:hover{transform:scale(1.08)}.call svg{width:26px;height:26px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1024px){
+  .top{position:sticky;top:0;background:var(--dark);padding:16px 20px}
+  .top nav a:not(.btn){display:none}
+  .hub-intro{position:static;padding:26px 20px 18px}
+  .panels{flex-direction:column;height:auto;min-height:0;gap:10px;padding:0 14px}
+  .pn{flex:none;height:clamp(140px,22svh,190px);border:0;border-radius:20px}
+  .pn img{filter:blur(6px) saturate(.6) brightness(.55)}
+  .pn .t{padding:0 22px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+  .pn h2{margin:6px 0 4px}
+  .pn .go{opacity:1;transform:none;margin:0;width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--dark);justify-content:center;flex:none;font-size:0}
+  .pn .bar{display:none}
+  .hub-foot{display:grid;gap:10px;padding:10px 14px 110px}
+  .hub-foot a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-radius:20px;background:var(--dark2);font-weight:700}
+  .hub-foot a span{color:rgba(255,255,255,.6);font-weight:500;font-size:14px}
+  .body{grid-template-columns:1fr;gap:34px;padding:40px 0 20px}
+  .side{position:static}
+  .team{grid-template-columns:1fr 1fr}
+  .pgrid,.cgrid{grid-template-columns:1fr;padding-top:36px}
+}
+@media(max-width:600px){
+  .w{width:calc(100% - 32px)}
+  .top .btn{display:none}
+  .hero{height:300px}.hero .w{padding-bottom:30px}
+  .body .txt ul{grid-template-columns:1fr}
+  .card,.cta{padding:24px;border-radius:20px}
+  .ba{aspect-ratio:4/3;border-radius:18px}
+  .next{padding:24px}
+  .pfoot{grid-template-columns:1fr}
+  .team{gap:14px}.dc b{font-size:16px}
+  .call{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.pn{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="tooth" viewBox="0 0 24 24"><path d="M7 3c-3 0-4.5 2.5-4 6 .4 2.6 1.6 4 2 6.5.4 2.6.8 5.5 2.3 5.5s1.6-3.2 2.2-5c.4-1.2 1.1-1.5 2.5-1.5s2.1.3 2.5 1.5c.6 1.8.7 5 2.2 5s1.9-2.9 2.3-5.5c.4-2.5 1.6-3.9 2-6.5.5-3.5-1-6-4-6-2 0-3 1-5 1S9 3 7 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- ===== ГОЛОВНА: розділи ===== -->
+<section class="view" id="home">
+  <header class="top">
+    <a class="logo" href="#/"><i><svg><use href="#tooth"/></svg></i><span>vita<b>dent</b></span></a>
+    <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a></nav>
+  </header>
+  <div class="hub-intro"><small>Чортків · вул. Ринок, 23</small><div>Клініка стоматології. Оберіть розділ, щоб дізнатися більше.</div></div>
+  <div class="panels" id="panels"></div>
+  <div class="hub-foot">
+    <a href="#/tsiny">Ціни <span>прайс клініки →</span></a>
+    <a href="#/kontakty">Контакти <span>адреса · телефон →</span></a>
+  </div>
+</section>
+
+<!-- ===== СТОРІНКА РОЗДІЛУ (заповнюється скриптом) ===== -->
+<section class="view" id="page"></section>
+
+<a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
+
+<script>
+/* ================== НАЛАШТУВАННЯ ================== */
+const PHONE = "+380979684893", PHONE_TXT = "+38 (097) 968-48-93", IG = "vitadentchortkiv", ADDR = "м. Чортків, вул. Ринок, 23";
+const IMG = "../img/";
+
+/* ЦІНИ: [категорія, послуга, ціна]. Можна підключити Google Таблицю (CSV) — див. PRICE_CSV */
+const PRICE_CSV = "";
+let PRICES = [
+  ["Діагностика, консультація", "Первинний огляд / консультація", "0–500 грн"],
+  ["Діагностика, консультація", "Ортопантомограма (панорамний знімок)", "400 грн"],
+  ["Діагностика, консультація", "КТ однієї щелепи / обох щелеп", "800 грн"],
+  ["Гігієна, терапія та ендодонтія", "Професійна гігієна порожнини рота", "2 200 грн"],
+  ["Гігієна, терапія та ендодонтія", "Лікування карієсу", "2 400–2 600 грн"],
+  ["Гігієна, терапія та ендодонтія", "Художня реставрація зуба", "2 800–3 000 грн"],
+  ["Гігієна, терапія та ендодонтія", "Лікування / перелікування каналів", "від 4 800 грн"],
+  ["Гігієна, терапія та ендодонтія", "Первинна ендодонтія під мікроскопом (1 / 2 / 3 корені)", "від 4 200 грн"],
+  ["Хірургія та імплантація", "Видалення зуба (просте — складне)", "2 500–6 500 грн"],
+  ["Хірургія та імплантація", "Пластика ясен або вуздечки", "від 1 500 грн"],
+  ["Хірургія та імплантація", "Встановлення імпланта Osstem", "19 200 грн"],
+  ["Хірургія та імплантація", "Кісткова пластика / синус-ліфтинг", "6 600–25 000 грн"],
+  ["Ортопедія", "Коронки / вініри (діоксид цирконію)", "від 11 000 грн"],
+  ["Ортопедія", "Тимчасова коронка", "1 200 грн"],
+  ["Ортопедія", "Коронка на імпланті", "12 000 грн"],
+  ["Ортопедія", "Складання плану лікування", "3 000 грн"],
+  ["Ортодонтія", "Ортодонтична консультація", "500 грн"],
+  ["Ортодонтія", "Фіксація пластини ортодонтичної", "від 7 000 грн"],
+  ["Ортодонтія", "Фіксація брекет-системи", "90 000 грн"],
+  ["Ортодонтія", "Ретенційна капа", "1 700 грн"]
+];
+
+/* РОБОТИ «до / після»: id → [назва, лікар, номер фото] */
+const CASES = {
+  5: ["Повна реабілітація усмішки", "Віталій Пилип"], 6: ["Повна реабілітація усмішки", "Віталій Пилип"],
+  4: ["Естетичне відновлення передніх зубів", "Віталій Пилип"], 2: ["Естетичне відновлення усмішки", "Віталій Пилип"],
+  1: ["Відновлення зубів, у тому числі на імпланті", "Віталій Пилип"],
+  3: ["Вирівнювання зубів і відновлення усмішки", "Тетяна Пилип"], 7: ["Вирівнювання зубів і відновлення усмішки", "Тетяна Пилип"], 8: ["Вирівнювання зубів і відновлення усмішки", "Тетяна Пилип"]
+};
+
+/* ЛІКАРІ: [ім'я, посада, фото] */
+const DOCTORS = [
+  ["Віталій Пилип", "стоматолог-хірург", IMG + "dr-vitaliy.jpg"],
+  ["Тетяна Пилип", "лікарка-стоматолог", ""]
+];
+
+/* РОЗДІЛИ */
+const DIRS = [
+  { id: "klinika", t: "Клініка", s: "підхід · простір · перший візит", img: IMG + "dr-vitaliy.jpg",
+    h: "Стоматологія, якій хочеться довіряти.",
+    p: ["VitaDent — клініка стоматології в самому центрі Чорткова. Ми лікуємо уважно й без поспіху: спершу діагностика і зрозумілий план, потім — лікування.",
+        "Перед початком роботи ви знаєте, що саме будемо робити, скільки візитів знадобиться і скільки це коштуватиме. Без сюрпризів у кінці."],
+    li: ["План і ціна до початку лікування", "Мікроскоп у щоденній роботі", "Панорамний знімок і КТ", "Центр міста, вул. Ринок, 23"],
+    prices: ["Діагностика, консультація"], cases: [] },
+  { id: "likuvannya", t: "Лікування", s: "терапія · ендодонтія · гігієна", img: IMG + "case4-after.jpg",
+    h: "Найцінніше — зберегти власний зуб.",
+    p: ["Лікуємо карієс, відновлюємо зруйновані зуби художніми реставраціями, проводимо професійну гігієну.",
+        "Канали лікуємо під мікроскопом — так видно всю анатомію зуба, і лікування стає точнішим, а зуб служить довше."],
+    li: ["Лікування карієсу", "Художня реставрація", "Канали під мікроскопом", "Професійна гігієна"],
+    prices: ["Гігієна, терапія та ендодонтія"], cases: [4, 2] },
+  { id: "khirurhiya", t: "Хірургія", s: "видалення · імплантація · кісткова пластика", img: IMG + "case1-after.jpg",
+    h: "Повертаємо зуби — і впевненість усміхатися.",
+    p: ["Видалення будь-якої складності, пластика ясен і вуздечки, встановлення імплантів Osstem.",
+        "Якщо кісткової тканини недостатньо — проводимо кісткову пластику або синус-ліфтинг, щоб імплант стояв надійно."],
+    li: ["Видалення зубів", "Імпланти Osstem", "Кісткова пластика", "Синус-ліфтинг"],
+    prices: ["Хірургія та імплантація"], cases: [1] },
+  { id: "ortopediya", t: "Ортопедія", s: "коронки · вініри · реабілітація", img: IMG + "case5-after.jpg",
+    h: "Естетика, яка виглядає природно.",
+    p: ["Коронки та вініри з діоксиду цирконію, коронки на імплантах, повна реабілітація усмішки.",
+        "Спершу складаємо план лікування, щоб результат був передбачуваним — і за формою, і за кольором, і за функцією."],
+    li: ["Коронки з цирконію", "Вініри", "Коронки на імплантах", "Повна реабілітація"],
+    prices: ["Ортопедія"], cases: [5, 6] },
+  { id: "ortodontiya", t: "Ортодонтія", s: "пластинки · брекети · капи", img: IMG + "case3-after.jpg",
+    h: "Рівні зуби — без поспіху і правильно.",
+    p: ["Вирівнюємо зуби дітям і дорослим: ортодонтичні пластинки, брекет-системи, ретенційні капи після лікування.",
+        "Починаємо з консультації ортодонта — оцінюємо прикус і пояснюємо, який шлях підходить саме вам."],
+    li: ["Консультація ортодонта", "Ортодонтичні пластинки", "Брекет-системи", "Ретенційні капи"],
+    prices: ["Ортодонтія"], cases: [3, 7, 8] },
+  { id: "komanda", t: "Команда", s: "лікарі VitaDent", img: IMG + "case2-after.jpg", team: true,
+    h: "Люди, які створюють VitaDent.",
+    p: ["Кожен лікар працює у своєму напрямку, але всіх об'єднує один підхід: зрозумілий план, акуратна робота і повага до пацієнта."] }
+];
+/* ================================================== */
+
+const $ = s => document.querySelector(s);
+const svg = id => `<svg class="i"><use href="#${id}"/></svg>`;
+const telBtn = (cls = "btn-d", t = "Записатися на консультацію") => `<a class="btn ${cls}" href="tel:${PHONE}">${svg("phone")}${t}</a>`;
+const igBtn = cls => `<a class="btn ${cls}" href="https://instagram.com/${IG}" target="_blank" rel="noopener">${svg("ig")}Написати в Instagram</a>`;
+const prRows = cats => PRICES.filter(r => cats.includes(r[0])).map(r => `<div class="pr"><span>${r[1]}</span><b>${r[2]}</b></div>`).join("");
+
+/* --- головна --- */
+$("#panels").innerHTML = DIRS.map((d, i) => `<a class="pn" href="#/${d.id}" style="transition-delay:${i * .08}s">
+  <img src="${d.img}" alt="" ${i > 2 ? 'loading="lazy"' : ""}><div class="t"><div><div class="n">0${i + 1}</div><h2>${d.t}</h2><p>${d.s}</p></div>
+  <span class="go">відкрити ${svg("arr")}</span></div><span class="bar"></span></a>`).join("");
+
+/* --- сторінки --- */
+function hero(n, t, s, img) {
+  return `<div class="hero"><img src="${img}" alt=""><div class="hero-bar w"><a class="circ" href="#/" aria-label="Усі розділи">${svg("back")}</a>
+  <a class="logo" href="#/" style="color:#fff"><span>vita<b>dent</b></span></a></div>
+  <div class="w"><div class="n">${n}</div><h1>${t}</h1><p>${s}</p></div></div>`;
+}
+const sideCTA = `<div class="cta"><b>Маєте питання?</b><p>Зателефонуйте — підкажемо, з чого почати, і запишемо на зручний час.</p>${telBtn("btn-m", "Зателефонувати")}${igBtn("btn-w")}</div>`;
+const footBtns = `<div class="pfoot">${telBtn()}<a class="btn btn-o" href="#/">Усі розділи</a></div>`;
+
+function pageDir(d, i) {
+  const nx = DIRS[(i + 1) % DIRS.length];
+  const cases = d.cases || [];
+  return hero("0" + (i + 1), d.t, d.s, d.img) + `<div class="w">
+  <div class="body"><div class="txt rv"><h2>${d.h}</h2>${d.p.map(x => `<p>${x}</p>`).join("")}
+    ${d.li ? `<ul>${d.li.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    ${cases.length ? `<div class="sub">Результат · до / після</div>
+      <div class="ba hint" id="ba"><img id="baB" alt="До лікування"><div class="a"><img id="baA" alt="Після лікування"></div><span class="lb l">до</span><span class="lb r">після</span><div class="hd"><i>${svg("lr")}</i></div></div>
+      <div class="ba-cap"><div><b id="baT"></b><br><span id="baD"></span></div>${cases.length > 1 ? `<div class="ba-nav"><button id="baP" aria-label="Попередня робота">${svg("arr")}</button><button id="baN" aria-label="Наступна робота">${svg("arr")}</button></div>` : ""}</div>` : ""}
+    ${d.team ? `<div class="team">${DOCTORS.map(([n, r, img]) => `<div class="dc rv"><div class="ph">${img ? `<img src="${img}" alt="${n}" loading="lazy">` : n.split(" ").map(x => x[0]).join("")}</div><b>${n}</b><span>${r}</span></div>`).join("")}</div>` : ""}
+  </div>
+  <aside class="side rv">${d.prices ? `<div class="card"><h3>Ціни</h3>${prRows(d.prices)}<p class="note">Точну вартість лікар назве після огляду. <a href="#/tsiny" style="color:var(--mint-d);font-weight:700">Увесь прайс →</a></p></div>` : ""}${sideCTA}</aside></div>
+  <a class="next rv" href="#/${nx.id}"><div><small>Наступний розділ</small><b>${nx.t}</b></div><span class="circ">${svg("arr")}</span></a>
+  ${footBtns}</div>`;
+}
+function pagePrices() {
+  const cats = [...new Set(PRICES.map(r => r[0]))];
+  return hero("ПРАЙС", "Ціни", "актуальні ціни клініки", IMG + "case6-after.jpg") + `<div class="w"><div class="pgrid">
+  ${cats.map(c => `<div class="card rv"><h3>${c}</h3>${prRows([c])}</div>`).join("")}</div>
+  <p style="color:var(--muted);font-size:14px">Точну вартість лікар назве після огляду та складання плану лікування.</p>${footBtns}</div>`;
+}
+function pageContacts() {
+  return hero("КОНТАКТИ", "Контакти", ADDR, IMG + "dr-vitaliy.jpg") + `<div class="w"><div class="cgrid">
+  <div class="card rv"><h3>Як нас знайти</h3><ul class="cl"><li><span>Адреса</span><b>${ADDR}</b></li><li><span>Телефон</span><b><a href="tel:${PHONE}">${PHONE_TXT}</a></b></li><li><span>Instagram</span><b><a href="https://instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></b></li></ul>
+  <div style="display:grid;gap:10px;margin-top:22px">${telBtn("btn-d", "Зателефонувати")}${igBtn("btn-o")}</div></div>
+  <div class="map rv"><iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=${encodeURIComponent("Чортків, вул. Ринок, 23")}&output=embed"></iframe></div></div>${footBtns}</div>`;
+}
+
+/* --- до/після --- */
+function initBA(list) {
+  const ba = $("#ba"); if (!ba) return;
+  let k = 0, x = 50;
+  const set = v => { x = Math.max(0, Math.min(100, v)); ba.querySelector(".a").style.clipPath = `inset(0 0 0 ${x}%)`; ba.querySelector(".hd").style.left = x + "%"; };
+  const show = j => { k = (j + list.length) % list.length; const n = list[k], c = CASES[n] || ["", ""];
+    $("#baB").src = `${IMG}case${n}-before.jpg`; $("#baA").src = `${IMG}case${n}-after.jpg`;
+    $("#baT").textContent = c[0]; $("#baD").textContent = "Лікар " + c[1] + (list.length > 1 ? ` · ${k + 1} / ${list.length}` : ""); set(50); };
+  const pos = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let drag = false;
+  ba.addEventListener("pointerdown", e => { drag = true; ba.classList.remove("hint"); ba.setPointerCapture(e.pointerId); pos(e); });
+  ba.addEventListener("pointermove", e => { if (drag) pos(e); });
+  ["pointerup", "pointercancel"].forEach(v => ba.addEventListener(v, () => drag = false));
+  if ($("#baP")) { $("#baP").onclick = () => show(k - 1); $("#baN").onclick = () => show(k + 1); }
+  list.forEach(n => { new Image().src = `${IMG}case${n}-before.jpg`; new Image().src = `${IMG}case${n}-after.jpg`; });
+  show(0);
+}
+
+/* --- маршрути --- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+function route() {
+  const id = location.hash.replace(/^#\/?/, "");
+  const i = DIRS.findIndex(d => d.id === id);
+  const page = $("#page");
+  if (!id || (i < 0 && id !== "tsiny" && id !== "kontakty")) {
+    page.classList.remove("on"); $("#home").classList.add("on"); document.title = "VitaDent — стоматологія у Чорткові";
+  } else {
+    $("#home").classList.remove("on");
+    page.innerHTML = i >= 0 ? pageDir(DIRS[i], i) : id === "tsiny" ? pagePrices() : pageContacts();
+    page.classList.remove("on"); void page.offsetWidth; page.classList.add("on");
+    document.title = (i >= 0 ? DIRS[i].t : id === "tsiny" ? "Ціни" : "Контакти") + " — VitaDent, Чортків";
+    if (i >= 0) initBA(DIRS[i].cases || []);
+    page.querySelectorAll(".rv").forEach(el => io.observe(el));
+  }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "#/"; });
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add("loaded"), 60));
+
+/* --- прайс з Google Таблиці (за бажанням) --- */
+if (PRICE_CSV) fetch(PRICE_CSV + (PRICE_CSV.includes("?") ? "&" : "?") + "t=" + Date.now()).then(r => r.text()).then(t => {
+  const rows = t.trim().split(/\r?\n/).slice(1).map(l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"').trim())).filter(r => r[1] && r[2]);
+  if (rows.length) { PRICES = rows; if (location.hash.length > 2) route(); }
+}).catch(() => {});
+
+/* --- розмітка для Google / ШІ-пошуку --- */
+const ld = document.createElement("script"); ld.type = "application/ld+json";
+ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Dentist", name: "VitaDent", telephone: PHONE, url: location.href.split("#")[0],
+  sameAs: ["https://instagram.com/" + IG], address: { "@type": "PostalAddress", streetAddress: "вул. Ринок, 23", addressLocality: "Чортків", addressRegion: "Тернопільська область", addressCountry: "UA" },
+  makesOffer: PRICES.map(r => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r[1], category: r[0] }, description: r[2] })) });
+document.head.appendChild(ld);
+</script>
+</body>
+</html>
