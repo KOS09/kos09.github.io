@@ -173,7 +173,7 @@ html.pg body{background:var(--mint-xl)}
   .top nav{gap:18px;font-size:13px}
   .top .btn{display:none}
   .top nav{gap:12px}
-  .top .snd{width:auto;height:auto;border:0;padding:4px}
+  .top .snd{width:40px;height:40px;border:0;margin:0 -6px;touch-action:manipulation}
   .top .snd.on:after{display:none}
   .tcall{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--dark)}
   .tcall svg{width:18px;height:18px}
@@ -266,7 +266,7 @@ body{font-weight:400;letter-spacing:.005em}
 <section class="view" id="page"></section>
 
 <div id="lb"><img alt=""></div>
-<audio id="mus" src="music.mp3" loop preload="none"></audio>
+<audio id="mus" src="music.mp3" loop preload="none" playsinline></audio>
 <a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
 
 <script>
@@ -450,16 +450,20 @@ $("#lb").onclick = () => $("#lb").classList.remove("on");
 addEventListener("hashchange", route); route();
 addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "#/"; });
 /* --- музика: вмикається кнопкою, грає між розділами --- */
-const mus = $("#mus"); mus.volume = 0;
+const mus = $("#mus");
+/* на iPhone гучність через код не змінюється — там вмикаємо/вимикаємо без плавності */
+const canVol = (() => { try { const a = new Audio(); a.volume = .5; return Math.abs(a.volume - .5) < .01; } catch (e) { return false; } })();
+if (canVol) mus.volume = 0;
 let musOn = false, fadeT;
-function fade(to, done) { clearInterval(fadeT); fadeT = setInterval(() => { const v = mus.volume + (to > mus.volume ? .03 : -.04); mus.volume = Math.max(0, Math.min(.45, v)); if (Math.abs(mus.volume - to) < .04) { mus.volume = to; clearInterval(fadeT); done && done(); } }, 60); }
+function fade(to, done) { if (!canVol) { done && done(); return; } clearInterval(fadeT); fadeT = setInterval(() => { const v = mus.volume + (to > mus.volume ? .03 : -.04); mus.volume = Math.max(0, Math.min(.45, v)); if (Math.abs(mus.volume - to) < .04) { mus.volume = to; clearInterval(fadeT); done && done(); } }, 60); }
 function setMus(on) {
   musOn = on; syncSnd();
   try { sessionStorage.setItem("vd-mus", on ? "1" : "0"); } catch (e) {}
-  if (on) { mus.play().then(() => fade(.45)).catch(() => setMus(false)); } else fade(0, () => mus.pause());
+  if (on) { const pr = mus.play(); if (pr && pr.then) pr.then(() => fade(.45)).catch(() => { musOn = false; syncSnd(); }); else fade(.45); }
+  else fade(0, () => mus.pause());
 }
 function syncSnd() { document.querySelectorAll(".snd").forEach(b => { b.classList.toggle("on", musOn); b.querySelector("use").setAttribute("href", musOn ? "#snd" : "#mute"); b.setAttribute("aria-label", musOn ? "Вимкнути музику" : "Увімкнути музику"); }); }
-document.addEventListener("click", e => { if (e.target.closest(".snd")) setMus(!musOn); });
+document.addEventListener("click", e => { if (e.target.closest(".snd")) { e.preventDefault(); setMus(!musOn); } });
 document.addEventListener("visibilitychange", () => { if (document.hidden && musOn) mus.pause(); else if (!document.hidden && musOn) mus.play().catch(() => {}); });
 try { if (sessionStorage.getItem("vd-mus") === "1") addEventListener("pointerdown", function f(e) { if (!e.target.closest(".snd")) setMus(true); }, { once: true }); } catch (e) {}
 
