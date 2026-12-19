@@ -18,9 +18,12 @@
   --ease:cubic-bezier(.2,.7,.2,1);--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:400 16px/1.7 var(--sans);color:var(--ink);background:var(--mint-xl);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--dark)}
+html.pg{background:var(--mint-xl)}
+body{font:400 16px/1.7 var(--sans);color:var(--ink);background:var(--dark);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.i{width:20px;height:20px;flex:none}
+html.pg body{background:var(--mint-xl)}
 .view{display:none}.view.on{display:block;animation:vin .7s var(--ease) both}
 @keyframes vin{from{opacity:0;transform:translateY(18px)}}
 .logo{font:800 21px var(--sans);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
@@ -397,8 +400,9 @@ function route() {
   const page = $("#page");
   if (!id || (i < 0 && id !== "tsiny" && id !== "kontakty")) {
     page.classList.remove("on"); $("#home").classList.add("on"); document.title = "VitaDent — стоматологія у Чорткові";
+    document.documentElement.classList.remove("pg");
   } else {
-    $("#home").classList.remove("on");
+    $("#home").classList.remove("on"); document.documentElement.classList.add("pg");
     page.innerHTML = i >= 0 ? pageDir(DIRS[i], i) : id === "tsiny" ? pagePrices() : pageContacts();
     page.classList.remove("on"); void page.offsetWidth; page.classList.add("on");
     document.title = (i >= 0 ? DIRS[i].t : id === "tsiny" ? "Ціни" : "Контакти") + " — VitaDent, Чортків";
