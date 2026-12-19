@@ -122,7 +122,7 @@ section{padding:110px 0}
 .arrows button:hover{background:#fff;color:var(--dark)}
 .case{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:50px}
 .case .ph{aspect-ratio:3/2;background:linear-gradient(160deg,#245553,#1A4443);color:rgba(255,255,255,.55)}
-.case .tag{position:absolute;left:16px;top:16px;background:var(--dark);color:#fff;padding:8px 12px;font-size:12px;letter-spacing:.16em}
+.case .tag{z-index:2;position:absolute;left:16px;top:16px;background:var(--dark);color:#fff;padding:8px 12px;font-size:12px;letter-spacing:.16em}
 .case-t{margin-top:34px}
 .case-t h3{font-weight:500;font-size:30px}
 .case-t p{color:rgba(255,255,255,.7);margin-top:10px;max-width:900px}
@@ -272,6 +272,9 @@ h3,.card h3,.doc h3,.dc h3,.case-t h3,.ok h3{font-weight:700}
 .btn{position:relative;overflow:hidden}
 .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.dc:hover .ph img,.about .ph:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.hero h1,.hero p,.hero .btn,.hero .soc,.q .qn{opacity:1!important;transform:none!important}.hero-tooth,.hero-tooth use{animation:none;stroke-dashoffset:0}}
+
+.case .ph img{z-index:1}
+.cnum{font-size:14px;letter-spacing:.2em;color:var(--mint);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -378,8 +381,8 @@ h3,.card h3,.doc h3,.dc h3,.case-t h3,.ok h3{font-weight:700}
 
 <section class="cases on-dark" id="cases"><div class="wrap">
   <div class="ch"><div class="rv"><div class="kick">Кейси</div><h2>Історії наших пацієнтів</h2></div><div class="arrows rv"><button id="cPrev" aria-label="Назад">←</button><button id="cNext" aria-label="Далі">→</button></div></div>
-  <div class="case rv"><div class="ph"><span class="tag">ВИХІДНА СИТУАЦІЯ</span>фото «до»</div><div class="ph"><span class="tag">РЕЗУЛЬТАТ</span>фото «після»</div></div>
-  <div class="case-t rv"><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
+  <div class="case rv"><div class="ph"><img id="cB" src="img/case5-before.jpg" alt="До лікування"><span class="tag">ДО ЛІКУВАННЯ</span></div><div class="ph"><img id="cA" src="img/case5-after.jpg" alt="Після лікування"><span class="tag">РЕЗУЛЬТАТ</span></div></div>
+  <div class="case-t rv"><div class="cnum" id="cN"></div><h3 id="cT">Естетична реставрація</h3><p id="cD">Опис випадку: що було, що зробили і за скільки візитів.</p></div>
 </div></section>
 
 <section class="prices" id="prices"><div class="wrap">
@@ -435,9 +438,14 @@ h3,.card h3,.doc h3,.dc h3,.case-t h3,.ok h3{font-weight:700}
 
 <script>
 const CASES = [
-  ["Естетична реставрація", "Опис випадку: що було, що зробили і за скільки візитів."],
-  ["Вініри на верхні зуби", "Опис випадку: побажання пацієнта, матеріал, результат."],
-  ["Імплантація", "Опис випадку: відновлення втраченого зуба імплантом і коронкою."]
+  ["Повна реабілітація усмішки", "Лікар Віталій Пилип", 5],
+  ["Повна реабілітація усмішки", "Лікар Віталій Пилип", 6],
+  ["Естетичне відновлення передніх зубів", "Лікар Віталій Пилип", 4],
+  ["Естетичне відновлення усмішки", "Лікар Віталій Пилип", 2],
+  ["Відновлення зубів, у тому числі на імпланті", "Лікар Віталій Пилип", 1],
+  ["Вирівнювання зубів і відновлення усмішки", "Лікарка Тетяна Пилип", 3],
+  ["Вирівнювання зубів і відновлення усмішки", "Лікарка Тетяна Пилип", 7],
+  ["Вирівнювання зубів і відновлення усмішки", "Лікарка Тетяна Пилип", 8]
 ];
 const $ = s => document.querySelector(s);
 $("#y").textContent = new Date().getFullYear();
@@ -448,7 +456,11 @@ $("#menuX").onclick = () => $("#drawer").classList.remove("on");
 document.querySelectorAll("#drawer a").forEach(a => a.onclick = () => $("#drawer").classList.remove("on"));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
-let ci = 0; const showCase = d => { ci = (ci + d + CASES.length) % CASES.length; $("#cT").textContent = CASES[ci][0]; $("#cD").textContent = CASES[ci][1]; };
+let ci = 0; const showCase = d => { ci = (ci + d + CASES.length) % CASES.length; const [t, doc, n] = CASES[ci];
+  $("#cT").textContent = t; $("#cD").textContent = doc; $("#cB").src = `img/case${n}-before.jpg`; $("#cA").src = `img/case${n}-after.jpg`;
+  $("#cN").textContent = `${String(ci + 1).padStart(2, "0")} / ${String(CASES.length).padStart(2, "0")}`; };
+showCase(0);
+CASES.forEach(([, , n]) => { new Image().src = `img/case${n}-before.jpg`; new Image().src = `img/case${n}-after.jpg`; });
 $("#cPrev").onclick = () => showCase(-1); $("#cNext").onclick = () => showCase(1);
 
 
