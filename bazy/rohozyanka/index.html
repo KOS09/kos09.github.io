@@ -558,7 +558,7 @@ $("#mX").onclick = closeMod; $("#mod").onclick = e => { if (e.target.id === "mod
 addEventListener("keydown", e => { if (e.key === "Escape") { closeMod(); $("#lb").classList.remove("on"); } });
 
 /* gallery + lightbox */
-$("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"><span class="n">0${i + 1}</span><figcaption><b>${l[1]}</b><span>${l[2]}</span></figcaption></figure>`).join("");
+$("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"><span class="n">0${i + 1}</span></figure>`).join("");
 const strip = $("#strip"), step = () => strip.querySelector("figure").offsetWidth + 18;
 const fitArr = () => { const over = strip.scrollWidth > strip.clientWidth + 2; $(".sarr").style.visibility = over ? "" : "hidden"; strip.style.cursor = over ? "" : "default"; };
 addEventListener("resize", fitArr); addEventListener("load", fitArr); fitArr();
