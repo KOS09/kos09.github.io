@@ -58,6 +58,7 @@ svg.i{width:20px;height:20px;flex:none}
 .top nav a:not(.btn){opacity:.85;transition:opacity .2s}.top nav a:not(.btn):hover{opacity:1}
 .top .btn{height:46px;padding:0 22px}
 .tcall{display:none}
+#pbg{display:none}
 .panels{display:flex;height:100svh;min-height:620px}
 .pn{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;border-right:1px solid rgba(255,255,255,.08);transition:flex .8s var(--ease);isolation:isolate}
 .pn:last-child{border-right:0}
@@ -164,26 +165,24 @@ svg.i{width:20px;height:20px;flex:none}
   .tcall{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--dark)}
   .tcall svg{width:18px;height:18px}
   body:has(#home.on) .call{display:none}
-  .panels{flex-direction:column;height:100svh;min-height:560px}
-  .pn{flex:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center;transform:translateX(-30px)}
-  .pn:first-child{flex:1.35;align-items:flex-end}
-  .pn:first-child .t{padding-bottom:20px}
-  .pn:last-child{border-bottom:0}
+  #home{position:relative;overflow:hidden}
+  #pbg{display:block;position:absolute;inset:0;z-index:0}
+  #pbg img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(18px) saturate(.6) brightness(.5);opacity:0;transition:opacity .8s var(--ease)}
+  #pbg img.on{opacity:1}
+  #pbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,48,47,.55),rgba(16,48,47,.35) 40%,rgba(10,32,31,.75))}
+  .panels{position:relative;z-index:1;flex-direction:column;justify-content:center;height:100svh;min-height:600px;padding:96px 0 30px}
+  .pn{flex:none;border:0;align-items:center;transform:translateX(-24px);overflow:visible}
   .loaded .pn{transform:none}
-  .pn img{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(10px) saturate(.5) brightness(.5)}
-  .pn:after{background:linear-gradient(90deg,rgba(10,32,31,.92),rgba(16,48,47,.45) 70%,rgba(16,48,47,.3))}
-  .pn .t{padding:0 22px;display:flex;align-items:center;gap:16px}
-  .pn .t>div{flex:1}
-  .pn .n{font-size:11px}
-  .pn h2{font-size:clamp(20px,5.6vw,26px);margin:0;flex:1}
-  .pn p{display:none}
-  .pn .go{opacity:.9;transform:none;margin:0;font-size:0;gap:0;color:var(--mint)}
-  .pn .go svg{width:22px;height:22px}
-  .pn .bar{left:0;right:auto;top:0;bottom:0;width:3px;height:auto;transform:scaleY(0);transform-origin:top}
-  .pn:active img{filter:blur(2px) saturate(.9) brightness(.7)}
-  .pn:active .bar{transform:scaleY(1)}
-  .pn:active h2{transform:translateX(4px)}
-  .pn h2{transition:transform .3s var(--ease)}
+  .pn img,.pn:after,.pn .bar{display:none}
+  .pn .t{padding:clamp(12px,2.2svh,20px) 28px;display:flex;align-items:center;gap:16px}
+  .pn .t>div{flex:1;position:relative;padding-left:30px}
+  .pn .n{position:absolute;left:0;top:.55em;font-size:11px}
+  .pn h2{font-size:clamp(26px,7.4vw,34px);margin:0;letter-spacing:-.025em;transition:transform .35s var(--ease),color .35s}
+  .pn p{display:block;font-size:14px;margin-top:4px;color:rgba(255,255,255,.7)}
+  .pn .go{opacity:.85;transform:none;margin:0;font-size:0;gap:0;color:#fff}
+  .pn .go svg{width:24px;height:24px;transition:transform .35s var(--ease)}
+  .pn:active h2,.pn.act h2{transform:translateX(6px);color:var(--mint)}
+  .pn:active .go svg,.pn.act .go svg{transform:translateX(4px)}
   .body{grid-template-columns:1fr;gap:34px;padding:40px 0 20px}
   .side{position:static}
   .team{grid-template-columns:1fr 1fr}
@@ -224,6 +223,7 @@ svg.i{width:20px;height:20px;flex:none}
     <a class="logo" href="#/"><i><svg><use href="#tooth"/></svg></i><span>vita<b>dent</b></span></a>
     <nav><a href="#/tsiny">Ціни</a><a href="#/kontakty">Контакти</a><a class="btn btn-m" href="tel:+380979684893"><svg class="i"><use href="#phone"/></svg>097 968 48 93</a><a class="tcall" href="tel:+380979684893" aria-label="Подзвонити"><svg class="i"><use href="#phone"/></svg></a></nav>
   </header>
+  <div id="pbg"></div>
   <div class="panels" id="panels"></div>
 </section>
 
@@ -325,6 +325,13 @@ const prRows = cats => PRICES.filter(r => cats.includes(r[0])).map(r => `<div cl
 $("#panels").innerHTML = DIRS.map((d, i) => `<a class="pn" href="#/${d.id}" style="transition-delay:${i * .08}s">
   <img src="${d.img}" alt="" ${i > 2 ? 'loading="lazy"' : ""}><div class="t"><div><div class="n">0${i + 1}</div><h2>${d.t}</h2><p>${d.s}</p></div>
   <span class="go">відкрити ${svg("arr")}</span></div><span class="bar"></span></a>`).join("");
+
+/* фон для телефона: одне розмите фото, міняється при дотику до розділу */
+$("#pbg").innerHTML = DIRS.map((d, i) => `<img src="${d.img}" alt="" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : ""}>`).join("");
+document.querySelectorAll(".pn").forEach((el, i) => {
+  const act = () => { document.querySelectorAll("#pbg img").forEach((im, j) => im.classList.toggle("on", j === i)); document.querySelectorAll(".pn").forEach(x => x.classList.toggle("act", x === el)); };
+  el.addEventListener("touchstart", act, { passive: true }); el.addEventListener("mouseenter", act);
+});
 
 /* --- сторінки --- */
 function hero(n, t, s, img) {
