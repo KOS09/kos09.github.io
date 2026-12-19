@@ -104,10 +104,10 @@ section{padding:120px 0;position:relative}
 
 /* location strip */
 .loc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px max(24px,calc((100vw - 1240px)/2)) 20px;scrollbar-width:none;cursor:grab}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px max(24px,calc((100vw - 1240px)/2)) 20px;scrollbar-width:none;cursor:grab;user-select:none}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:none;width:340px;aspect-ratio:4/5;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip img{-webkit-user-drag:none;user-select:none;pointer-events:none;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .strip figure:hover img{transform:scale(1.06)}
 .strip figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(5,6,8,.9))}
 .strip figcaption b{display:block;font:600 19px var(--head);text-transform:uppercase}
@@ -553,8 +553,14 @@ addEventListener("keydown", e => { if (e.key === "Escape") { closeMod(); $("#lb"
 $("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"><span class="n">0${i + 1}</span><figcaption><b>${l[1]}</b><span>${l[2]}</span></figcaption></figure>`).join("");
 const strip = $("#strip"), step = () => strip.querySelector("figure").offsetWidth + 18;
 $("#sN").onclick = () => strip.scrollBy({ left: step(), behavior: "smooth" }); $("#sP").onclick = () => strip.scrollBy({ left: -step(), behavior: "smooth" });
-let dx = null; strip.onmousedown = e => { dx = [e.pageX, strip.scrollLeft]; strip.style.scrollSnapType = "none"; };
-addEventListener("mouseup", () => { dx = null; strip.style.scrollSnapType = ""; }); strip.onmousemove = e => { if (dx) strip.scrollLeft = dx[1] - (e.pageX - dx[0]); };
+/* перетягування мишкою (на телефоні — звичайний свайп) */
+let dx = null;
+strip.addEventListener("dragstart", e => e.preventDefault());
+strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; dx = [e.clientX, strip.scrollLeft]; strip.style.scrollSnapType = "none"; strip.style.cursor = "grabbing"; });
+strip.addEventListener("pointermove", e => { if (!dx) return; if (!(e.buttons & 1)) return endDrag(); strip.scrollLeft = dx[1] - (e.clientX - dx[0]); });
+function endDrag() { if (!dx) return; dx = null; strip.style.cursor = ""; const l = strip.scrollLeft; strip.style.scrollSnapType = ""; strip.scrollLeft = l; }
+["pointerup", "pointercancel", "pointerleave", "blur"].forEach(ev => (ev === "blur" ? window : strip).addEventListener(ev, endDrag));
+addEventListener("pointerup", endDrag);
 function showSeason(k) {
   $$("#stabs button").forEach(b => b.classList.toggle("on", b.dataset.s === k));
   const list = GAL.filter(g => g[1] === k); $("#gal").classList.toggle("few", list.length > 0 && list.length <= 4);
