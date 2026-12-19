@@ -112,6 +112,8 @@ section{padding:120px 0;position:relative}
 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px 0 20px;scrollbar-width:none;cursor:grab;user-select:none}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:0 0 calc((100% - 54px)/4);aspect-ratio:4/5;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
+.strip figure{transition:opacity .55s var(--ease),transform .7s var(--ease),filter .55s;transition-delay:var(--d,0s)}
+.strip.fading figure{opacity:0;transform:translateY(22px) scale(.96);filter:blur(6px)}
 .strip img{-webkit-user-drag:none;user-select:none;pointer-events:none;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .strip figure:hover img{transform:scale(1.06)}
 .strip figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(5,6,8,.9))}
@@ -562,7 +564,30 @@ $("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" al
 const strip = $("#strip"), step = () => strip.querySelector("figure").offsetWidth + 18;
 const fitArr = () => { const over = strip.scrollWidth > strip.clientWidth + 2; $(".sarr").style.visibility = over ? "" : "hidden"; strip.style.cursor = over ? "" : "default"; };
 addEventListener("resize", fitArr); addEventListener("load", fitArr); fitArr();
-$("#sN").onclick = () => strip.scrollBy({ left: step(), behavior: "smooth" }); $("#sP").onclick = () => strip.scrollBy({ left: -step(), behavior: "smooth" });
+/* перемикання з анімацією зникнення / появи */
+let busy = false;
+function go(dir) {
+  if (busy) return; busy = true;
+  const st = step(), per = Math.max(1, Math.round(strip.clientWidth / st)), max = strip.scrollWidth - strip.clientWidth;
+  let to = strip.scrollLeft + dir * per * st;
+  if (to > max + 5) to = 0; else if (to < -5) to = max;
+  const figs = [...strip.children];
+  figs.forEach((f, i) => f.style.setProperty("--d", ((i % per) * 0.07) + "s"));
+  strip.classList.add("fading");
+  setTimeout(() => {
+    strip.style.scrollSnapType = "none"; strip.scrollTo({ left: to, behavior: "instant" });
+    requestAnimationFrame(() => { strip.classList.remove("fading"); strip.style.scrollSnapType = ""; setTimeout(() => busy = false, 700); });
+  }, 650);
+}
+$("#sN").onclick = () => { go(1); restart(); }; $("#sP").onclick = () => { go(-1); restart(); };
+/* автоперемикання кожні 6 с, поки блок видно і мишка не над фото */
+let timer, seen = false, hover = false;
+const restart = () => { clearInterval(timer); timer = setInterval(() => { if (seen && !hover && !document.hidden && strip.scrollWidth > strip.clientWidth + 2) go(1); }, 6000); };
+strip.addEventListener("mouseenter", () => hover = true); strip.addEventListener("mouseleave", () => hover = false);
+strip.addEventListener("touchstart", () => restart(), { passive: true });
+strip.classList.add("fading");
+new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen && strip.classList.contains("fading") && !busy) { [...strip.children].forEach((f, i) => f.style.setProperty("--d", (Math.min(i, 4) * 0.1) + "s")); strip.classList.remove("fading"); } }), { threshold: .25 }).observe(strip);
+restart();
 /* перетягування мишкою (на телефоні — звичайний свайп) */
 let dx = null;
 strip.addEventListener("dragstart", e => e.preventDefault());
