@@ -109,9 +109,9 @@ section{padding:120px 0;position:relative}
 
 /* location strip */
 .loc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.strip{--sp:max(24px,calc((100vw - 1240px)/2));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px var(--sp) 20px;scroll-padding-inline:var(--sp);scrollbar-width:none;cursor:grab;user-select:none}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px 0 20px;scrollbar-width:none;cursor:grab;user-select:none}
 .strip::-webkit-scrollbar{display:none}
-.strip figure{flex:1 0 280px;max-width:420px;aspect-ratio:4/5;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
+.strip figure{flex:0 0 calc((100% - 54px)/4);aspect-ratio:4/5;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line)}
 .strip img{-webkit-user-drag:none;user-select:none;pointer-events:none;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .strip figure:hover img{transform:scale(1.06)}
 .strip figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(5,6,8,.9))}
@@ -289,6 +289,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 @media(max-width:1020px){
+  .strip figure{flex-basis:calc((100% - 36px)/3)}
   .hcards{display:none}
   .fx .wrap{grid-template-columns:1fr;gap:50px}.fx.rev .wrap>:first-child{order:0}
   .evg{grid-template-columns:1fr 1fr}.evc{height:420px}
@@ -305,7 +306,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   .river{width:100%;opacity:.55}
 }
 @media(max-width:640px){
-  .strip figure{width:78vw}
+  .strip figure{flex-basis:78%}
   .col{grid-template-rows:180px 180px}
   .evg{grid-template-columns:1fr}.evc{height:380px}
   .stabs{width:100%}.stabs button{flex:1;padding:13px 6px;font-size:11px;letter-spacing:.08em}
@@ -381,7 +382,7 @@ footer{padding:60px 0 40px;color:var(--muted);font-size:14px}
   <div><div class="kick rv">Локація</div><h2 class="rv">Тут <em>хочеться</em><br>залишитись</h2><p class="lead rv">Береги Дністра, зелені пагорби каньйону, чиста вода і небо, повне зірок. Гортайте — так виглядає долина.</p></div>
   <div class="sarr rv"><button id="sP" aria-label="Назад"><svg width="20" height="20"><use href="#arr"/></svg></button><button id="sN" aria-label="Далі"><svg width="20" height="20"><use href="#arr"/></svg></button></div>
 </div>
-<div class="strip" id="strip"></div></section>
+<div class="wrap"><div class="strip" id="strip"></div></div></section>
 
 <section class="about" id="about" style="padding-top:60px"><div class="wrap">
   <div class="stack">
@@ -557,7 +558,7 @@ $("#mX").onclick = closeMod; $("#mod").onclick = e => { if (e.target.id === "mod
 addEventListener("keydown", e => { if (e.key === "Escape") { closeMod(); $("#lb").classList.remove("on"); } });
 
 /* gallery + lightbox */
-$("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"><span class="n">0${i + 1}</span></figure>`).join("");
+$("#strip").innerHTML = LOC.map((l, i) => `<figure><img src="img/${l[0]}.jpg" alt="${l[1]}" loading="lazy"></figure>`).join("");
 const strip = $("#strip"), step = () => strip.querySelector("figure").offsetWidth + 18;
 const fitArr = () => { const over = strip.scrollWidth > strip.clientWidth + 2; $(".sarr").style.visibility = over ? "" : "hidden"; strip.style.cursor = over ? "" : "default"; };
 addEventListener("resize", fitArr); addEventListener("load", fitArr); fitArr();
