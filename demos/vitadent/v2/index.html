@@ -109,6 +109,10 @@ svg.i{width:20px;height:20px;flex:none}
 .cta b{display:block;font-size:20px;font-weight:700;line-height:1.3}
 .cta p{color:rgba(255,255,255,.7);font-size:14px;margin:8px 0 20px}
 .cta .btn{width:100%}.cta .btn+.btn{margin-top:10px}
+.phs{display:grid;gap:12px;margin-top:30px}.phs.n2{grid-template-columns:1fr 1fr}
+.phs a{border-radius:20px;overflow:hidden;aspect-ratio:4/3;display:block;background:#dfecea}.phs.n1 a{aspect-ratio:16/9}
+.phs img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.phs a:hover img{transform:scale(1.04)}
+#lb{position:fixed;inset:0;z-index:150;background:rgba(8,24,23,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;cursor:zoom-out}#lb.on{opacity:1;visibility:visible}#lb img{max-width:92vw;max-height:88svh;border-radius:12px}
 .sub{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin:56px 0 18px}
 /* before/after */
 .ba{position:relative;aspect-ratio:2/1;border-radius:22px;overflow:hidden;background:#cfe0df;user-select:none;touch-action:pan-y;cursor:ew-resize}
@@ -221,6 +225,7 @@ svg.i{width:20px;height:20px;flex:none}
 <!-- ===== СТОРІНКА РОЗДІЛУ (заповнюється скриптом) ===== -->
 <section class="view" id="page"></section>
 
+<div id="lb"><img alt=""></div>
 <a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
 
 <script>
@@ -269,19 +274,19 @@ const DOCTORS = [
 
 /* РОЗДІЛИ */
 const DIRS = [
-  { id: "klinika", t: "Клініка", s: "підхід · простір · перший візит", img: IMG + "dr-vitaliy.jpg",
+  { id: "klinika", t: "Клініка", s: "підхід · простір · перший візит", img: IMG + "cabinet.jpg", photos: ["cabinet.jpg", "certs.jpg"],
     h: "Стоматологія, якій хочеться довіряти.",
     p: ["VitaDent — клініка стоматології в самому центрі Чорткова. Ми лікуємо уважно й без поспіху: спершу діагностика і зрозумілий план, потім — лікування.",
         "Перед початком роботи ви знаєте, що саме будемо робити, скільки візитів знадобиться і скільки це коштуватиме. Без сюрпризів у кінці."],
     li: ["План і ціна до початку лікування", "Мікроскоп у щоденній роботі", "Панорамний знімок і КТ", "Центр міста, вул. Ринок, 23"],
     prices: ["Діагностика, консультація"], cases: [] },
-  { id: "likuvannya", t: "Лікування", s: "терапія · ендодонтія · гігієна", img: IMG + "case4-after.jpg",
+  { id: "likuvannya", t: "Лікування", s: "терапія · ендодонтія · гігієна", img: IMG + "case4-after.jpg", photos: ["cabinet.jpg"],
     h: "Найцінніше — зберегти власний зуб.",
     p: ["Лікуємо карієс, відновлюємо зруйновані зуби художніми реставраціями, проводимо професійну гігієну.",
         "Канали лікуємо під мікроскопом — так видно всю анатомію зуба, і лікування стає точнішим, а зуб служить довше."],
     li: ["Лікування карієсу", "Художня реставрація", "Канали під мікроскопом", "Професійна гігієна"],
     prices: ["Гігієна, терапія та ендодонтія"], cases: [4, 2] },
-  { id: "khirurhiya", t: "Хірургія", s: "видалення · імплантація · кісткова пластика", img: IMG + "case1-after.jpg",
+  { id: "khirurhiya", t: "Хірургія", s: "видалення · імплантація · кісткова пластика", img: IMG + "surg-team.jpg", photos: ["surg-prf.jpg", "surg-team.jpg"],
     h: "Повертаємо зуби — і впевненість усміхатися.",
     p: ["Видалення будь-якої складності, пластика ясен і вуздечки, встановлення імплантів Osstem.",
         "Якщо кісткової тканини недостатньо — проводимо кісткову пластику або синус-ліфтинг, щоб імплант стояв надійно."],
@@ -299,7 +304,7 @@ const DIRS = [
         "Починаємо з консультації ортодонта — оцінюємо прикус і пояснюємо, який шлях підходить саме вам."],
     li: ["Консультація ортодонта", "Ортодонтичні пластинки", "Брекет-системи", "Ретенційні капи"],
     prices: ["Ортодонтія"], cases: [3, 7, 8] },
-  { id: "komanda", t: "Команда", s: "лікарі VitaDent", img: IMG + "case2-after.jpg", team: true,
+  { id: "komanda", t: "Команда", s: "лікарі VitaDent", img: IMG + "team.jpg", team: true, photos: ["team.jpg"],
     h: "Люди, які створюють VitaDent.",
     p: ["Кожен лікар працює у своєму напрямку, але всіх об'єднує один підхід: зрозумілий план, акуратна робота і повага до пацієнта."] }
 ];
@@ -331,6 +336,7 @@ function pageDir(d, i) {
   return hero("0" + (i + 1), d.t, d.s, d.img) + `<div class="w">
   <div class="body"><div class="txt rv"><h2>${d.h}</h2>${d.p.map(x => `<p>${x}</p>`).join("")}
     ${d.li ? `<ul>${d.li.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    ${d.photos ? `<div class="phs n${d.photos.length}">${d.photos.map(f => `<a href="${IMG + f}" class="lbx"><img src="${IMG + f}" alt="VitaDent, Чортків" loading="lazy"></a>`).join("")}</div>` : ""}
     ${cases.length ? `<div class="sub">Результат · до / після</div>
       <div class="ba hint" id="ba"><img id="baB" alt="До лікування"><div class="a"><img id="baA" alt="Після лікування"></div><span class="lb l">до</span><span class="lb r">після</span><div class="hd"><i>${svg("lr")}</i></div></div>
       <div class="ba-cap"><div><b id="baT"></b><br><span id="baD"></span></div>${cases.length > 1 ? `<div class="ba-nav"><button id="baP" aria-label="Попередня робота">${svg("arr")}</button><button id="baN" aria-label="Наступна робота">${svg("arr")}</button></div>` : ""}</div>` : ""}
@@ -347,7 +353,7 @@ function pagePrices() {
   <p style="color:var(--muted);font-size:14px">Точну вартість лікар назве після огляду та складання плану лікування.</p>${footBtns}</div>`;
 }
 function pageContacts() {
-  return hero("КОНТАКТИ", "Контакти", ADDR, IMG + "dr-vitaliy.jpg") + `<div class="w"><div class="cgrid">
+  return hero("КОНТАКТИ", "Контакти", ADDR, IMG + "cabinet.jpg") + `<div class="w"><div class="cgrid">
   <div class="card rv"><h3>Як нас знайти</h3><ul class="cl"><li><span>Адреса</span><b>${ADDR}</b></li><li><span>Телефон</span><b><a href="tel:${PHONE}">${PHONE_TXT}</a></b></li><li><span>Instagram</span><b><a href="https://instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></b></li></ul>
   <div style="display:grid;gap:10px;margin-top:22px">${telBtn("btn-d", "Зателефонувати")}${igBtn("btn-o")}</div></div>
   <div class="map rv"><iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=${encodeURIComponent("Чортків, вул. Ринок, 23")}&output=embed"></iframe></div></div>${footBtns}</div>`;
@@ -385,10 +391,12 @@ function route() {
     page.classList.remove("on"); void page.offsetWidth; page.classList.add("on");
     document.title = (i >= 0 ? DIRS[i].t : id === "tsiny" ? "Ціни" : "Контакти") + " — VitaDent, Чортків";
     if (i >= 0) initBA(DIRS[i].cases || []);
+    page.querySelectorAll(".lbx").forEach(a => a.onclick = e => { e.preventDefault(); $("#lb img").src = a.href; $("#lb").classList.add("on"); });
     page.querySelectorAll(".rv").forEach(el => io.observe(el));
   }
   scrollTo(0, 0);
 }
+$("#lb").onclick = () => $("#lb").classList.remove("on");
 addEventListener("hashchange", route); route();
 addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "#/"; });
 /* --- заставка: раз за сесію --- */
