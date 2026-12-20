@@ -118,6 +118,20 @@ html.pg body{background:var(--mint-xl)}
 .rev-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
 .rev-h h2{font:400 clamp(26px,2.8vw,40px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--dark)}
 .rev-h .btn{height:48px}
+.rv-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0}
+.rv-track::-webkit-scrollbar{display:none}
+.rvc{flex:0 0 calc((100% - 18px)/2);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.rvc .hd{display:flex;align-items:center;gap:14px}
+.rvc .av{width:52px;height:52px;border-radius:50%;background:var(--mint-l);color:var(--dark);display:grid;place-items:center;font:500 22px var(--serif);flex:none}
+.rvc b{display:block;font-weight:600;color:var(--dark)}
+.rvc .st{color:#F5B301;letter-spacing:2px;font-size:15px}
+.rvc p{color:#3E5454;font-weight:300;font-size:16px;line-height:1.75}
+.rvc .g{margin-top:auto;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.rv-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;transition:.25s}
+.rv-nav button:hover{border-color:var(--dark)}.rv-nav button:first-child svg{transform:rotate(180deg)}
+.rv-dots{display:flex;gap:8px}.rv-dots i{width:22px;height:2px;background:var(--line);transition:.3s}.rv-dots i.on{background:var(--mint-d);width:34px}
+@media(max-width:700px){.rvc{flex-basis:88%;padding:24px}}
 .sub{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin:56px 0 18px}
 /* before/after */
 .ba{position:relative;aspect-ratio:2/1;border-radius:22px;overflow:hidden;background:#cfe0df;user-select:none;touch-action:pan-y;cursor:ew-resize}
@@ -272,9 +286,9 @@ body{font-weight:400;letter-spacing:.005em}
 <div id="revHold" hidden><section id="revWrap" class="rev">
   <div class="rev-h"><div><div class="sub" style="margin:0 0 10px">Про нас говорять</div><h2>Відгуки пацієнтів</h2></div>
   <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%BB%D1%96%D0%BD%D1%96%D0%BA%D0%B0+%D0%B5%D1%81%D1%82%D0%B5%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D1%97+%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%97+VitaDent+%D0%A7%D0%BE%D1%80%D1%82%D0%BA%D1%96%D0%B2" target="_blank" rel="noopener">Усі відгуки в Google →</a></div>
-  <div id="featurable-95228c38-228b-4902-8218-97d573a73a32" data-featurable-async></div>
+  <div class="rv-track" id="rvTrack"></div>
+  <div class="rv-nav"><button id="rvP" aria-label="Попередній відгук"><svg class="i"><use href="#arr"/></svg></button><div class="rv-dots" id="rvDots"></div><button id="rvN" aria-label="Наступний відгук"><svg class="i"><use href="#arr"/></svg></button></div>
 </section></div>
-<script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>
 <div id="lb"><img alt=""></div>
 <audio id="mus" src="music.mp3" loop preload="none" playsinline></audio>
 <a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
@@ -316,6 +330,12 @@ const CASES = {
   1: ["Відновлення зубів, у тому числі на імпланті", "Віталій Пилип"],
   9: ["Вирівнювання зубів", "Тетяна Пилип"], 10: ["Вирівнювання зубів", "Тетяна Пилип"], 11: ["Вирівнювання зубів і корекція середньої лінії", "Тетяна Пилип"], 12: ["Вирівнювання зубів і прикусу", "Тетяна Пилип"], 13: ["Вирівнювання зубів і прикусу", "Тетяна Пилип"]
 };
+
+/* ВІДГУКИ з Google: [ім'я, текст, зірки] — додавайте нові сюди */
+const REVIEWS = [
+  ["Катя Ц.", "Дуже хороша сучасна клініка! Висококваліфікований та привітний персонал! Найкращі!!!", 5],
+  ["Вася Г.", "Найкращі в місті, якість і сервіс на вищому рівні.", 5]
+];
 
 /* ЛІКАРІ: [ім'я, посада, фото] */
 const DOCTORS = [
@@ -418,6 +438,19 @@ function pageContacts() {
   <div class="map rv"><iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=${encodeURIComponent("Чортків, вул. Ринок, 23")}&output=embed"></iframe></div></div>${footBtns}</div>`;
 }
 
+/* --- відгуки --- */
+(function () {
+  const tr = $("#rvTrack"); if (!tr) return;
+  tr.innerHTML = REVIEWS.map(([n, t, k]) => `<article class="rvc"><div class="hd"><span class="av">${n[0]}</span><div><b>${n}</b><span class="st">${"★".repeat(k)}</span></div></div><p>${t}</p><span class="g"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 01-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0012 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 010-3.8V7.1H2.7a10 10 0 000 9.2z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 002.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Відгук у Google</span></article>`).join("");
+  const step = () => tr.firstElementChild.offsetWidth + 18;
+  const pages = () => Math.max(1, Math.round((tr.scrollWidth - tr.clientWidth) / step()) + 1);
+  const dots = () => { const n = pages(), c = Math.round(tr.scrollLeft / step()); $("#rvDots").innerHTML = Array.from({ length: n }, (_, j) => `<i class="${j === c ? "on" : ""}"></i>`).join(""); $(".rv-nav").style.display = n > 1 ? "" : "none"; };
+  $("#rvN").onclick = () => tr.scrollBy({ left: tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 5 ? -tr.scrollWidth : step(), behavior: "smooth" });
+  $("#rvP").onclick = () => tr.scrollBy({ left: -step(), behavior: "smooth" });
+  tr.addEventListener("scroll", () => requestAnimationFrame(dots), { passive: true });
+  addEventListener("resize", dots); window.rvDots = dots;
+})();
+
 /* --- до/після --- */
 function initBA(list) {
   const ba = $("#ba"); if (!ba) return;
@@ -454,7 +487,7 @@ function route() {
     if (i >= 0) initBA(DIRS[i].cases || []);
     page.querySelectorAll(".lbx").forEach(a => a.onclick = e => { e.preventDefault(); $("#lb img").src = a.href; $("#lb").classList.add("on"); });
     page.querySelectorAll(".rv").forEach(el => io.observe(el));
-    if ($("#revSlot") && rw) $("#revSlot").appendChild(rw);
+    if ($("#revSlot") && rw) { $("#revSlot").appendChild(rw); window.rvDots && setTimeout(rvDots, 50); }
     if (typeof syncSnd === "function") syncSnd();
   }
   scrollTo(0, 0);
