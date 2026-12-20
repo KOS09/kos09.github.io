@@ -114,6 +114,10 @@ html.pg body{background:var(--mint-xl)}
 .phs a{border-radius:20px;overflow:hidden;aspect-ratio:4/3;display:block;background:#dfecea}.phs.n1 a{aspect-ratio:16/9}
 .phs img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.phs a:hover img{transform:scale(1.04)}
 #lb{position:fixed;inset:0;z-index:150;background:rgba(8,24,23,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;cursor:zoom-out}#lb.on{opacity:1;visibility:visible}#lb img{max-width:92vw;max-height:88svh;border-radius:12px}
+.rev{margin:40px 0 10px;padding:40px 0 0;border-top:1px solid var(--line)}
+.rev-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.rev-h h2{font:400 clamp(26px,2.8vw,40px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--dark)}
+.rev-h .btn{height:48px}
 .sub{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin:56px 0 18px}
 /* before/after */
 .ba{position:relative;aspect-ratio:2/1;border-radius:22px;overflow:hidden;background:#cfe0df;user-select:none;touch-action:pan-y;cursor:ew-resize}
@@ -265,6 +269,12 @@ body{font-weight:400;letter-spacing:.005em}
 <!-- ===== СТОРІНКА РОЗДІЛУ (заповнюється скриптом) ===== -->
 <section class="view" id="page"></section>
 
+<div id="revHold" hidden><section id="revWrap" class="rev">
+  <div class="rev-h"><div><div class="sub" style="margin:0 0 10px">Про нас говорять</div><h2>Відгуки пацієнтів</h2></div>
+  <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%BB%D1%96%D0%BD%D1%96%D0%BA%D0%B0+%D0%B5%D1%81%D1%82%D0%B5%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D1%97+%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%97+VitaDent+%D0%A7%D0%BE%D1%80%D1%82%D0%BA%D1%96%D0%B2" target="_blank" rel="noopener">Усі відгуки в Google →</a></div>
+  <div id="featurable-95228c38-228b-4902-8218-97d573a73a32" data-featurable-async></div>
+</section></div>
+<script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>
 <div id="lb"><img alt=""></div>
 <audio id="mus" src="music.mp3" loop preload="none" playsinline></audio>
 <a class="call" href="tel:+380979684893" aria-label="Подзвонити"><svg><use href="#phone"/></svg></a>
@@ -391,6 +401,7 @@ function pageDir(d, i) {
     ${d.team ? `<div class="team">${DOCTORS.map(([n, r, img]) => `<div class="dc rv"><div class="ph">${img ? `<img src="${img}" alt="${n}" loading="lazy">` : n.split(" ").map(x => x[0]).join("")}</div><b>${n}</b><span>${r}</span></div>`).join("")}</div>` : ""}
   </div>
   <aside class="side rv">${d.prices ? `<div class="card"><h3>Ціни</h3>${prRows(d.prices)}<p class="note">Точну вартість лікар назве після огляду. <a href="#/tsiny" style="color:var(--mint-d);font-weight:700">Увесь прайс →</a></p></div>` : ""}${sideCTA}</aside></div>
+  ${d.id === "klinika" ? '<div id="revSlot"></div>' : ""}
   <a class="next rv" href="#/${nx.id}"><div><small>Наступний розділ</small><b>${nx.t}</b></div><span class="circ">${svg("arr")}</span></a>
   ${footBtns}</div>`;
 }
@@ -436,12 +447,14 @@ function route() {
     document.documentElement.classList.remove("pg");
   } else {
     $("#home").classList.remove("on"); document.documentElement.classList.add("pg");
+    const rw = $("#revWrap"); if (rw) $("#revHold").appendChild(rw);
     page.innerHTML = i >= 0 ? pageDir(DIRS[i], i) : id === "tsiny" ? pagePrices() : pageContacts();
     page.classList.remove("on"); void page.offsetWidth; page.classList.add("on");
     document.title = (i >= 0 ? DIRS[i].t : id === "tsiny" ? "Ціни" : "Контакти") + " — VitaDent, Чортків";
     if (i >= 0) initBA(DIRS[i].cases || []);
     page.querySelectorAll(".lbx").forEach(a => a.onclick = e => { e.preventDefault(); $("#lb img").src = a.href; $("#lb").classList.add("on"); });
     page.querySelectorAll(".rv").forEach(el => io.observe(el));
+    if ($("#revSlot") && rw) $("#revSlot").appendChild(rw);
     if (typeof syncSnd === "function") syncSnd();
   }
   scrollTo(0, 0);
