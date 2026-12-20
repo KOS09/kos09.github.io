@@ -447,7 +447,7 @@ function route() {
   scrollTo(0, 0);
 }
 $("#lb").onclick = () => $("#lb").classList.remove("on");
-addEventListener("hashchange", route); route();
+addEventListener("hashchange", route);
 addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "#/"; });
 /* --- музика: вмикається кнопкою, грає між розділами --- */
 const mus = $("#mus");
@@ -500,6 +500,9 @@ ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "De
   sameAs: ["https://instagram.com/" + IG], address: { "@type": "PostalAddress", streetAddress: "вул. Ринок, 23", addressLocality: "Чортків", addressRegion: "Тернопільська область", addressCountry: "UA" },
   makesOffer: PRICES.map(r => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r[1], category: r[0] }, description: r[2] })) });
 document.head.appendChild(ld);
+
+/* перший показ сторінки — в самому кінці, коли все вже оголошено */
+try { route(); } catch (e) { console.error(e); const i = document.getElementById("intro"); if (i) i.remove(); $("#home").classList.add("on"); }
 </script>
 </body>
 </html>
