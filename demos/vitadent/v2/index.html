@@ -526,17 +526,21 @@ function setMus(on) {
   else fade(0, () => mus.pause());
 }
 function syncSnd() { document.querySelectorAll(".snd").forEach(b => { b.classList.toggle("on", musOn); b.querySelector("use").setAttribute("href", musOn ? "#snd" : "#mute"); b.setAttribute("aria-label", musOn ? "Вимкнути музику" : "Увімкнути музику"); }); }
-document.addEventListener("click", e => { if (e.target.closest(".snd")) { e.preventDefault(); setMus(!musOn); } });
+let userChose = false;
+document.addEventListener("click", e => { if (e.target.closest(".snd")) { e.preventDefault(); userChose = true; stopAuto(); setMus(!musOn); } });
 document.addEventListener("visibilitychange", () => { if (document.hidden && musOn) mus.pause(); else if (!document.hidden && musOn) mus.play().catch(() => {}); });
 /* автозапуск: пробуємо одразу; якщо браузер блокує звук без дії людини — вмикаємо з першим дотиком/кліком.
    Якщо людина сама вимкнула музику в цій сесії — не вмикаємо. */
+var autoEvents = [], autoFn = null;
 let musPref = null; try { musPref = sessionStorage.getItem("vd-mus"); } catch (e) {}
 if (musPref !== "0") {
-  const auto = () => { if (musOn) return; const pr = mus.play(); if (pr && pr.then) pr.then(() => { musOn = true; syncSnd(); fade(.45); }).catch(() => {}); };
+  const auto = () => { if (musOn || userChose) return; const pr = mus.play(); if (pr && pr.then) pr.then(() => { if (userChose) { mus.pause(); return; } musOn = true; syncSnd(); fade(.45); stopAuto(); }).catch(() => {}); };
   setTimeout(auto, seenIntroEarly() ? 300 : 2400);
-  const first = e => { if (e.target.closest && e.target.closest(".snd")) return; ["pointerdown", "keydown", "touchend"].forEach(t => removeEventListener(t, first, true)); if (!musOn) setMus(true); };
-  ["pointerdown", "keydown", "touchend"].forEach(t => addEventListener(t, first, true));
+  const first = e => { if (e.target.closest && e.target.closest(".snd")) return; stopAuto(); if (!musOn && !userChose) setMus(true); };
+  autoEvents = ["pointerdown", "keydown", "touchend"]; autoFn = first;
+  autoEvents.forEach(t => addEventListener(t, first, true));
 }
+function stopAuto() { if (autoFn) autoEvents.forEach(t => removeEventListener(t, autoFn, true)); autoFn = null; }
 function seenIntroEarly() { try { return !!sessionStorage.getItem("vd-intro"); } catch (e) { return true; } }
 
 /* --- заставка: раз за сесію --- */
