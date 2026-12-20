@@ -522,9 +522,11 @@ function fade(to, done) { if (!canVol) { done && done(); return; } clearInterval
 function setMus(on) {
   musOn = on; syncSnd();
   try { sessionStorage.setItem("vd-mus", on ? "1" : "0"); } catch (e) {}
-  if (on) { const pr = mus.play(); if (pr && pr.then) pr.then(() => fade(.45)).catch(() => { musOn = false; syncSnd(); }); else fade(.45); }
-  else fade(0, () => mus.pause());
+  if (on) { mus.muted = false; const pr = mus.play(); if (pr && pr.then) pr.then(() => { if (musOn) fade(.45); else mus.pause(); }).catch(() => { musOn = false; syncSnd(); }); else fade(.45); }
+  else { if (!canVol) { mus.muted = true; mus.pause(); } else fade(0, () => mus.pause()); }
 }
+/* страховка: якщо звук запустився із запізненням, а людина вже вимкнула — глушимо */
+["playing", "play", "timeupdate"].forEach(t => mus.addEventListener(t, () => { if (!musOn && !mus.paused) { mus.muted = true; mus.pause(); } }));
 function syncSnd() { document.querySelectorAll(".snd").forEach(b => { b.classList.toggle("on", musOn); b.querySelector("use").setAttribute("href", musOn ? "#snd" : "#mute"); b.setAttribute("aria-label", musOn ? "Вимкнути музику" : "Увімкнути музику"); }); }
 let userChose = false;
 document.addEventListener("click", e => { if (e.target.closest(".snd")) { e.preventDefault(); userChose = true; stopAuto(); setMus(!musOn); } });
