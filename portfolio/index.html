@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KOS.studio — сайти для бізнесу</title>
-<meta name="description" content="KOS.studio — сайти для баз відпочинку, клінік, студій краси й сервісів. Онлайн-бронювання з Telegram-ботом, ціни з Google Таблиці, адаптив під телефон. Демо на ваших фото ще до оплати.">
+<meta name="description" content="KOS.studio — сучасні сайти для бізнесу, які приводять клієнтів. Унікальний дизайн, ідеально на телефоні, демо ще до оплати.">
 <meta property="og:title" content="KOS.studio — сайти для бізнесу">
-<meta property="og:description" content="Бази відпочинку, клініки, студії краси. Бронювання з Telegram-ботом, адаптив, анімації. Демо ще до оплати.">
+<meta property="og:description" content="Сучасні сайти, які приводять клієнтів. Унікальний дизайн, ідеально на телефоні, демо ще до оплати.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kos09.github.io/portfolio/">
+<meta property="og:image" content="https://kos09.github.io/portfolio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kos09.github.io/portfolio/og.jpg">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230A0A0B'/><text x='50%25' y='62%25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23C8F169'>K.</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,6 +77,7 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 .info .num{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
 .info .num>span:first-child{opacity:.65}
 .info .live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.12)}
+.info .live.cpt{background:transparent;border:1px solid currentColor;opacity:.7}
 .info .live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:ping2 1.6s infinite}
 @keyframes ping2{50%{opacity:.3}}
 .info h3{font-size:clamp(44px,5.6vw,86px);line-height:.92;font-weight:700;letter-spacing:-.05em;margin:30px 0 10px}
@@ -87,10 +94,9 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 .bar i{width:9px;height:9px;border-radius:50%;background:#34353B}
 .bar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scr{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0F1012}
-.scr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.scr img,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .phone{display:block;position:absolute;right:-14px;bottom:-34px;width:23%;min-width:110px;aspect-ratio:390/800;border-radius:28px;border:6px solid #111;overflow:hidden;background:#0F1012;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(-4deg);transition:transform .8s var(--ease)}
 .card:hover .phone{transform:rotate(0) translateY(-10px)}
-.phone iframe{position:absolute;left:0;top:0;width:390px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
 .feats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ft{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:32px;transition:border-color .3s,opacity 1s var(--ease),transform 1s var(--ease)}
 .ft:hover{border-color:#3A3A42}
@@ -163,7 +169,7 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 
 
 <section class="w" id="works">
-  <div class="sec-h"><h2 class="rv">Обрані <span class="neon">роботи</span></h2><p class="rv">Гортайте — кожен сайт живий: це не скріни, а справжні сторінки.</p></div>
+  <div class="sec-h"><h2 class="rv">Обрані <span class="neon">роботи</span></h2><p class="rv">Реальні проєкти для клієнтів і концепти — натисніть, щоб відкрити сайт.</p></div>
   <div class="stack" id="stack"></div>
 </section>
 
@@ -206,22 +212,22 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 <script>
 /* ПРОЄКТИ: c — колір картки, tc — колір тексту, preview — сторінка для прев'ю, url — для клієнта */
 const PROJECTS = [
-  { t: "Chill", n: "база відпочинку · Житомирщина", live: true, url: "https://chillzarichany.com.ua", preview: "../bazy/chill/", c: "#C9A97A", tc: "#1A140C",
+  { t: "Chill", n: "база відпочинку · Житомирщина", live: true, url: "https://chillzarichany.com.ua", img: "chill", c: "#C9A97A", tc: "#1A140C",
     d: "Онлайн-бронювання номерів, будиночків і альтанок. Заявки — власниці в Telegram, дати блокуються в календарі після підтвердження.",
     tags: ["Бронювання", "Telegram-бот", "Календар", "Google Таблиця"] },
-  { t: "VitaDent", n: "стоматологія · Чортків", live: true, url: "https://vitadent.te.ua", preview: "../demos/vitadent/v2/", c: "#8FD6CF", tc: "#0E2B2A",
+  { t: "VitaDent", n: "стоматологія · Чортків", live: true, url: "https://vitadent.te.ua", img: "vitadent", c: "#8FD6CF", tc: "#0E2B2A",
     d: "Розділи за напрямами, роботи «до / після» з повзунком, відгуки з Google і ціни, які лікар змінює сам у Google Таблиці.",
     tags: ["До / після", "Ціни з таблиці", "Відгуки", "Заставка"] },
-  { t: "Рогозянка", n: "кемпінг на Дністрі", url: "../bazy/rohozyanka/", preview: "../bazy/rohozyanka/", c: "#8CCBF5", tc: "#0A1622",
+  { t: "Рогозянка", n: "кемпінг на Дністрі", url: "../bazy/rohozyanka/", img: "rohozyanka", c: "#8CCBF5", tc: "#0A1622",
     d: "Атмосферний сайт кемпінгу: каталог послуг із фільтрами, карусель локації, фото за сезонами та заявка у WhatsApp.",
     tags: ["Каталог послуг", "WhatsApp", "Анімації"] },
-  { t: "Душа лісу", n: "база відпочинку · Тернопільщина", url: "../bazy/dusha-lisu/", preview: "../bazy/dusha-lisu/", c: "#2F3B2C", tc: "#EDEBDF",
+  { t: "Душа лісу", n: "база відпочинку · Тернопільщина", url: "../bazy/dusha-lisu/", img: "dusha-lisu", c: "#2F3B2C", tc: "#EDEBDF",
     d: "Темний преміальний дизайн для бази в лісі: будиночки з цінами, календар вільних дат і бронювання з ботом.",
     tags: ["Бронювання", "Календар", "Преміум-дизайн"] },
-  { t: "YuliArt", n: "манікюр і школа · Хмельницький", url: "../demos/yuliart/", preview: "../demos/yuliart/", c: "#EBC3C8", tc: "#2A1418",
+  { t: "YuliArt", n: "манікюр і школа · Хмельницький", url: "../demos/yuliart/", img: "yuliart", c: "#EBC3C8", tc: "#2A1418",
     d: "Сайт нейл-студії з курсами навчання, прайсом, роботами майстрів і записом.",
     tags: ["Прайс", "Курси", "Запис"] },
-  { t: "AXIS", n: "детейлінг і хімчистка авто · Житомир", url: "../axis/", preview: "../axis/", c: "#E5E5E0", tc: "#111111",
+  { t: "AXIS", n: "детейлінг і хімчистка авто · Житомир", url: "../axis/", img: "axis", c: "#E5E5E0", tc: "#111111",
     d: "Лендінг детейлінг-студії: послуги, ціни та швидкий запис.",
     tags: ["Послуги й ціни", "Запис"] }
 ];
@@ -232,7 +238,7 @@ const host = u => u.startsWith("http") ? u.replace(/^https?:\/\//, "") : "kos09.
 $("#stack").innerHTML = PROJECTS.map((p, i) => `
 <article class="card" style="--i:${i};--c:${p.c};--tc:${p.tc}"><div class="card-in">
   <div class="info">
-    <div class="num"><span>0${i + 1} / 0${PROJECTS.length}</span>${p.live ? '<span class="live"><i></i>Працює для клієнта</span>' : ""}</div>
+    <div class="num"><span>0${i + 1} / 0${PROJECTS.length}</span>${p.live ? '<span class="live"><i></i>Працює для клієнта</span>' : '<span class="live cpt">Концепт</span>'}</div>
     <h3>${p.t}</h3><div class="nic">${p.n}</div>
     <p class="d">${p.d}</p>
     <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
@@ -240,8 +246,8 @@ $("#stack").innerHTML = PROJECTS.map((p, i) => `
   </div>
   <div class="view">
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${host(p.url)}</span></div>
-      <a class="scr" href="${p.url}" target="_blank" rel="noopener" aria-label="Відкрити ${p.t}"><iframe data-src="${p.preview}" tabindex="-1" title="${p.t}" scrolling="no"></iframe></a></div>
-    <a class="phone" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.t} на телефоні"><iframe data-src="${p.preview}" tabindex="-1" title="${p.t} — телефон" scrolling="no"></iframe></a>
+      <a class="scr" href="${p.url}" target="_blank" rel="noopener" aria-label="Відкрити ${p.t}"><img src="img/${p.img}-d.jpg" alt="${p.t} — сайт на комп'ютері" width="1440" height="900" loading="${i ? "lazy" : "eager"}" decoding="async"></a></div>
+    <a class="phone" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.t} на телефоні"><img src="img/${p.img}-m.jpg" alt="${p.t} — сайт на телефоні" width="585" height="1200" loading="lazy" decoding="async"></a>
   </div>
 </div></article>`).join("");
 
@@ -250,13 +256,6 @@ $("#stack").innerHTML = PROJECTS.map((p, i) => `
 const rs = $$("#rot span"); let ri = 0;
 setInterval(() => { const prev = rs[ri]; prev.classList.remove("on"); prev.classList.add("out"); setTimeout(() => { prev.classList.add("rs"); prev.classList.remove("out"); void prev.offsetWidth; prev.classList.remove("rs"); }, 850); ri = (ri + 1) % rs.length; rs[ri].classList.add("on"); }, 1900);
 
-function fit() {
-  $$(".scr").forEach(b => b.querySelector("iframe").style.transform = `scale(${b.clientWidth / 1440})`);
-  $$(".phone").forEach(b => b.querySelector("iframe").style.transform = `scale(${b.clientWidth / 390})`);
-}
-addEventListener("resize", fit); fit();
-const lz = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll("iframe[data-src]").forEach(f => f.src = f.dataset.src); lz.unobserve(e.target); } }), { rootMargin: "600px" });
-$$(".card").forEach(c => lz.observe(c));
 
 const cards = $$(".card");
 function stackFx() {
