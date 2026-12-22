@@ -545,6 +545,7 @@ if (musPref !== "0") {
 function stopAuto() { if (autoFn) autoEvents.forEach(t => removeEventListener(t, autoFn, true)); autoFn = null; }
 function seenIntroEarly() { try { return !!sessionStorage.getItem("vd-intro"); } catch (e) { return true; } }
 
+setTimeout(() => document.body.classList.add("loaded"), 3200); /* запасний показ, якщо анімація кадрів призупинена (напр. у прев'ю) */
 /* --- заставка: раз за сесію --- */
 const intro = $("#intro"), reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let seenIntro = false; try { seenIntro = sessionStorage.getItem("vd-intro"); sessionStorage.setItem("vd-intro", "1"); } catch (e) {}
