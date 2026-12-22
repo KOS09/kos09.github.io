@@ -166,7 +166,6 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
   </div>
 </header>
 
-<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
 
 <section class="w" id="works">
   <div class="sec-h"><h2 class="rv">Обрані <span class="neon">роботи</span></h2><p class="rv">Гортайте — кожен сайт живий: це не скріни, а справжні сторінки.</p></div>
@@ -256,8 +255,6 @@ $("#stack").innerHTML = PROJECTS.map((p, i) => `
   </div>
 </div></article>`).join("");
 
-const words = ["Бази відпочинку", "ресторани", "Стоматології", "кав'ярні", "Барбершопи", "фітнес", "Автосервіси", "готелі", "Студії краси", "магазини", "Кемпінги", "ваш бізнес"];
-$("#mq").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
 
 const busy = [3, 4, 5, 11, 12, 18, 19, 20, 26], sel = [14, 15, 16];
 $("#cal").innerHTML = Array.from({ length: 28 }, (_, k) => { const d = k + 1; return `<i class="${busy.includes(d) ? "b" : sel.includes(d) ? "s" : ""}">${d}</i>`; }).join("");
