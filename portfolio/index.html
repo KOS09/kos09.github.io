@@ -120,7 +120,13 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 .ct{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:36px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:90px;color:var(--muted);font-size:14px}
 .giant{font-size:clamp(80px,21vw,330px);font-weight:800;letter-spacing:-.07em;line-height:.8;margin-top:40px;color:#16161A;user-select:none;white-space:nowrap}
-.giant em{font-style:normal;color:#1D2214}
+.giant em{font-style:normal;color:#1D2214;transition:color .1s}
+.giant.on em{color:#E4FF8A;text-shadow:0 0 6px rgba(214,255,110,.9),0 0 24px rgba(200,241,105,.7),0 0 70px rgba(200,241,105,.45),0 0 140px rgba(170,230,60,.3);animation:sign 5s infinite .9s}
+.giant.on .k{animation:signk 7s infinite 1.6s}
+@keyframes sign{0%,7%,9%,11%,60%,62%,100%{opacity:1}8%,10%,61%{opacity:.15}}
+@keyframes signk{0%,40%,44%,100%{color:#16161A;text-shadow:none}41%,43%{color:#3A3A44;text-shadow:0 0 30px rgba(255,255,255,.15)}}
+@keyframes turnon{0%{opacity:.1}10%{opacity:1}12%{opacity:.1}20%{opacity:1}22%{opacity:.2}35%,100%{opacity:1}}
+.giant.on em{animation:turnon 1s 1,sign 5s infinite 1s}
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:980px){
   .card-in{grid-template-columns:1fr;padding:30px;gap:30px;min-height:0}
@@ -205,7 +211,7 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
     </div>
     <div class="foot"><span>© <span id="y"></span> KOS.studio</span><span>Сайти для бізнесу по всій Україні</span></div>
   </div>
-  <div class="giant" aria-hidden="true">KOS<em>.studio</em></div>
+  <div class="giant" id="giant" aria-hidden="true"><span class="k">KOS</span><em>.studio</em></div>
 </section>
 
 <script>
@@ -284,6 +290,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$(".rv").forEach(x => io.observe(x));
 requestAnimationFrame(() => setTimeout(() => document.body.classList.add("ld"), 80));
 setTimeout(() => document.body.classList.add("ld"), 1200);
+const gio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); gio.disconnect(); } }), { threshold: .3 }); gio.observe($("#giant"));
 $("#y").textContent = new Date().getFullYear();
 </script>
 </body>
