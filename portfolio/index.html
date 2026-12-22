@@ -107,6 +107,17 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 .sx{border:1px solid var(--line);border-radius:28px;padding:30px 32px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .sx p{color:var(--muted);font-size:15px}
 .big{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(40px,4.4vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#E4FF8A;text-shadow:0 0 10px rgba(200,241,105,.6),0 0 30px rgba(200,241,105,.3)}
+.revs{position:relative;z-index:1;display:grid;gap:14px}
+.rvw{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:32px;padding:56px 60px 48px;overflow:hidden}
+.rvw:before{content:"“";position:absolute;right:44px;top:14px;font-family:"Unbounded","Onest",sans-serif;font-weight:700;font-size:200px;line-height:1;color:#E4FF8A;opacity:.9;text-shadow:0 0 12px rgba(200,241,105,.7),0 0 50px rgba(200,241,105,.4)}
+.rvw blockquote{position:relative;font-size:clamp(19px,1.9vw,26px);line-height:1.5;font-weight:400;letter-spacing:-.01em;max-width:960px}
+.rvw blockquote p+p{margin-top:18px}
+.rvw .who{display:flex;align-items:center;gap:16px;margin-top:38px}
+.rvw .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:"Unbounded","Onest",sans-serif;font-weight:700;font-size:20px;background:var(--acc);color:#0A0A0B;box-shadow:0 0 22px rgba(200,241,105,.45)}
+.rvw .who b{display:block;font-size:17px;font-weight:600}
+.rvw .who span{color:var(--muted);font-size:14px}
+.rvw .who a{margin-left:auto;font-size:14px;font-weight:600;color:var(--acc);border-bottom:1px solid rgba(200,241,105,.4);padding-bottom:2px}
+@media(max-width:560px){.rvw{padding:96px 24px 30px;border-radius:24px}.rvw:before{font-size:120px;left:20px;right:auto;top:14px}.rvw .who{flex-wrap:wrap}.rvw .who a{margin-left:70px}}
 .steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .st{border-top:1.5px solid var(--line);padding-top:22px;position:relative}
 .st:before{content:"";position:absolute;left:0;top:-1.5px;height:1.5px;width:0;background:var(--acc);transition:width 1.2s var(--ease) .3s}
@@ -156,7 +167,7 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 <body>
 <div class="glow" id="glow"></div>
 
-<nav><a class="lg" href="#top">KOS<em>.studio</em></a><a class="l" href="#works">Роботи</a><a class="l" href="#what">Що отримуєте</a><a class="l" href="#how">Як працюємо</a><a class="btn btn-a" href="#order">Замовити сайт</a></nav>
+<nav><a class="lg" href="#top">KOS<em>.studio</em></a><a class="l" href="#works">Роботи</a><a class="l" href="#reviews">Відгуки</a><a class="l" href="#what">Що отримуєте</a><a class="l" href="#how">Як працюємо</a><a class="btn btn-a" href="#order">Замовити сайт</a></nav>
 
 <header class="hero w" id="top">
   <div class="kick fade"><i></i>Беремо нові проєкти</div>
@@ -171,6 +182,11 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 <section class="w" id="works">
   <div class="sec-h"><h2 class="rv">Обрані <span class="neon">роботи</span></h2><p class="rv">Реальні проєкти для клієнтів і концепти — натисніть, щоб відкрити сайт.</p></div>
   <div class="stack" id="stack"></div>
+</section>
+
+<section class="w" id="reviews">
+  <div class="sec-h"><h2 class="rv">Що кажуть <span class="neon">клієнти</span></h2></div>
+  <div class="revs" id="revs"></div>
 </section>
 
 <section class="w" id="what">
@@ -256,6 +272,17 @@ $("#stack").innerHTML = PROJECTS.map((p, i) => `
 const rs = $$("#rot span"); let ri = 0;
 setInterval(() => { const prev = rs[ri]; prev.classList.remove("on"); prev.classList.add("out"); setTimeout(() => { prev.classList.add("rs"); prev.classList.remove("out"); void prev.offsetWidth; prev.classList.remove("rs"); }, 850); ri = (ri + 1) % rs.length; rs[ri].classList.add("on"); }, 1900);
 
+
+/* ВІДГУКИ: p — абзаци, who — хто, role — підпис, url — посилання на сайт */
+const REVIEWS = [
+  { who: "База відпочинку Chill", role: "с. Заричани, Житомирщина", url: "https://chillzarichany.com.ua", p: [
+    "Хочемо щиро подякувати за чудову роботу над нашим сайтом! ❤️",
+    "Від самого початку співпраця була дуже комфортною. Особливо хочеться відзначити відповідальний підхід, терпіння та уважність до всіх наших побажань. Ти завжди прислухався до наших ідей, враховував кожну деталь, пропонував свої рішення та був готовий доопрацьовувати все до бажаного результату.",
+    "Видно, що людина дійсно любить свою справу та вкладає душу в роботу. Усе виконано якісно, професійно та з увагою до деталей.",
+    "Дякуємо за нашу нову сторінку в онлайн-просторі! 💚"] }
+];
+$("#revs").innerHTML = REVIEWS.map(r => `<figure class="rvw rv"><blockquote>${r.p.map(x => `<p>${x}</p>`).join("")}</blockquote>
+<figcaption class="who"><div class="av">${r.who[0]}</div><div><b>${r.who}</b><span>${r.role}</span></div>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">Дивитися сайт ↗</a>` : ""}</figcaption></figure>`).join("");
 
 const cards = $$(".card");
 function stackFx() {
