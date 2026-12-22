@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#0A0A0B;--bg2:#131316;--line:#232328;--text:#F2F2EE;--muted:#8E8E96;--acc:#C8F169;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{font:400 16px/1.6 "Onest",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .w{width:min(1280px,100% - 40px);margin:0 auto}
@@ -22,6 +22,7 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-a{background:var(--acc);color:#0A0A0B}.btn-a:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn-w{background:#F2F2EE;color:#0A0A0B}.btn-w:hover{transform:translateY(-3px) rotate(1deg);background:#fff}
 .btn-o{border:1.5px solid var(--line);color:var(--text)}.btn-o:hover{border-color:var(--text);transform:translateY(-3px)}
 .kick{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 body:before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -147,14 +148,14 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
 <body>
 <div class="glow" id="glow"></div>
 
-<nav><a class="lg" href="#top">KOS<em>.studio</em></a><a class="l" href="#works">Роботи</a><a class="l" href="#what">Що отримуєте</a><a class="l" href="#how">Як працюємо</a><a class="btn btn-a" href="https://t.me/VBer1" target="_blank" rel="noopener">Написати</a></nav>
+<nav><a class="lg" href="#top">KOS<em>.studio</em></a><a class="l" href="#works">Роботи</a><a class="l" href="#what">Що отримуєте</a><a class="l" href="#how">Як працюємо</a><a class="btn btn-a" href="#order">Замовити сайт</a></nav>
 
 <header class="hero w" id="top">
   <div class="kick fade"><i></i>Беремо нові проєкти</div>
   <h1><span class="ln"><span>Сайти для</span></span><span class="ln"><span><span class="rot" id="rot"><span class="on">баз відпочинку</span><span>клінік</span><span>студій краси</span><span>вашого бізнесу</span></span></span></span><span class="ln"><span>які <span class="it">продають.</span></span></span></h1>
   <div class="hrow fade">
     <p>KOS.studio робить лендінги, на яких хочеться натиснути «Забронювати». Онлайн-бронювання із заявками в Telegram, ціни, які ви змінюєте самі, і демо на ваших фото — ще до оплати.</p>
-    <div class="cta"><a class="btn btn-a" href="#works">Дивитися роботи ↓</a><a class="btn btn-o" href="https://t.me/VBer1" target="_blank" rel="noopener">Обговорити проєкт</a></div>
+    <div class="cta"><a class="btn btn-a" href="#works">Дивитися роботи ↓</a><a class="btn btn-w" href="#order">Замовити сайт →</a></div>
   </div>
 </header>
 
@@ -194,14 +195,14 @@ nav .btn{height:40px;padding:0 18px;font-size:14px;margin-left:6px}
   <div class="w">
     <h2 class="rv">Ваш бізнес<br>заслуговує <span class="it">на більше.</span></h2>
     <p class="rv">Напишіть — і за кілька днів покажу демо вашого сайту.</p>
-    <div class="ct rv">
+    <div class="ct rv" id="order">
       <a class="btn btn-a" href="https://t.me/VBer1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>Telegram</a>
       <a class="btn btn-o" href="https://www.instagram.com/vbery1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram</a>
       <a class="btn btn-o" href="viber://chat?number=%2B380681287823"><svg viewBox="0 0 24 24"><path d="M12 2.5c5.5 0 9 2.8 9 8.3s-3.5 8.2-9 8.2c-.9 0-1.8-.1-2.6-.3L5.5 21v-3.6C3.8 16 3 13.8 3 10.8 3 5.3 6.5 2.5 12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.3 7.5c.4-.2.8 0 1 .4l.6 1.3c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.3 1.9 2.4 2.4l.5-.5c.2-.2.5-.3.8-.2l1.3.6c.4.2.6.6.4 1-.4.9-1.2 1.3-2.1 1.1-2.6-.6-4.6-2.6-5.2-5.2-.2-.9.2-1.7 1-2.2z" fill="currentColor"/></svg>Viber</a>
       <a class="btn btn-o" href="https://wa.me/380681287823" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg>WhatsApp</a>
       <a class="btn btn-o" href="tel:+380681287823"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>+380 68 128 78 23</a>
     </div>
-    <div class="foot"><span>© <span id="y"></span> KOS.studio</span><span>Сайти для малого бізнесу по всій Україні</span></div>
+    <div class="foot"><span>© <span id="y"></span> KOS.studio</span><span>Сайти для бізнесу по всій Україні</span></div>
   </div>
   <div class="giant" aria-hidden="true">KOS<em>.studio</em></div>
 </section>
