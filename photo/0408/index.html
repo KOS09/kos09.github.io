@@ -191,6 +191,9 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#C9C5BF;trans
 /* ---------- бронювання ---------- */
 .book>*{min-width:0}
 .fld input{width:100%;min-width:0}
+.chips button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.slots button.in{background:rgba(243,239,232,.18);border-color:rgba(243,239,232,.35)}
+.durn{color:var(--mu);font-size:13.5px;margin:-18px 0 10px;min-height:18px}
 .ppl{display:flex;align-items:center;gap:14px}
 .ppl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:24px;cursor:pointer;transition:.2s}
 .ppl button:hover{border-color:var(--tx)}
@@ -370,7 +373,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#C9C5BF;trans
 </section>
 
 <section class="sec w" id="gallery">
-  <div class="sh"><div><span class="lab rv">Роботи</span><h2 class="d rv">Знято <span class="it">у нас</span></h2></div><p class="rv">Кадри, зняті в 0408.studio. Натисніть, щоб розгорнути.</p></div>
+  <div class="sh"><div><span class="lab rv">Роботи</span><h2 class="d rv">Знято <span class="it">у нас</span></h2></div></div>
   <div class="gal" id="gal"></div>
 </section>
 
@@ -380,13 +383,13 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#C9C5BF;trans
 </section>
 
 <section class="sec w" id="book">
-  <div class="sh"><div><span class="lab rv">Онлайн</span><h2 class="d rv">Бронювання <span class="it">за хвилину</span></h2></div><p class="rv">Оберіть день, тривалість і час — адміністратор підтвердить бронь у месенджері.</p></div>
+  <div class="sh"><div><span class="lab rv">Онлайн</span><h2 class="d rv">Бронювання <span class="it">за хвилину</span></h2></div><p class="rv">Оберіть день, час і тривалість.</p></div>
   <div class="book rv">
     <div>
       <p class="st-h"><b>01</b>День</p><div class="days" id="bDays"></div>
-      <p class="st-h"><b>02</b>Тривалість</p><div class="chips" id="bDur"></div>
-      <p class="st-h"><b>03</b>Початок</p><div class="slots" id="bSlots"></div>
+      <p class="st-h"><b>02</b>Початок</p><div class="slots" id="bSlots"></div>
       <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span></div>
+      <p class="st-h" style="margin-top:30px"><b>03</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
       <p class="st-h" style="margin-top:30px"><b>04</b>Кількість людей</p>
       <div class="ppl"><button type="button" id="pM" aria-label="Менше">−</button><b id="pN">2</b><button type="button" id="pP" aria-label="Більше">+</button><span id="pH"></span></div>
     </div>
@@ -446,7 +449,7 @@ const CONFIG = {
   about: "Приходьте зі своєю ідеєю — решта вже на місці: локації, фони, світло й реквізит. Ви платите лише за час, усе інше включено.",
   halls: [
     { n: "Red", d: "Насичений червоний паперовий фон — для яскравих портретів, fashion та сміливого контенту.", size: "локація 1", feats: ["Червоний фон"], img: "img/red.jpg", c: ["#B23A32", "#962E28", "#7A241F"], lx: "35%" },
-    { n: "Metal", d: "Дзеркальна металева стіна з живими відблисками — для fashion, предметки й ефектних кадрів.", size: "локація 2", feats: ["Металеві панелі"], img: "img/metal2.jpg", c: ["#2A2A2E", "#202023", "#18181A"], lx: "60%" },
+    { n: "Metal", d: "", size: "локація 2", feats: ["Металева стіна"], img: "img/metal.jpg", c: ["#2A2A2E", "#202023", "#18181A"], lx: "60%" },
     { n: "Beige", d: "Букле, дзеркало неправильної форми й теплі текстури — для ніжних портретів і beauty-зйомок.", size: "локація 3", feats: ["Букле і дзеркало"], img: "img/beige.jpg", c: ["#B89A7C", "#A3866A", "#8E7259"], lx: "30%" },
     { n: "White", d: "Арочне вікно з видом на центр міста, біла цегла й денне світло — повітряні, чисті кадри.", size: "локація 4", feats: ["Денне світло", "Арочне вікно"], img: "img/white.jpg", c: ["#ECE9E4", "#E2DED7", "#D4CFC6"], lx: "70%" },
     { n: "Street", d: "Графічна стіна в смужку й вуличні меблі — кадри в міському стилі, не виходячи зі студії.", size: "локація 5", feats: ["Міський стиль"], img: "img/street.jpg", c: ["#8B8F94", "#767A80", "#62666B"], lx: "40%" }
@@ -459,8 +462,7 @@ const CONFIG = {
     { img: "img/g4.jpg", cap: "Фони" },
     { img: "img/g3.jpg", cap: "Світло" },
     { img: "img/g5.jpg", cap: "Beige" },
-    { img: "img/g2.jpg", cap: "White" },
-    { img: "img/metal.jpg", cap: "Чорна стіна" }
+    { img: "img/metal2.jpg", cap: "Metal" }
   ],
   /* ціни: [тривалість у хвилинах, ціна] */
   prices: [[30, 500], [60, 800], [90, 1200], [120, 1500], [150, 1800], [180, 2100]],
@@ -505,7 +507,7 @@ $("#lead").textContent = C.lead; $("#aboutP").textContent = C.about;
 
 /* зали */
 $("#track").innerHTML = C.halls.map((h, i) => `<article class="hall"><div class="pic">${h.img ? `<img src="${h.img}" alt="${h.n}" loading="lazy">` : cyc(h.c, h.lx)}<div class="tag"><span>${h.size}</span>${h.feats.map(f => `<span>${f}</span>`).join("")}</div><div class="pr">${h.price ? h.price + " ₴ / год" : "у вартості"}</div></div>
-<div class="meta"><div><span class="num">${String(i + 1).padStart(2, "0")} —</span><h3>${h.n}</h3><p>${h.d}</p></div><a class="btn btn-a bk" href="#book" data-hall="${i}">Забронювати</a></div></article>`).join("") +
+<div class="meta"><div><span class="num">${String(i + 1).padStart(2, "0")} —</span><h3>${h.n}</h3></div><a class="btn btn-a bk" href="#book" data-hall="${i}">Забронювати</a></div></article>`).join("") +
   `<article class="hall end"><a class="pic" href="#book"><div><h3 class="d" style="font-size:clamp(26px,3vw,42px)">Обрати<br><span class="it" style="color:var(--acc)">свій зал</span> →</h3></div></a></article>`;
 $("#hcT").textContent = String(C.halls.length).padStart(2, "0");
 
@@ -592,21 +594,26 @@ const DN = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"], MN = ["сі
 const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 $("#bDays").innerHTML = days.map((d, i) => `<button type="button" data-i="${i}"><small>${i === 0 ? "Сьог" : DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("");
 $("#bDur").innerHTML = DUR.map(m => `<button type="button" data-m="${m}">${durTxt(m)} · ${price(m)} ₴</button>`).join("");
-/* демо-зайнятість: у реальному сайті підтягується з Google Таблиці */
-const busyAt = (d, t) => { const x = Math.sin((d + 3) * 31 + Math.floor(t / 60) * 7.3) * 1e4; return (x - Math.floor(x)) < .25; };
+/* демо-зайнятість (по 30 хв): у реальному сайті підтягується з Google Таблиці */
+const busyAt = (d, t) => { const h = Math.floor(t / 60), x = Math.sin((d + 3) * 31 + h * 7.3) * 1e4; return (x - Math.floor(x)) < .25; };
+const isPast = t => { if (B.day !== 0) return false; const n = new Date(); return t <= n.getHours() * 60 + n.getMinutes(); };
+const fits = (st, m) => { if (st + m > C.close * 60) return false; for (let k = st; k < st + m; k += STEP) if (busyAt(B.day, k) || isPast(k)) return false; return true; };
 function renderSlots() {
-  const now = new Date(), nowM = now.getHours() * 60 + now.getMinutes(); let out = "";
-  for (let t = C.open * 60; t + B.dur <= C.close * 60; t += STEP) {
-    let dis = B.day === 0 && t <= nowM;
-    for (let k = t; k < t + B.dur && !dis; k += STEP) if (busyAt(B.day, k)) dis = true;
-    out += `<button type="button" data-t="${t}"${dis ? " disabled" : ""} class="${B.start === t ? "on" : ""}">${hm(t)}</button>`;
+  let out = "";
+  for (let t = C.open * 60; t + 60 <= C.close * 60; t += STEP) {
+    const dis = busyAt(B.day, t) || isPast(t) || !fits(t, 60);
+    const inSel = B.start != null && t > B.start && t < B.start + B.dur;
+    out += `<button type="button" data-t="${t}"${dis ? " disabled" : ""} class="${B.start === t ? "on" : inSel ? "in" : ""}">${hm(t)}</button>`;
   }
   $("#bSlots").innerHTML = out;
 }
 function total() { return price(B.dur) + Math.max(0, B.ppl - C.freePeople) * C.extraPerson; }
 function sync() {
+  if (B.start != null && !fits(B.start, B.dur)) { const ok = DUR.filter(m => fits(B.start, m)); B.dur = ok.length ? ok[ok.length - 1] : 60; }
   $$("#bDays button").forEach(b => b.classList.toggle("on", +b.dataset.i === B.day));
-  $$("#bDur button").forEach(b => b.classList.toggle("on", +b.dataset.m === B.dur));
+  $$("#bDur button").forEach(b => { const m = +b.dataset.m; b.disabled = B.start != null && !fits(B.start, m); b.classList.toggle("on", m === B.dur); });
+  const maxOk = B.start != null ? DUR.filter(m => fits(B.start, m)) : [];
+  $("#durN").textContent = B.start == null ? "Спершу оберіть час початку." : maxOk.length < DUR.length ? `З ${hm(B.start)} можна забронювати максимум ${durTxt(maxOk[maxOk.length - 1])} — далі студія зайнята.` : "";
   renderSlots();
   const d = days[B.day];
   $("#sDay").textContent = `${DN[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]}`;
@@ -617,7 +624,7 @@ function sync() {
   $("#sTot").textContent = money(total());
 }
 $("#bDays").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.day = +b.dataset.i; B.start = null; sync(); };
-$("#bDur").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.dur = +b.dataset.m; B.start = null; sync(); };
+$("#bDur").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B.dur = +b.dataset.m; sync(); };
 $("#bSlots").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B.start = +b.dataset.t; sync(); };
 $("#pM").onclick = () => { B.ppl = Math.max(1, B.ppl - 1); sync(); };
 $("#pP").onclick = () => { B.ppl = Math.min(15, B.ppl + 1); sync(); };
