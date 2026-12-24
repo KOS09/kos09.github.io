@@ -237,7 +237,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .slots button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .slots button:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
 .lg{display:flex;gap:18px;margin-top:14px;font-size:13px;color:var(--mu)}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1.5px solid var(--line)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1.5px solid #B8B4AE}
 .lg i.s{background:var(--tx);border-color:var(--tx)}
 .ex{display:grid;gap:8px;margin-top:30px}
 .ex label{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:.2s;font-size:15px}
@@ -610,7 +610,7 @@ addEventListener("resize", hSize); addEventListener("load", hSize); hSize();
 const STEP = 30, DUR = C.prices.filter(p => p[0] >= 60).map(p => p[0]).concat([240]);
 const price = m => { const f = C.prices.find(p => p[0] === m); if (f) return f[1]; const last = C.prices[C.prices.length - 1]; return last[1] + (m - last[0]) / 30 * C.extraHalfHour; };
 const B = { day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2 };
-const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+const days = Array.from({ length: 60 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
 const DN = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"], MN = ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"];
 const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 $("#bDays").innerHTML = days.map((d, i) => `<button type="button" data-i="${i}"><small>${i === 0 ? "Сьог" : DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("");
