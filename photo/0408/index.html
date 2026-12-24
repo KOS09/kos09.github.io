@@ -65,7 +65,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#C9C5BF;trans
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;transform:scale(1.08);transition:transform 2.4s var(--ease)}
 .ld .hero-bg{transform:scale(1)}
-.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55),rgba(11,11,12,.1) 40%,rgba(11,11,12,.85))}
 .vf{position:absolute;inset:96px 28px 28px;pointer-events:none;z-index:2;transition:transform .5s var(--ease)}
 .vf i{position:absolute;width:46px;height:46px;border:2px solid rgba(243,239,232,.8)}
@@ -440,26 +440,25 @@ const CONFIG = {
   address: "вул. Соборна, 56",
   mapQuery: "Рівне, вул. Соборна 56",
   hours: "щодня 09:00 – 20:00",
-  heroImage: "",
+  heroImage: "img/hero.jpg",
   h1: ["Простір", "твого <span class='it'>креативу.</span>"],
   lead: "Фотостудія в центрі Рівного з парковкою. 1 зал — 5 локацій, паперові та вінілові фони, світлотехніка й реквізит — усе вже входить у вартість оренди.",
   about: "Приходьте зі своєю ідеєю — решта вже на місці: локації, фони, світло й реквізит. Ви платите лише за час, усе інше включено.",
   halls: [
-    { n: "Red", d: "Насичений червоний фон — для яскравих портретів, fashion та сміливого контенту.", size: "локація 1", feats: ["Червоний фон"], img: "img/red.jpg", c: ["#B23A32", "#962E28", "#7A241F"], lx: "35%" },
+    { n: "Red", d: "Насичений червоний паперовий фон — для яскравих портретів, fashion та сміливого контенту.", size: "локація 1", feats: ["Червоний фон"], img: "img/red.jpg", c: ["#B23A32", "#962E28", "#7A241F"], lx: "35%" },
     { n: "Metal", d: "Чорна металева стіна й мінімалістичні меблі — для стриманих і драматичних кадрів.", size: "локація 2", feats: ["Металева стіна"], img: "img/metal.jpg", c: ["#2A2A2E", "#202023", "#18181A"], lx: "60%" },
-    { n: "Beige", d: "Теплі паперові фони й м'які текстури — для ніжних портретів, сімейних і beauty-зйомок.", size: "локація 3", feats: ["Паперові фони"], img: "img/beige.jpg", c: ["#B89A7C", "#A3866A", "#8E7259"], lx: "30%" },
-    { n: "White", d: "Світла локація з аркою, великим вікном і денним світлом — повітряні, чисті кадри.", size: "локація 4", feats: ["Денне світло", "Арка"], img: "img/white.jpg", c: ["#ECE9E4", "#E2DED7", "#D4CFC6"], lx: "70%" },
-    { n: "Street", d: "Вулична локація для кадрів у міському стилі — без виходу зі студії.", size: "локація 5", feats: ["Міський стиль"], img: "", c: ["#8B8F94", "#767A80", "#62666B"], lx: "40%" }
+    { n: "Beige", d: "Букле, дзеркало неправильної форми й теплі текстури — для ніжних портретів і beauty-зйомок.", size: "локація 3", feats: ["Букле і дзеркало"], img: "img/beige.jpg", c: ["#B89A7C", "#A3866A", "#8E7259"], lx: "30%" },
+    { n: "White", d: "Арочне вікно з видом на центр міста, біла цегла й денне світло — повітряні, чисті кадри.", size: "локація 4", feats: ["Денне світло", "Арочне вікно"], img: "img/white.jpg", c: ["#ECE9E4", "#E2DED7", "#D4CFC6"], lx: "70%" },
   ],
   feats: [["5", "локацій в одному залі", "Red, Metal, Beige, White і Street — усі ваші на час броні."], ["800 ₴", "за годину", "Усі локації, фони, світло й реквізит — уже в ціні."], ["55", "хвилин — студійна година", "5 хвилин адміністратор готує локації до наступної зйомки."], ["6", "людей без доплат", "Кожна наступна людина — лише +50 ₴."], ],
   equipment: ["5 локацій", "Парковка поруч", "Паперові фони", "Вінілові фони", "Світлотехніка", "Весь реквізит", "Капці та бахіли", "Скотч для взуття"],
   gallery: [
-    { img: "img/p-dark.jpg", cap: "Metal" },
-    { img: "img/red.jpg", cap: "Red" },
-    { img: "img/p-bw.jpg", cap: "White" },
-    { img: "img/white.jpg", cap: "White" },
-    { img: "img/metal.jpg", cap: "Metal" },
-    { img: "img/beige.jpg", cap: "Beige" }
+    { img: "img/g1.jpg", cap: "White" },
+    { img: "img/backdrop.jpg", cap: "Фони" },
+    { img: "img/g4.jpg", cap: "Фони" },
+    { img: "img/g3.jpg", cap: "Світло" },
+    { img: "img/g5.jpg", cap: "Beige" },
+    { img: "img/g2.jpg", cap: "White" }
   ],
   /* ціни: [тривалість у хвилинах, ціна] */
   prices: [[30, 500], [60, 800], [90, 1200], [120, 1500], [150, 1800], [180, 2100]],
