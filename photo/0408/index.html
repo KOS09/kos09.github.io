@@ -516,7 +516,7 @@ $("#feats").innerHTML = C.feats.map(f => `<div class="ft"><b>${f[0]}</b><h3>${f[
 $("#eq").innerHTML = C.equipment.map(e => `<span class="rv">${e}</span>`).join("");
 
 /* галерея */
-$("#gal").innerHTML = C.gallery.map((g, i) => `<div class="gi rv" data-i="${i}">${g.img ? `<img src="${g.img}" alt="${g.cap || ""}" loading="lazy">` : `<div style="--ar:${g.ar}">${cyc(g.c, i % 2 ? "65%" : "30%", i % 3 !== 2)}</div>`}${g.cap ? `<span class="cap">${g.cap}</span>` : ""}</div>`).join("");
+$("#gal").innerHTML = C.gallery.map((g, i) => `<div class="gi rv" data-i="${i}">${g.img ? `<img src="${g.img}" alt="${g.cap || ""}" loading="lazy">` : `<div style="--ar:${g.ar}">${cyc(g.c, i % 2 ? "65%" : "30%", i % 3 !== 2)}</div>`}</div>`).join("");
 $("#gal").addEventListener("click", e => {
   const gi = e.target.closest(".gi"); if (!gi) return; const g = C.gallery[gi.dataset.i];
   $("#lbIn").innerHTML = g.img ? `<img src="${g.img}" alt="">` : cyc(g.c, "35%"); $("#lb").classList.add("on"); flash();
