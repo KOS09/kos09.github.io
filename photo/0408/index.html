@@ -217,7 +217,15 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .chips button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
 .chips button:hover{border-color:#9A968F}
 .chips button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:30px;scrollbar-width:none}
+.dw{position:relative;margin-bottom:30px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x proximity;cursor:grab}
+.days.drag{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}.days.drag button{pointer-events:none}
+.days button{scroll-snap-align:start}
+.da{position:absolute;top:0;height:76px;width:46px;z-index:2;border:0;cursor:pointer;font-size:30px;line-height:1;color:var(--tx);display:flex;align-items:center;transition:opacity .25s}
+.da.l{left:0;justify-content:flex-start;padding-left:4px;background:linear-gradient(90deg,var(--bg2) 55%,transparent)}
+.da.r{right:0;justify-content:flex-end;padding-right:4px;background:linear-gradient(270deg,var(--bg2) 55%,transparent)}
+.da.off{opacity:0;pointer-events:none}
+.da:hover{color:var(--acc)}
 .days::-webkit-scrollbar{display:none}
 .days button{flex:0 0 66px;height:76px;border-radius:18px;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.2s}
 .days button small{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
@@ -397,7 +405,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
   <div class="sh"><div><span class="lab rv">Онлайн</span><h2 class="d rv">Бронювання <span class="it">за хвилину</span></h2></div><p class="rv">Оберіть день, час і тривалість.</p></div>
   <div class="book rv">
     <div>
-      <p class="st-h"><b>01</b>День</p><div class="days" id="bDays"></div>
+      <p class="st-h"><b>01</b>День</p><div class="dw"><button type="button" class="da l" id="dPrev" aria-label="Попередні дні">‹</button><div class="days" id="bDays"></div><button type="button" class="da r" id="dNext" aria-label="Наступні дні">›</button></div>
       <p class="st-h"><b>02</b>Початок</p><div class="slots" id="bSlots"></div>
       <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span></div>
       <p class="st-h" style="margin-top:30px"><b>03</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
@@ -672,6 +680,20 @@ let sq = 0;
 addEventListener("scroll", () => { if (sq) return; sq = requestAnimationFrame(() => { sq = 0; $("#hdr").classList.toggle("sc", scrollY > 40); $("#mbar").classList.toggle("on", scrollY > innerHeight * .7); hScroll(); }); }, { passive: true });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
 $$(".rv").forEach(x => io.observe(x));
+
+/* гортання дат: стрілки, колесо, перетягування */
+(() => {
+  const el = $("#bDays"), pv = $("#dPrev"), nx = $("#dNext");
+  const upd = () => { pv.classList.toggle("off", el.scrollLeft < 4); nx.classList.toggle("off", el.scrollLeft + el.clientWidth > el.scrollWidth - 4); };
+  const step = () => Math.max(220, el.clientWidth * .7);
+  pv.onclick = () => el.scrollBy({ left: -step() }); nx.onclick = () => el.scrollBy({ left: step() });
+  el.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  el.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) { const max = el.scrollWidth - el.clientWidth; if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max)) return; e.preventDefault(); el.style.scrollBehavior = "auto"; el.scrollLeft += e.deltaY; el.style.scrollBehavior = ""; } }, { passive: false });
+  let x0 = 0, s0 = 0, down = false, moved = false;
+  el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft; });
+  addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add("drag"); } if (moved) el.scrollLeft = s0 - dx; });
+  addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => el.classList.remove("drag"), 0); });
+})();
 </script>
 </body>
 </html>
