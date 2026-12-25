@@ -140,7 +140,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .hall p{color:var(--mu);margin-top:12px;max-width:520px;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hall .bk{flex:none;height:46px;padding:0 20px;font-size:14px}
 .hall.hend{flex-basis:min(34vw,420px);display:flex;align-items:flex-start}
-.hall.hend .pic{display:grid;place-items:center;background:var(--bg2);border:1px dashed #CFCBC5;width:100%;aspect-ratio:auto;height:calc(min(64vw,820px,(100vh - 480px) * 1.6) / 1.6)}
+.hall.hend .pic{display:grid;place-items:center;background:var(--bg2);border:1px dashed #CFCBC5;width:100%;aspect-ratio:auto;height:calc((100vh - 480px))}
 .hall.hend h3{text-align:center}
 .prog{height:2px;background:var(--line);margin-top:24px;position:relative}
 .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:0}
@@ -346,6 +346,7 @@ body:not(.mo) header:not(.sc) .burg{border-color:rgba(243,239,232,.4)}
 body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before,body:not(.mo) header:not(.sc) .burg:after{background:#F3EFE8}
 .mo header{background:var(--bg)}
 .hall .tag span,.gi .cap{color:#F3EFE8}
+@media(min-width:821px){.hall.hend{margin-top:140px;border-top:1px solid var(--line);padding-top:100px;text-align:center;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -694,6 +695,9 @@ $$(".rv").forEach(x => io.observe(x));
   addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add("drag"); } if (moved) el.scrollLeft = s0 - dx; });
   addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => el.classList.remove("drag"), 0); });
 })();
+
+/* мобільний лічильник залів при свайпі */
+track.addEventListener("scroll", () => { if (innerWidth > 820) return; const hs = [...track.querySelectorAll(".hall:not(.hend)")], c = track.scrollLeft + track.clientWidth / 2; let k = 0, d = 1e9; hs.forEach((h, i) => { const m = Math.abs(h.offsetLeft + h.offsetWidth / 2 - c); if (m < d) { d = m; k = i; } }); $("#hcN").textContent = String(k + 1).padStart(2, "0"); }, { passive: true });
 </script>
 </body>
 </html>
