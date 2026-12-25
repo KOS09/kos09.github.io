@@ -17,8 +17,9 @@
  *  6) Після ЗМІНИ коду: Розгорнути → Керувати розгортаннями → ✏ → Версія: нова → Розгорнути.
  *
  * ЯК ЦЕ ПРАЦЮЄ ДЛЯ АДМІНІСТРАТОРА:
- *  • Заявка з сайту з'являється рядком «нова» і приходить у Telegram. Цей час одразу зайнятий на сайті.
- *  • «✅ Підтвердити» / «❌ Скасувати» під заявкою (або статус у таблиці). Скасовано — час знову вільний.
+ *  • Заявка з сайту з'являється рядком «нова» і приходить у Telegram. На сайті час ще ВІЛЬНИЙ.
+ *  • «✅ Підтвердити» — час стає зайнятим на сайті. «❌ Скасувати» — заявка закрита, час вільний.
+ *    (Можна й вручну: статус у таблиці «підтверджено» / «скасовано».)
  *  • Бронь з Instagram чи телефону: додайте рядок вручну — Дата (2026-12-31), Початок (14:00), Кінець (16:00),
  *    Статус «підтверджено». Закрити час/день — так само, в «Ім'я» напишіть «Закрито».
  *  • Сайт отримує тільки зайняті проміжки часу — без імен і телефонів.
@@ -41,7 +42,7 @@ const SHEET_NAME = 'Бронювання';
 const TZ = 'Europe/Kiev';
 const STEP = 30;
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
-const FREE_STATUSES = ['скасовано'];
+const BUSY_STATUSES = ['підтверджено', 'завершено', ''];   // зайнятим на сайті вважається лише підтверджене (і рядки без статусу)
 const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram'];
 const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12 };
 
@@ -131,7 +132,7 @@ function busy_() {
   sh.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues().forEach(r => {
     const status = String(r[COL.STATUS]).trim().toLowerCase();
     const date = normDate_(r[COL.DATE]);
-    if (!date || date < today || FREE_STATUSES.indexOf(status) !== -1) return;
+    if (!date || date < today || BUSY_STATUSES.indexOf(status) === -1) return;
     let a = toMin_(r[COL.START]), b = toMin_(r[COL.END]);
     if (a == null && b == null) { a = 0; b = 24 * 60; }          // без часу — закрито весь день
     if (a == null || b == null || b <= a) return;
@@ -231,7 +232,7 @@ function handleTelegram_(e) {
 
   if (!found) { tg_('answerCallbackQuery', { callback_query_id: cb.id, text: 'Заявку не знайдено в таблиці', show_alert: true }); return; }
   const who = cb.from.first_name || cb.from.username || '';
-  const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО' : '❌ СКАСОВАНО — час знову вільний на сайті';
+  const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО — час закрито на сайті' : '❌ СКАСОВАНО';
   const time = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
   const base = String(cb.message.text || '').split('\n\n—')[0];
   // оновлюємо це повідомлення в усіх чатах (особистий + група)

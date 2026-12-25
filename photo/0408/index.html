@@ -364,6 +364,18 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 .okm dl{background:var(--bg2);border-radius:18px;padding:14px 18px;margin:0 0 22px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
 .okm dt{color:var(--mu)}.okm dd{margin:0;text-align:right;font-weight:600}
 .okm button{width:100%;height:52px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:700;font-size:15px;cursor:pointer}
+
+/* стан «заявку надіслано» у правій картці */
+#sDone .bdg{display:inline-flex;align-items:center;gap:8px;background:rgba(30,158,69,.12);color:#1E9E45;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+#sDone .bdg i{width:8px;height:8px;border-radius:50%;background:#1E9E45;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+#sDone h3{margin:16px 0 6px}
+#sDone p{color:var(--mu);font-size:15px;margin:0 0 18px}
+#sDone .wait{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border-radius:16px;padding:14px 16px;margin:18px 0;font-size:14.5px;color:var(--tx)}
+#sDone .wait b{display:block;margin-bottom:2px}
+#sDone .wait span{color:var(--mu)}
+#sDone .again{width:100%;height:52px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--tx);font-weight:700;font-size:15px;cursor:pointer}
+#sDone .again:hover{border-color:var(--tx)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -431,6 +443,8 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <div class="ppl"><button type="button" id="pM" aria-label="Менше">−</button><b id="pN">2</b><button type="button" id="pP" aria-label="Більше">+</button><span id="pH"></span></div>
     </div>
     <form class="sum" id="bForm" novalidate>
+      <div id="sDone" hidden></div>
+      <div id="sForm">
       <h3>Ваша бронь</h3>
       <dl><dt>Дата</dt><dd id="sDay">—</dd><dt>Час</dt><dd id="sTime">оберіть початок</dd><dt>Тривалість</dt><dd id="sDur">—</dd><dt>Людей</dt><dd id="sPpl">—</dd></dl>
       <div class="tot"><span>Разом</span><b id="sTot">0 ₴</b></div>
@@ -440,6 +454,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <p class="st-h" id="chH" style="margin:14px 0 8px">Надіслати бронь у</p>
       <div class="ch" id="bCh"></div>
       <p class="msg" id="bMsg"></p>
+      </div>
     </form>
   </div>
 </section>
@@ -698,6 +713,17 @@ function showOk(n, demo, info) {
 $("#okB").onclick = () => $("#okm").classList.remove("on");
 $("#okm").onclick = e => { if (e.target.id === "okm") $("#okm").classList.remove("on"); };
 addEventListener("keydown", e => { if (e.key === "Escape") $("#okm").classList.remove("on"); });
+
+function showDone(n, demo, data) {
+  $("#sDone").innerHTML = `<span class="bdg"><i></i>Заявку надіслано</span>
+    <h3>Дякуємо, ${n.replace(/</g, "&lt;")}!</h3>
+    <p>${demo ? "Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram." : "Ми отримали вашу заявку."}</p>
+    <dl>${data.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+    <div class="wait"><span style="font-size:20px">⏳</span><div><b>Очікує підтвердження</b><span>Адміністратор зателефонує або напише вам, щоб підтвердити бронь. Час закріплюється за вами після підтвердження.</span></div></div>
+    <button type="button" class="again" id="bAgain">Нова заявка</button>`;
+  $("#sForm").hidden = true; $("#sDone").hidden = false;
+  $("#bAgain").onclick = () => { $("#sDone").hidden = true; $("#sForm").hidden = false; B.start = null; sync(); };
+}
 $("#bCh").onclick = e => {
   const btn = e.target.closest("button"); if (!btn) return;
   const m = $("#bMsg"), n = $("#bName").value.trim(), ph = $("#bPhone").value.trim(); m.className = "msg";
@@ -706,10 +732,10 @@ $("#bCh").onclick = e => {
   flash();
   const txt = `Бронювання ${C.name}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
   const k = btn.dataset.ch;
-  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Людей", B.ppl], ["Разом", money(total())]];
+  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]];
   if (k === "bk" && !C.backendUrl) {
     flash(); m.textContent = "";
-    showOk(n, true, info());
+    const d0 = info(); showOk(n, true, d0); showDone(n, true, d0); $("#bName").value = ""; $("#bPhone").value = "";
     return;
   }
   if (k === "bk") {
@@ -718,9 +744,9 @@ $("#bCh").onclick = e => {
     fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => {
         if (j.ok) {
-          m.textContent = ""; showOk(n, false, snap); $("#bName").value = ""; $("#bPhone").value = "";
-          const key = iso(days[B.day]); BUSY = BUSY || {}; (BUSY[key] = BUSY[key] || []).push([B.start, B.start + B.dur]); B.start = null; sync(); loadBusy();
-        } else if (j.error === "busy") { m.textContent = "Цей час щойно зайняли — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
+          m.textContent = ""; showOk(n, false, snap); showDone(n, false, snap); $("#bName").value = ""; $("#bPhone").value = "";
+          loadBusy();
+        } else if (j.error === "busy") { m.textContent = "Цей час уже заброньовано — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
         else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";
         else m.textContent = "Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.";
       }).catch(() => { m.textContent = "Немає зв'язку. Спробуйте ще раз або зателефонуйте нам."; })
