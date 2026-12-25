@@ -350,6 +350,20 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 .hall .tag span,.gi .cap{color:#F3EFE8}
 @media(min-width:821px){.hall.hend{margin-top:140px;border-top:1px solid var(--line);padding-top:100px;text-align:center;overflow:hidden}}
 .hall img[src$="grey.jpg"]{object-position:50% 78%}
+
+/* вікно «заявку надіслано» */
+.okm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(11,11,12,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.okm.on{opacity:1;pointer-events:auto}
+.okm .box{background:var(--bg);border-radius:28px;padding:34px 30px 26px;width:min(420px,100%);text-align:center;transform:translateY(20px) scale(.96);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.okm.on .box{transform:none}
+.okm .ic{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.okm .ic svg{width:34px;height:34px;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .5s .25s}
+.okm.on .ic svg{stroke-dashoffset:0}
+.okm h3{font-family:"Oswald","Inter",sans-serif;font-size:32px;text-transform:uppercase;line-height:1.1;margin:0 0 8px}
+.okm p{color:var(--mu);margin:0 0 20px;font-size:15px}
+.okm dl{background:var(--bg2);border-radius:18px;padding:14px 18px;margin:0 0 22px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.okm dt{color:var(--mu)}.okm dd{margin:0;text-align:right;font-weight:600}
+.okm button{width:100%;height:52px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:700;font-size:15px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -453,6 +467,13 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 <div class="lb" id="lb"><div id="lbIn"></div></div>
 <div class="mbar" id="mbar"></div>
 
+<div class="okm" id="okm" role="dialog" aria-modal="true" aria-labelledby="okT"><div class="box">
+  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h3 id="okT">Заявку надіслано!</h3>
+  <p id="okP"></p>
+  <dl id="okD"></dl>
+  <button type="button" id="okB">Добре</button>
+</div></div>
 <script>
 /* ================= НАЛАШТУВАННЯ СТУДІЇ ================= */
 const CONFIG = {
@@ -668,6 +689,15 @@ if (C.email) CH.push(["em", "Пошта", '<svg viewBox="0 0 24 24" fill="none" 
 if (!CH.length) CH.push(["em", "Надіслати заявку", ""]);
 CH.splice(0, CH.length, ["bk", "Надіслати заявку", ""]); $("#chH").style.display = "none";
 $("#bCh").innerHTML = CH.map(([k, t, ic]) => `<button type="button" class="${k}" data-ch="${k}">${ic}${t}</button>`).join("");
+
+function showOk(n, demo, info) {
+  $("#okP").textContent = demo ? `Дякуємо, ${n}! Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram.` : `Дякуємо, ${n}! Адміністратор зв'яжеться з вами найближчим часом, щоб підтвердити бронь.`;
+  $("#okD").innerHTML = info.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+  $("#okm").classList.add("on");
+}
+$("#okB").onclick = () => $("#okm").classList.remove("on");
+$("#okm").onclick = e => { if (e.target.id === "okm") $("#okm").classList.remove("on"); };
+addEventListener("keydown", e => { if (e.key === "Escape") $("#okm").classList.remove("on"); });
 $("#bCh").onclick = e => {
   const btn = e.target.closest("button"); if (!btn) return;
   const m = $("#bMsg"), n = $("#bName").value.trim(), ph = $("#bPhone").value.trim(); m.className = "msg";
@@ -676,18 +706,19 @@ $("#bCh").onclick = e => {
   flash();
   const txt = `Бронювання ${C.name}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
   const k = btn.dataset.ch;
+  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Людей", B.ppl], ["Разом", money(total())]];
   if (k === "bk" && !C.backendUrl) {
-    flash(); m.className = "msg ok";
-    m.textContent = `Дякуємо, ${n}! Це демо: у робочій версії заявка одразу приходить адміністратору в Telegram з кнопками «Підтвердити / Скасувати».`;
+    flash(); m.textContent = "";
+    showOk(n, true, info());
     return;
   }
   if (k === "bk") {
-    btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
+    const snap = info(); btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
     const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, website: $("#bHp") ? $("#bHp").value : "" };
     fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => {
         if (j.ok) {
-          m.className = "msg ok"; m.textContent = `Дякуємо, ${n}! Заявку надіслано — адміністратор зв'яжеться з вами для підтвердження.`;
+          m.textContent = ""; showOk(n, false, snap); $("#bName").value = ""; $("#bPhone").value = "";
           const key = iso(days[B.day]); BUSY = BUSY || {}; (BUSY[key] = BUSY[key] || []).push([B.start, B.start + B.dur]); B.start = null; sync(); loadBusy();
         } else if (j.error === "busy") { m.textContent = "Цей час щойно зайняли — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
         else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";
