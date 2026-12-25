@@ -205,6 +205,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .ch button:hover{transform:translateY(-2px)}
 .ch svg{width:20px;height:20px}
 .ch .tg{background:#2AABEE;color:#fff}.ch .wa{background:#25D366;color:#fff}.ch .em{background:var(--tx);color:var(--bg)}
+.ch .bk{background:var(--acc);color:#fff;grid-column:1/-1}.ch .bk:disabled{opacity:.6}
 .prt{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 .prt .pc{padding:36px}
 .prow{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
@@ -421,7 +422,8 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <div class="tot"><span>Разом</span><b id="sTot">0 ₴</b></div>
       <div class="fld"><input id="bName" placeholder="Ваше ім'я" autocomplete="name"></div>
       <div class="fld"><input id="bPhone" type="tel" placeholder="Телефон" autocomplete="tel"></div>
-      <p class="st-h" style="margin:14px 0 8px">Надіслати бронь у</p>
+      <input id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="st-h" id="chH" style="margin:14px 0 8px">Надіслати бронь у</p>
       <div class="ch" id="bCh"></div>
       <p class="msg" id="bMsg"></p>
     </form>
@@ -459,7 +461,8 @@ const CONFIG = {
   city: "Рівне",
   phone: "+380 68 288 29 25",
   telegram: "+380682882925",    // username без @ або номер з + (тоді текст броні копіюється)
-  whatsapp: "380682882925",     // номер без + (бронь відкриється в WhatsApp)
+  whatsapp: "380682882925",
+  backendUrl: "",               // URL /exec з Google Apps Script (photo/_backend/Code.gs): живий розклад + заявки в Telegram     // номер без + (бронь відкриється в WhatsApp)
   email: "",                    // пошта для броні (відкриється лист із даними)
   instagram: "https://instagram.com/0408.studio",
   address: "вул. Соборна, 56",
@@ -619,7 +622,13 @@ const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 $("#bDays").innerHTML = days.map((d, i) => `<button type="button" data-i="${i}"><small>${i === 0 ? "Сьог" : DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("");
 $("#bDur").innerHTML = DUR.map(m => `<button type="button" data-m="${m}">${durTxt(m)} · ${price(m)} ₴</button>`).join("");
 /* демо-зайнятість (по 30 хв): у реальному сайті підтягується з Google Таблиці */
-const busyAt = (d, t) => { const h = Math.floor(t / 60), x = Math.sin((d + 3) * 31 + h * 7.3) * 1e4; return (x - Math.floor(x)) < .25; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+let BUSY = null;   // { "2026-12-26": [[600,720], ...] } з Google Таблиці
+const busyAt = (d, t) => {
+  if (C.backendUrl) return !BUSY ? false : (BUSY[iso(days[d])] || []).some(([a, b]) => t >= a && t < b);
+  const h = Math.floor(t / 60), x = Math.sin((d + 3) * 31 + h * 7.3) * 1e4; return (x - Math.floor(x)) < .25;
+};
+const loadBusy = () => fetch(C.backendUrl).then(r => r.json()).then(j => { if (j.ok) { BUSY = j.busy || {}; sync(); } }).catch(() => {});
 const isPast = t => { if (B.day !== 0) return false; const n = new Date(); return t <= n.getHours() * 60 + n.getMinutes(); };
 const fits = (st, m) => { if (st + m > C.close * 60) return false; for (let k = st; k < st + m; k += STEP) if (busyAt(B.day, k) || isPast(k)) return false; return true; };
 function renderSlots() {
@@ -657,6 +666,7 @@ if (C.telegram) CH.push(["tg", "Telegram", '<svg viewBox="0 0 24 24"><path fill=
 if (C.whatsapp) CH.push(["wa", "WhatsApp", '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4z"/></svg>']);
 if (C.email) CH.push(["em", "Пошта", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>']);
 if (!CH.length) CH.push(["em", "Надіслати заявку", ""]);
+if (C.backendUrl) { CH.splice(0, CH.length, ["bk", "Забронювати", ""]); $("#chH").style.display = "none"; }
 $("#bCh").innerHTML = CH.map(([k, t, ic]) => `<button type="button" class="${k}" data-ch="${k}">${ic}${t}</button>`).join("");
 $("#bCh").onclick = e => {
   const btn = e.target.closest("button"); if (!btn) return;
@@ -665,7 +675,23 @@ $("#bCh").onclick = e => {
   if (!n || ph.replace(/\D/g, "").length < 9) { m.textContent = "Вкажіть ім'я та номер телефону."; return; }
   flash();
   const txt = `Бронювання ${C.name}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
-  const k = btn.dataset.ch; m.className = "msg ok";
+  const k = btn.dataset.ch;
+  if (k === "bk") {
+    btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
+    const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, website: $("#bHp") ? $("#bHp").value : "" };
+    fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(r => r.json()).then(j => {
+        if (j.ok) {
+          m.className = "msg ok"; m.textContent = `Дякуємо, ${n}! Заявку надіслано — адміністратор зв'яжеться з вами для підтвердження.`;
+          const key = iso(days[B.day]); BUSY = BUSY || {}; (BUSY[key] = BUSY[key] || []).push([B.start, B.start + B.dur]); B.start = null; sync(); loadBusy();
+        } else if (j.error === "busy") { m.textContent = "Цей час щойно зайняли — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
+        else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";
+        else m.textContent = "Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.";
+      }).catch(() => { m.textContent = "Немає зв'язку. Спробуйте ще раз або зателефонуйте нам."; })
+      .finally(() => { btn.disabled = false; });
+    return;
+  }
+  m.className = "msg ok";
   let url = "";
   if (k === "tg" && C.telegram.startsWith("+")) { try { navigator.clipboard.writeText(txt); } catch (er) {} m.textContent = "Текст броні скопійовано — вставте його в чат і надішліть."; setTimeout(() => location.href = `https://t.me/${C.telegram}`, 900); return; }
   if (k === "tg") url = `https://t.me/${C.telegram}?text=${encodeURIComponent(txt)}`;
@@ -675,6 +701,7 @@ $("#bCh").onclick = e => {
   else m.textContent = `Дякуємо, ${n}! Адміністратор зв'яжеться з вами для підтвердження.`;
 };
 sync();
+if (C.backendUrl) { loadBusy(); setInterval(() => { if (!document.hidden) loadBusy(); }, 60000); }
 
 /* ---------- шапка, меню, появи ---------- */
 $("#burg").onclick = () => document.body.classList.toggle("mo");
