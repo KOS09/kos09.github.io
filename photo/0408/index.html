@@ -496,6 +496,7 @@ const CONFIG = {
   tagline: "простір твого креативу",
   city: "Рівне",
   phone: "+380 68 288 29 25",
+  phone2: "+380 73 300 28 24",   // другий номер (порожньо = без нього)
   telegram: "+380682882925",    // username без @ або номер з + (тоді текст броні копіюється)
   whatsapp: "380682882925",
   backendUrl: "https://script.google.com/macros/s/AKfycbxtYqU9a32HV5vDeb4__JOqmgaUVcR5ul4Wllh3EdsSpMFEORIjEM2YB1VGZJb36Jn_1g/exec",               // URL /exec з Google Apps Script (photo/_backend/Code.gs): живий розклад + заявки в Telegram
@@ -605,8 +606,8 @@ const IC = {
   tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>'
 };
 $("#endP").textContent = `Забронюйте час онлайн або зателефонуйте — підкажемо, яка локація підійде під вашу ідею.`;
-$("#ct").innerHTML = `<a class="btn btn-r" href="#book">Забронювати</a>` + (C.telegram ? `<a class="btn btn-o" href="https://t.me/${C.telegram}" target="_blank" rel="noopener">${IC.tg}Telegram</a>` : "") + (C.instagram ? `<a class="btn btn-o" href="${C.instagram}" target="_blank" rel="noopener">${IC.ig}Instagram</a>` : "") + `<a class="btn btn-o" href="${tel(C.phone)}">${IC.tel}${C.phone}</a>`;
-$("#inf").innerHTML = `<div><small>Адреса</small><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.mapQuery)}" target="_blank" rel="noopener">${C.address}, ${C.city} ↗</a></div><div><small>Графік</small><p>${C.hours}</p></div><div><small>Телефон</small><a href="${tel(C.phone)}">${C.phone}</a></div>`;
+$("#ct").innerHTML = `<a class="btn btn-r" href="#book">Забронювати</a>` + (C.telegram ? `<a class="btn btn-o" href="https://t.me/${C.telegram}" target="_blank" rel="noopener">${IC.tg}Telegram</a>` : "") + (C.instagram ? `<a class="btn btn-o" href="${C.instagram}" target="_blank" rel="noopener">${IC.ig}Instagram</a>` : "") + `<a class="btn btn-o" href="${tel(C.phone)}">${IC.tel}${C.phone}</a>` + (C.phone2 ? `<a class="btn btn-o" href="${tel(C.phone2)}">${IC.tel}${C.phone2}</a>` : "");
+$("#inf").innerHTML = `<div><small>Адреса</small><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.mapQuery)}" target="_blank" rel="noopener">${C.address}, ${C.city} ↗</a></div><div><small>Графік</small><p>${C.hours}</p></div><div><small>Телефон</small><a href="${tel(C.phone)}">${C.phone}</a>${C.phone2 ? `<br><a href="${tel(C.phone2)}">${C.phone2}</a>` : ""}</div>`;
 $("#big").innerHTML = `<span style="display:inline-block">${C.name}</span>`;
 function fitBig() { const b = $("#big"); b.style.fontSize = "100px"; const k = (innerWidth - 24) / b.firstChild.getBoundingClientRect().width; b.style.fontSize = Math.min(300, 100 * k) + "px"; }
 addEventListener("resize", fitBig); document.fonts && document.fonts.ready.then(fitBig); fitBig();
