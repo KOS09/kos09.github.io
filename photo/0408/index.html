@@ -139,9 +139,9 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .hall .num{font-family:"Oswald","Inter",sans-serif;font-style:normal;font-size:24px;color:var(--mu)}
 .hall p{color:var(--mu);margin-top:12px;max-width:520px;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hall .bk{flex:none;height:46px;padding:0 20px;font-size:14px}
-.hall.end{flex-basis:min(34vw,420px);display:flex;align-items:flex-start}
-.hall.end .pic{display:grid;place-items:center;background:var(--bg2);border:1px dashed #CFCBC5;width:100%;aspect-ratio:auto;height:calc((100vh - 480px))}
-.hall.end h3{text-align:center}
+.hall.hend{flex-basis:min(34vw,420px);display:flex;align-items:flex-start}
+.hall.hend .pic{display:grid;place-items:center;background:var(--bg2);border:1px dashed #CFCBC5;width:100%;aspect-ratio:auto;height:calc(min(64vw,820px,(100vh - 480px) * 1.6) / 1.6)}
+.hall.hend h3{text-align:center}
 .prog{height:2px;background:var(--line);margin-top:24px;position:relative}
 .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:0}
 
@@ -307,8 +307,8 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
   .hs{position:static;height:auto;display:block}
   .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scrollbar-width:none}
   .track::-webkit-scrollbar{display:none}
-  .hall{flex-basis:84vw;scroll-snap-align:center}.hall.end .pic{height:auto;aspect-ratio:3/4}.hs-top{padding-top:0}
-  .hall.end{flex-basis:60vw}
+  .hall{flex-basis:84vw;scroll-snap-align:center}.hall.hend .pic{height:52.5vw;aspect-ratio:auto}.hs-top{padding-top:0}
+  .hall.hend{flex-basis:60vw}
   .hall .meta{flex-direction:column}
   .prog{display:none}
   .two{grid-template-columns:1fr}
@@ -529,7 +529,7 @@ $("#lead").textContent = C.lead; $("#aboutP").textContent = C.about;
 /* зали */
 $("#track").innerHTML = C.halls.map((h, i) => `<article class="hall"><div class="pic">${h.img ? `<img src="${h.img}" alt="${h.n}" loading="lazy">` : cyc(h.c, h.lx)}<div class="pr">${h.price ? h.price + " ₴ / год" : "у вартості"}</div></div>
 <div class="meta"><div><span class="num">${String(i + 1).padStart(2, "0")} —</span><h3>${h.n}</h3></div><a class="btn btn-a bk" href="#book" data-hall="${i}">Забронювати</a></div></article>`).join("") +
-  `<article class="hall end"><a class="pic" href="#book"><div><h3 class="d" style="font-size:clamp(26px,3vw,42px)">Обрати<br><span class="it" style="color:var(--acc)">свій зал</span> →</h3></div></a></article>`;
+  `<article class="hall hend"><a class="pic" href="#book"><div><h3 class="d" style="font-size:clamp(26px,3vw,42px)">Обрати<br><span class="it" style="color:var(--acc)">свій зал</span> →</h3></div></a></article>`;
 $("#hcT").textContent = String(C.halls.length).padStart(2, "0");
 
 /* переваги */
