@@ -36,7 +36,7 @@ const MAX_PEOPLE = 10;                     // максимум людей на �
 const MAX_MINUTES = 240;
 const DAYS_AHEAD = 60;
 const NOTIFY_EMAIL = '';
-const PREPAY_PERCENT = 50;                // передоплата, % від суми (має збігатися з CONFIG.pay.percent на сайті)                    // копія заявок на пошту; порожньо = без листів
+const PREPAY_PERCENT = 50;                // передоплата за замовчуванням, % (клієнт на сайті обирає 50 або 100)                    // копія заявок на пошту; порожньо = без листів
 
 /* ---------- далі без потреби не чіпати ---------- */
 
@@ -71,7 +71,7 @@ function doGet(e) {
   catch (err) { return json_({ ok: false, error: 'server' }); }
 }
 
-// POST (text/plain) JSON: { date:"2026-12-26", start:600, dur:120, ppl:3, name, phone, note, website }
+// POST (text/plain) JSON: { date:"2026-12-26", start:600, dur:120, ppl:3, pp:50|100, name, phone, note, website }
 function doPost(e) {
   if (e && e.parameter && e.parameter.tg) return handleTelegram_(e);
   const lock = LockService.getScriptLock();
@@ -110,7 +110,8 @@ function doPost(e) {
     row[COL.ID] = Utilities.getUuid().slice(0, 8);
     row[COL.TG] = '';
     row[COL.NOTE] = String(d.note || '').trim().slice(0, 600);
-    row[COL.PAY] = PREPAY_PERCENT ? `очікується ${Math.round(sum * PREPAY_PERCENT / 100)} грн` : '';
+    const pct = [50, 100].indexOf(+d.pp) !== -1 ? +d.pp : PREPAY_PERCENT;
+    row[COL.PAY] = pct ? `очікується ${Math.round(sum * pct / 100)} грн (${pct}%)` : '';
     const sh = sheet_();
     [COL.NOTE, COL.PAY].forEach(c => { if (sh.getRange(1, c + 1).getValue() !== HEADERS[c]) sh.getRange(1, c + 1).setValue(HEADERS[c]).setFontWeight('bold').setBackground('#f3e4e1'); });
     sh.appendRow(row);
@@ -120,7 +121,7 @@ function doPost(e) {
 
     const sent = notify_(row);
     if (sent.length) sh.getRange(rowNum, COL.TG + 1).setValue(JSON.stringify(sent));
-    return json_({ ok: true, sum: sum, id: row[COL.ID], prepay: PREPAY_PERCENT ? Math.round(sum * PREPAY_PERCENT / 100) : 0 });
+    return json_({ ok: true, sum: sum, id: row[COL.ID], prepay: pct ? Math.round(sum * pct / 100) : 0 });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'server' });
@@ -141,7 +142,7 @@ function paid_(d) {
   if (i === -1) return json_({ ok: false, error: 'id' });
   const r = vals[i], when = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
   if (/повідомив/.test(r[COL.PAY])) return json_({ ok: true });
-  const amount = (String(r[COL.PAY]).match(/\d+/) || [''])[0];
+  const amount = (String(r[COL.PAY]).match(/\d+/) || [''])[0];  // перша цифра — сума
   sh.getRange(i + 2, COL.PAY + 1).setValue(`клієнт повідомив про оплату ${when}` + (amount ? ` (${amount} грн)` : ''));
   let msgs = []; try { msgs = JSON.parse(r[COL.TG] || '[]'); } catch (e) {}
   const text = `💳 Клієнт повідомив про оплату — ${when}\n${r[COL.NAME]}, ${r[COL.DATE].split('-').reverse().join('.')} ${r[COL.START]}–${r[COL.END]}` + (amount ? `\nСума: ${amount} грн` : '') + `\nПеревірте надходження і натисніть «✅ Підтвердити».`;

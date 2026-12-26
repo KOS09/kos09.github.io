@@ -392,6 +392,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 .pay small{color:var(--mu);font-size:13px;line-height:1.45}.cardn span{white-space:nowrap;font-size:15px}.pay .msg:empty{display:none}
 .pay .jar{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:#000;color:#fff;font-weight:700}
 .pay .paid{height:50px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;cursor:pointer}.pay .paid:disabled{opacity:.7}
+.ppw{margin:-4px 0 18px}.ppl-h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:8px}#bPP{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bPP button{justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -464,6 +465,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <h3>Ваша бронь</h3>
       <dl><dt>Дата</dt><dd id="sDay">—</dd><dt>Час</dt><dd id="sTime">оберіть початок</dd><dt>Тривалість</dt><dd id="sDur">—</dd><dt>Людей</dt><dd id="sPpl">—</dd></dl>
       <div class="tot"><span>Разом</span><b id="sTot">0 ₴</b></div>
+      <div class="ppw" id="ppW" hidden><p class="ppl-h">Передоплата</p><div class="chips" id="bPP"><button type="button" data-p="50"></button><button type="button" data-p="100"></button></div></div>
       <div class="fld"><input id="bName" placeholder="Ваше ім'я" autocomplete="name"></div>
       <div class="fld"><input id="bPhone" type="tel" placeholder="Телефон" autocomplete="tel"></div>
       <div class="fld"><textarea id="bNote" rows="3" maxlength="600" placeholder="Коментар до зйомки: ідея, реквізит, побажання (необов'язково)"></textarea></div>
@@ -676,7 +678,8 @@ addEventListener("resize", hSize); addEventListener("load", hSize); hSize();
 /* ---------- бронювання ---------- */
 const STEP = 30, DUR = C.prices.filter(p => p[0] >= 60).map(p => p[0]).concat([240]);
 const price = m => { const f = C.prices.find(p => p[0] === m); if (f) return f[1]; const last = C.prices[C.prices.length - 1]; return last[1] + (m - last[0]) / 30 * C.extraHalfHour; };
-const B = { day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2 };
+const B = { day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2, pp: (C.pay && C.pay.percent) || 50 };
+const PAYON = !!(C.pay && (C.pay.card || C.pay.jar));
 const days = Array.from({ length: 60 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
 const DN = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"], MN = ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"];
 const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
@@ -703,6 +706,7 @@ function renderSlots() {
 }
 function total() { return price(B.dur) + Math.max(0, B.ppl - C.freePeople) * C.extraPerson; }
 function sync() {
+  if (PAYON) { $("#ppW").hidden = false; $$("#bPP button").forEach(b => { const pc = +b.dataset.p; b.textContent = `${pc}% · ${money(Math.round(total() * pc / 100))}`; b.classList.toggle("on", pc === B.pp); }); }
   if (B.start != null && !fits(B.start, B.dur)) { const ok = DUR.filter(m => fits(B.start, m)); B.dur = ok.length ? ok[ok.length - 1] : 60; }
   $$("#bDays button").forEach(b => b.classList.toggle("on", +b.dataset.i === B.day));
   $$("#bDur button").forEach(b => { const m = +b.dataset.m; b.disabled = B.start != null && !fits(B.start, m); b.classList.toggle("on", m === B.dur); });
@@ -720,6 +724,7 @@ function sync() {
   $("#sTot").textContent = money(total());
 }
 $("#bDays").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.day = +b.dataset.i; B.start = null; sync(); };
+$("#bPP").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.pp = +b.dataset.p; sync(); };
 $("#bDur").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B.dur = +b.dataset.m; sync(); };
 $("#bSlots").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B.start = +b.dataset.t; sync(); };
 $("#pM").onclick = () => { B.ppl = Math.max(1, B.ppl - 1); sync(); };
@@ -746,7 +751,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") $("#okm").classList.r
 function showDone(n, demo, data, bk) {
   const P = C.pay || {}, hasPay = !demo && (P.card || P.jar) && bk && bk.prepay;
   const payHtml = hasPay ? `<div class="pay">
-      <div class="pay-h"><span>Передоплата ${P.percent}%</span><b>${money(bk.prepay)}</b></div>
+      <div class="pay-h"><span>${bk.pct === 100 ? "Оплата 100%" : `Передоплата ${bk.pct}%`}</span><b>${money(bk.prepay)}</b></div>
       ${P.card ? `<div class="cardn"><span>${P.card}</span><button type="button" id="cpCard">Копіювати</button></div>${P.receiver ? `<small>Отримувач: ${P.receiver}</small>` : ""}` : ""}
       ${P.jar ? `<a class="jar" href="${P.jar}" target="_blank" rel="noopener">Оплатити через Monobank</a>` : ""}
       <small>У призначенні платежу вкажіть ваше ім'я та дату зйомки.</small>
@@ -782,19 +787,19 @@ $("#bCh").onclick = e => {
   flash();
   const txt = `Бронювання ${C.name}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
   const k = btn.dataset.ch;
-  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]];
+  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]].concat(PAYON ? [["Передоплата", `${B.pp}% · ${money(Math.round(total() * B.pp / 100))}`]] : []);
   if (k === "bk" && !C.backendUrl) {
     flash(); m.textContent = "";
     const d0 = info(); showOk(n, true, d0); showDone(n, true, d0); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
     return;
   }
   if (k === "bk") {
-    const snap = info(), tot0 = total(); btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
-    const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, note: $("#bNote").value.trim(), website: $("#bHp") ? $("#bHp").value : "" };
+    const snap = info(), tot0 = total(), pp0 = B.pp; btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
+    const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, pp: pp0, name: n, phone: ph, note: $("#bNote").value.trim(), website: $("#bHp") ? $("#bHp").value : "" };
     fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => {
         if (j.ok) {
-          m.textContent = ""; const bk = { id: j.id, prepay: j.prepay || ((C.pay && C.pay.percent) ? Math.round(tot0 * C.pay.percent / 100) : 0) }; showOk(n, false, snap, bk); showDone(n, false, snap, bk); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
+          m.textContent = ""; const bk = { id: j.id, pct: pp0, prepay: j.prepay || Math.round(tot0 * pp0 / 100) }; showOk(n, false, snap, bk); showDone(n, false, snap, bk); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
           loadBusy();
         } else if (j.error === "busy") { m.textContent = "Цей час уже заброньовано — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
         else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";
