@@ -34,7 +34,8 @@ const EXTRA_HALF_HOUR = 300;                // кожні наступні 30 х
 const FREE_PEOPLE = 6, EXTRA_PERSON = 50;   // до 6 людей без доплати, далі +50 грн/люд.
 const MAX_MINUTES = 240;
 const DAYS_AHEAD = 60;
-const NOTIFY_EMAIL = '';                    // копія заявок на пошту; порожньо = без листів
+const NOTIFY_EMAIL = '';
+const PREPAY_PERCENT = 50;                // передоплата, % від суми (має збігатися з CONFIG.pay.percent на сайті)                    // копія заявок на пошту; порожньо = без листів
 
 /* ---------- далі без потреби не чіпати ---------- */
 
@@ -43,8 +44,8 @@ const TZ = 'Europe/Kiev';
 const STEP = 30;
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const BUSY_STATUSES = ['підтверджено', 'завершено', ''];   // зайнятим на сайті вважається лише підтверджене (і рядки без статусу)
-const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram', 'Коментар'];
-const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12, NOTE: 13 };
+const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram', 'Коментар', 'Передоплата'];
+const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12, NOTE: 13, PAY: 14 };
 
 function setup() {
   const sh = sheet_();
@@ -76,6 +77,7 @@ function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.website) return json_({ ok: true });
+    if (d.action === 'paid') return paid_(d);
     const name = String(d.name || '').trim().slice(0, 80);
     const digits = String(d.phone || '').replace(/\D/g, '').replace(/^0(\d{9})$/, '380$1');
     if (name.length < 2) return json_({ ok: false, error: 'name' });
@@ -107,8 +109,9 @@ function doPost(e) {
     row[COL.ID] = Utilities.getUuid().slice(0, 8);
     row[COL.TG] = '';
     row[COL.NOTE] = String(d.note || '').trim().slice(0, 600);
+    row[COL.PAY] = PREPAY_PERCENT ? `очікується ${Math.round(sum * PREPAY_PERCENT / 100)} грн` : '';
     const sh = sheet_();
-    if (sh.getRange(1, COL.NOTE + 1).getValue() !== HEADERS[COL.NOTE]) sh.getRange(1, COL.NOTE + 1).setValue(HEADERS[COL.NOTE]).setFontWeight('bold').setBackground('#f3e4e1');
+    [COL.NOTE, COL.PAY].forEach(c => { if (sh.getRange(1, c + 1).getValue() !== HEADERS[c]) sh.getRange(1, c + 1).setValue(HEADERS[c]).setFontWeight('bold').setBackground('#f3e4e1'); });
     sh.appendRow(row);
     const rowNum = sh.getLastRow();
     SpreadsheetApp.flush();
@@ -116,13 +119,34 @@ function doPost(e) {
 
     const sent = notify_(row);
     if (sent.length) sh.getRange(rowNum, COL.TG + 1).setValue(JSON.stringify(sent));
-    return json_({ ok: true, sum: sum });
+    return json_({ ok: true, sum: sum, id: row[COL.ID], prepay: PREPAY_PERCENT ? Math.round(sum * PREPAY_PERCENT / 100) : 0 });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'server' });
   } finally {
     try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+
+/* клієнт натиснув на сайті «Я оплатив(ла)» */
+function paid_(d) {
+  const id = String(d.id || '').slice(0, 20);
+  if (!id) return json_({ ok: false, error: 'id' });
+  const sh = sheet_(), last = sh.getLastRow();
+  if (last < 2) return json_({ ok: false, error: 'id' });
+  const vals = sh.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues();
+  const i = vals.findIndex(r => r[COL.ID] === id);
+  if (i === -1) return json_({ ok: false, error: 'id' });
+  const r = vals[i], when = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
+  if (/повідомив/.test(r[COL.PAY])) return json_({ ok: true });
+  const amount = (String(r[COL.PAY]).match(/\d+/) || [''])[0];
+  sh.getRange(i + 2, COL.PAY + 1).setValue(`клієнт повідомив про оплату ${when}` + (amount ? ` (${amount} грн)` : ''));
+  let msgs = []; try { msgs = JSON.parse(r[COL.TG] || '[]'); } catch (e) {}
+  const text = `💳 Клієнт повідомив про оплату — ${when}\n${r[COL.NAME]}, ${r[COL.DATE].split('-').reverse().join('.')} ${r[COL.START]}–${r[COL.END]}` + (amount ? `\nСума: ${amount} грн` : '') + `\nПеревірте надходження і натисніть «✅ Підтвердити».`;
+  if (msgs.length) msgs.forEach(([chat, mid]) => { try { tg_('sendMessage', { chat_id: chat, text: text, reply_to_message_id: mid }); } catch (e) {} });
+  else chats_().forEach(chat => { try { tg_('sendMessage', { chat_id: chat, text: text }); } catch (e) {} });
+  return json_({ ok: true });
 }
 
 /* ---------- логіка ---------- */
@@ -162,6 +186,7 @@ function notify_(row, buttons) {
     `📞 ${row[COL.PHONE]}`,
     row[COL.SUM] ? `💰 ${Number(row[COL.SUM]).toLocaleString('uk-UA')} грн` : '',
     row[COL.NOTE] ? `💬 ${row[COL.NOTE]}` : '',
+    row[COL.PAY] ? `💳 Передоплата: ${row[COL.PAY]}` : '',
     '',
     `Таблиця: ${SpreadsheetApp.getActive().getUrl()}`,
   ].filter(x => x !== undefined && x !== null).join('\n').replace(/\n{3,}/g, '\n\n');

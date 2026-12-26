@@ -384,6 +384,14 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 #sDone .again:hover{border-color:var(--tx)}
 .pre-n{font-size:13px;color:var(--mu);margin-top:10px;line-height:1.5}
 .fld textarea{width:100%;min-width:0;resize:vertical;min-height:84px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);font-size:15px;line-height:1.5;outline:none;transition:border-color .2s}.fld textarea:focus{border-color:var(--tx)}.fld textarea::placeholder{color:#9A968F}
+
+.pay{border:1.5px solid var(--tx);border-radius:18px;padding:16px;margin:4px 0 18px;display:grid;gap:10px}
+.pay-h{display:flex;justify-content:space-between;align-items:baseline}.pay-h span{font-weight:600}.pay-h b{font-family:"Oswald",sans-serif;font-size:28px}
+.cardn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg2);border-radius:12px;padding:12px 14px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.cardn button{border:0;background:var(--tx);color:var(--bg);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pay small{color:var(--mu);font-size:13px;line-height:1.45}.cardn span{white-space:nowrap;font-size:15px}.pay .msg:empty{display:none}
+.pay .jar{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:#000;color:#fff;font-weight:700}
+.pay .paid{height:50px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;cursor:pointer}.pay .paid:disabled{opacity:.7}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -510,6 +518,12 @@ const CONFIG = {
   telegram: "+380733002824",    // username без @ або номер з + (тоді текст броні копіюється)
   whatsapp: "380733002824",
   backendUrl: "https://script.google.com/macros/s/AKfycbxtYqU9a32HV5vDeb4__JOqmgaUVcR5ul4Wllh3EdsSpMFEORIjEM2YB1VGZJb36Jn_1g/exec",               // URL /exec з Google Apps Script (photo/_backend/Code.gs): живий розклад + заявки в Telegram
+  pay: {                        // передоплата на сайті (порожні card і jar = блок оплати не показується)
+    percent: 50,
+    card: "",                    // номер картки, напр. "4441 1144 0000 0000"
+    receiver: "",                // отримувач, напр. "Олена К."
+    jar: ""                      // посилання на банку Monobank (send.monobank.ua/jar/...)
+  },
   email: "",                    // пошта для броні (відкриється лист із даними)
   instagram: "https://instagram.com/0408.studio",
   address: "вул. Соборна, 56",
@@ -716,24 +730,47 @@ if (!CH.length) CH.push(["em", "Надіслати заявку", ""]);
 CH.splice(0, CH.length, ["bk", "Надіслати заявку", ""]); $("#chH").style.display = "none";
 $("#bCh").innerHTML = CH.map(([k, t, ic]) => `<button type="button" class="${k}" data-ch="${k}">${ic}${t}</button>`).join("");
 
-function showOk(n, demo, info) {
-  $("#okP").textContent = demo ? `Дякуємо, ${n}! Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram.` : `Дякуємо, ${n}! Адміністратор зв'яжеться з вами найближчим часом. Бронь підтверджується після передоплати.`;
+function showOk(n, demo, info, bk) {
+  const P = C.pay || {}, hasPay = !demo && (P.card || P.jar) && bk && bk.prepay;
+  $("#okP").textContent = demo ? `Дякуємо, ${n}! Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram.` : hasPay ? `Дякуємо, ${n}! Щоб закріпити час, внесіть передоплату ${money(bk.prepay)} — реквізити в картці бронювання.` : `Дякуємо, ${n}! Адміністратор зв'яжеться з вами найближчим часом. Бронь підтверджується після передоплати.`;
   $("#okD").innerHTML = info.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+  $("#okB").textContent = hasPay ? "До оплати" : "Добре";
   $("#okm").classList.add("on");
 }
-$("#okB").onclick = () => $("#okm").classList.remove("on");
+$("#okB").onclick = () => { $("#okm").classList.remove("on"); if ($("#bPaid")) $("#sDone").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("#okm").onclick = e => { if (e.target.id === "okm") $("#okm").classList.remove("on"); };
 addEventListener("keydown", e => { if (e.key === "Escape") $("#okm").classList.remove("on"); });
 
-function showDone(n, demo, data) {
+function showDone(n, demo, data, bk) {
+  const P = C.pay || {}, hasPay = !demo && (P.card || P.jar) && bk && bk.prepay;
+  const payHtml = hasPay ? `<div class="pay">
+      <div class="pay-h"><span>Передоплата ${P.percent}%</span><b>${money(bk.prepay)}</b></div>
+      ${P.card ? `<div class="cardn"><span>${P.card}</span><button type="button" id="cpCard">Копіювати</button></div>${P.receiver ? `<small>Отримувач: ${P.receiver}</small>` : ""}` : ""}
+      ${P.jar ? `<a class="jar" href="${P.jar}" target="_blank" rel="noopener">Оплатити через Monobank</a>` : ""}
+      <small>У призначенні платежу вкажіть ваше ім'я та дату зйомки.</small>
+      <button type="button" class="paid" id="bPaid">Я оплатив(ла)</button>
+      <p class="msg" id="payMsg"></p>
+    </div>` : "";
   $("#sDone").innerHTML = `<span class="bdg"><i></i>Заявку надіслано</span>
     <h3>Дякуємо, ${n.replace(/</g, "&lt;")}!</h3>
-    <p>${demo ? "Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram." : "Ми отримали вашу заявку."}</p>
+    <p>${demo ? "Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram." : hasPay ? "Залишився один крок — внесіть передоплату, щоб закріпити час." : "Ми отримали вашу заявку."}</p>
     <dl>${data.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
-    <div class="wait"><span style="font-size:20px">⏳</span><div><b>Очікує підтвердження</b><span>Адміністратор зателефонує або напише вам, щоб узгодити передоплату 50% або 100%. Час закріплюється за вами після передоплати.</span></div></div>
+    ${payHtml}
+    <div class="wait"><span style="font-size:20px">⏳</span><div><b>Очікує підтвердження</b><span>${hasPay ? "Після оплати адміністратор перевірить надходження й підтвердить бронь. Час закріплюється за вами після передоплати." : "Адміністратор зателефонує або напише вам, щоб узгодити передоплату 50% або 100%. Час закріплюється за вами після передоплати."}</span></div></div>
     <button type="button" class="again" id="bAgain">Нова заявка</button>`;
   $("#sForm").hidden = true; $("#sDone").hidden = false;
   $("#bAgain").onclick = () => { $("#sDone").hidden = true; $("#sForm").hidden = false; B.start = null; sync(); };
+  if (!hasPay) return;
+  const cp = $("#cpCard");
+  if (cp) cp.onclick = () => { const t = P.card.replace(/\s/g, ""); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { cp.textContent = "Скопійовано ✓"; setTimeout(() => cp.textContent = "Копіювати", 2000); }).catch(() => { cp.textContent = "Виділіть номер"; }); };
+  $("#bPaid").onclick = () => {
+    const b = $("#bPaid"), pm = $("#payMsg"); b.disabled = true; pm.className = "msg"; pm.textContent = "Надсилаємо…";
+    fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paid", id: bk.id }) })
+      .then(r => r.json()).then(j => {
+        if (j.ok) { pm.className = "msg ok"; pm.textContent = "Дякуємо! Адміністратор перевірить оплату й підтвердить бронь."; b.textContent = "Оплату позначено ✓"; }
+        else { pm.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть нам."; b.disabled = false; }
+      }).catch(() => { pm.textContent = "Немає зв'язку. Спробуйте ще раз."; b.disabled = false; });
+  };
 }
 $("#bCh").onclick = e => {
   const btn = e.target.closest("button"); if (!btn) return;
@@ -750,12 +787,12 @@ $("#bCh").onclick = e => {
     return;
   }
   if (k === "bk") {
-    const snap = info(); btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
+    const snap = info(), tot0 = total(); btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
     const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, note: $("#bNote").value.trim(), website: $("#bHp") ? $("#bHp").value : "" };
     fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => {
         if (j.ok) {
-          m.textContent = ""; showOk(n, false, snap); showDone(n, false, snap); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
+          m.textContent = ""; const bk = { id: j.id, prepay: j.prepay || ((C.pay && C.pay.percent) ? Math.round(tot0 * C.pay.percent / 100) : 0) }; showOk(n, false, snap, bk); showDone(n, false, snap, bk); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
           loadBusy();
         } else if (j.error === "busy") { m.textContent = "Цей час уже заброньовано — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
         else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";
