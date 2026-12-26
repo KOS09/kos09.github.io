@@ -32,6 +32,7 @@ const OPEN = 9, CLOSE = 20;                 // години роботи
 const PRICES = [[30, 500], [60, 800], [90, 1200], [120, 1500], [150, 1800], [180, 2100]];  // [хвилин, грн]
 const EXTRA_HALF_HOUR = 300;                // кожні наступні 30 хв після останнього пункту
 const FREE_PEOPLE = 6, EXTRA_PERSON = 50;   // до 6 людей без доплати, далі +50 грн/люд.
+const MAX_PEOPLE = 10;                     // максимум людей на зйомці
 const MAX_MINUTES = 240;
 const DAYS_AHEAD = 60;
 const NOTIFY_EMAIL = '';
@@ -89,7 +90,7 @@ function doPost(e) {
     if (!(start >= OPEN * 60) || start % STEP || !(dur >= 60) || dur % STEP || dur > MAX_MINUTES || start + dur > CLOSE * 60)
       return json_({ ok: false, error: 'time' });
     if (date === today) { const n = new Date(), now = +Utilities.formatDate(n, TZ, 'H') * 60 + +Utilities.formatDate(n, TZ, 'm'); if (start <= now) return json_({ ok: false, error: 'time' }); }
-    const ppl = Math.max(1, Math.min(30, parseInt(d.ppl, 10) || 1));
+    const ppl = Math.max(1, Math.min(MAX_PEOPLE, parseInt(d.ppl, 10) || 1));
 
     lock.waitLock(15000);
     if ((busy_()[date] || []).some(([a, b]) => start < b && a < start + dur)) return json_({ ok: false, error: 'busy' });
