@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Фотостудія</title>
-<meta name="description" content="">
+<title>0408.studio — фотостудія в Рівному · онлайн-бронювання</title>
+<meta name="description" content="Фотостудія 0408.studio в центрі Рівного: 5 локацій, фони, світло й реквізит у вартості. Оберіть день і час та забронюйте онлайн.">
+<link rel="canonical" href="https://0408studio.com.ua/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="0408.studio — фотостудія в Рівному">
+<meta property="og:description" content="5 локацій, фони, світло й реквізит у вартості. Онлайн-бронювання.">
+<meta property="og:image" content="https://0408studio.com.ua/img/og.jpg">
+<meta property="og:url" content="https://0408studio.com.ua/">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230B0B0C'/><circle cx='32' cy='32' r='15' fill='none' stroke='%23F3EFE8' stroke-width='5'/><circle cx='32' cy='32' r='5' fill='%23FF3B2F'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -562,7 +568,7 @@ const cyc = (c, lx, prop = true, px) => `<div class="cyc" style="--c1:${c[0]};--
 })();
 
 /* ---------- контент ---------- */
-document.title = `${C.name} — фотостудія у місті ${C.city}`;
+document.title = `${C.name} — фотостудія в Рівному · онлайн-бронювання`;
 $('meta[name="description"]').content = `${C.name} — фотостудія у місті ${C.city}, ${C.address}. Усі локації, фони, світло й реквізит у вартості. Оренда від ${C.prices[1][1]} ₴/год, онлайн-бронювання.`;
 $("#lgName").textContent = C.name;
 $("#heroBg").innerHTML = C.heroImage ? `<img src="${C.heroImage}" alt="${C.name}">` : cyc(C.halls[0].c, "84%", true, "68%");
