@@ -382,6 +382,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 #sDone .wait span{color:var(--mu)}
 #sDone .again{width:100%;height:52px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--tx);font-weight:700;font-size:15px;cursor:pointer}
 #sDone .again:hover{border-color:var(--tx)}
+.pre-n{font-size:13px;color:var(--mu);margin-top:10px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -460,6 +461,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <p class="st-h" id="chH" style="margin:14px 0 8px">Надіслати бронь у</p>
       <div class="ch" id="bCh"></div>
       <p class="msg" id="bMsg"></p>
+      <p class="pre-n">Бронь підтверджується після передоплати 50% або 100%. Адміністратор зв'яжеться з вами після заявки.</p>
       </div>
     </form>
   </div>
@@ -713,7 +715,7 @@ CH.splice(0, CH.length, ["bk", "Надіслати заявку", ""]); $("#chH"
 $("#bCh").innerHTML = CH.map(([k, t, ic]) => `<button type="button" class="${k}" data-ch="${k}">${ic}${t}</button>`).join("");
 
 function showOk(n, demo, info) {
-  $("#okP").textContent = demo ? `Дякуємо, ${n}! Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram.` : `Дякуємо, ${n}! Адміністратор зв'яжеться з вами найближчим часом, щоб підтвердити бронь.`;
+  $("#okP").textContent = demo ? `Дякуємо, ${n}! Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram.` : `Дякуємо, ${n}! Адміністратор зв'яжеться з вами найближчим часом. Бронь підтверджується після передоплати.`;
   $("#okD").innerHTML = info.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
   $("#okm").classList.add("on");
 }
@@ -726,7 +728,7 @@ function showDone(n, demo, data) {
     <h3>Дякуємо, ${n.replace(/</g, "&lt;")}!</h3>
     <p>${demo ? "Це демо — у робочій версії заявка одразу приходить адміністратору в Telegram." : "Ми отримали вашу заявку."}</p>
     <dl>${data.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
-    <div class="wait"><span style="font-size:20px">⏳</span><div><b>Очікує підтвердження</b><span>Адміністратор зателефонує або напише вам, щоб підтвердити бронь. Час закріплюється за вами після підтвердження.</span></div></div>
+    <div class="wait"><span style="font-size:20px">⏳</span><div><b>Очікує підтвердження</b><span>Адміністратор зателефонує або напише вам, щоб узгодити передоплату 50% або 100%. Час закріплюється за вами після передоплати.</span></div></div>
     <button type="button" class="again" id="bAgain">Нова заявка</button>`;
   $("#sForm").hidden = true; $("#sDone").hidden = false;
   $("#bAgain").onclick = () => { $("#sDone").hidden = true; $("#sForm").hidden = false; B.start = null; sync(); };
