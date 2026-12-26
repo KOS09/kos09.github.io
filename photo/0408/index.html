@@ -383,6 +383,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 #sDone .again{width:100%;height:52px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--tx);font-weight:700;font-size:15px;cursor:pointer}
 #sDone .again:hover{border-color:var(--tx)}
 .pre-n{font-size:13px;color:var(--mu);margin-top:10px;line-height:1.5}
+.fld textarea{width:100%;min-width:0;resize:vertical;min-height:84px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);font-size:15px;line-height:1.5;outline:none;transition:border-color .2s}.fld textarea:focus{border-color:var(--tx)}.fld textarea::placeholder{color:#9A968F}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 </style>
 </head>
@@ -457,6 +458,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
       <div class="tot"><span>Разом</span><b id="sTot">0 ₴</b></div>
       <div class="fld"><input id="bName" placeholder="Ваше ім'я" autocomplete="name"></div>
       <div class="fld"><input id="bPhone" type="tel" placeholder="Телефон" autocomplete="tel"></div>
+      <div class="fld"><textarea id="bNote" rows="3" maxlength="600" placeholder="Коментар до зйомки: ідея, реквізит, побажання (необов'язково)"></textarea></div>
       <input id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="st-h" id="chH" style="margin:14px 0 8px">Надіслати бронь у</p>
       <div class="ch" id="bCh"></div>
@@ -744,16 +746,16 @@ $("#bCh").onclick = e => {
   const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]];
   if (k === "bk" && !C.backendUrl) {
     flash(); m.textContent = "";
-    const d0 = info(); showOk(n, true, d0); showDone(n, true, d0); $("#bName").value = ""; $("#bPhone").value = "";
+    const d0 = info(); showOk(n, true, d0); showDone(n, true, d0); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
     return;
   }
   if (k === "bk") {
     const snap = info(); btn.disabled = true; m.className = "msg"; m.textContent = "Надсилаємо…";
-    const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, website: $("#bHp") ? $("#bHp").value : "" };
+    const body = { date: iso(days[B.day]), start: B.start, dur: B.dur, ppl: B.ppl, name: n, phone: ph, note: $("#bNote").value.trim(), website: $("#bHp") ? $("#bHp").value : "" };
     fetch(C.backendUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => {
         if (j.ok) {
-          m.textContent = ""; showOk(n, false, snap); showDone(n, false, snap); $("#bName").value = ""; $("#bPhone").value = "";
+          m.textContent = ""; showOk(n, false, snap); showDone(n, false, snap); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
           loadBusy();
         } else if (j.error === "busy") { m.textContent = "Цей час уже заброньовано — оберіть інший, будь ласка."; B.start = null; loadBusy(); }
         else if (j.error === "phone") m.textContent = "Перевірте номер телефону (формат 0XX XXX XX XX).";

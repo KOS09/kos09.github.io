@@ -43,8 +43,8 @@ const TZ = 'Europe/Kiev';
 const STEP = 30;
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const BUSY_STATUSES = ['підтверджено', 'завершено', ''];   // зайнятим на сайті вважається лише підтверджене (і рядки без статусу)
-const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram'];
-const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12 };
+const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram', 'Коментар'];
+const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12, NOTE: 13 };
 
 function setup() {
   const sh = sheet_();
@@ -69,7 +69,7 @@ function doGet(e) {
   catch (err) { return json_({ ok: false, error: 'server' }); }
 }
 
-// POST (text/plain) JSON: { date:"2026-12-26", start:600, dur:120, ppl:3, name, phone, website }
+// POST (text/plain) JSON: { date:"2026-12-26", start:600, dur:120, ppl:3, name, phone, note, website }
 function doPost(e) {
   if (e && e.parameter && e.parameter.tg) return handleTelegram_(e);
   const lock = LockService.getScriptLock();
@@ -106,7 +106,9 @@ function doPost(e) {
     row[COL.SOURCE] = 'сайт';
     row[COL.ID] = Utilities.getUuid().slice(0, 8);
     row[COL.TG] = '';
+    row[COL.NOTE] = String(d.note || '').trim().slice(0, 600);
     const sh = sheet_();
+    if (sh.getRange(1, COL.NOTE + 1).getValue() !== HEADERS[COL.NOTE]) sh.getRange(1, COL.NOTE + 1).setValue(HEADERS[COL.NOTE]).setFontWeight('bold').setBackground('#f3e4e1');
     sh.appendRow(row);
     const rowNum = sh.getLastRow();
     SpreadsheetApp.flush();
@@ -159,6 +161,7 @@ function notify_(row, buttons) {
     `🙋 ${row[COL.NAME]}`,
     `📞 ${row[COL.PHONE]}`,
     row[COL.SUM] ? `💰 ${Number(row[COL.SUM]).toLocaleString('uk-UA')} грн` : '',
+    row[COL.NOTE] ? `💬 ${row[COL.NOTE]}` : '',
     '',
     `Таблиця: ${SpreadsheetApp.getActive().getUrl()}`,
   ].filter(x => x !== undefined && x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
