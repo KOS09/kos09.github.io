@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брендування АЗС під ключ — УРА Престиж</title>
+<meta name="description" content="Стели з LED-табло цін, брендування навісів, ТРК, магазину й навігації АЗС. Дизайн, власне виробництво та монтаж — УРА Престиж.">
+<meta property="og:title" content="Брендування АЗС під ключ — УРА Престиж">
+<meta property="og:description" content="Стели, табло цін, навіси, ТРК, магазин і навігація. Від проєкту до монтажу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --paper:#F5F4F1; --grey:#E7E5E0; --grey2:#C9C6BF; --stone:#8C8983;
+  --graphite:#2E2D2B; --ink:#1B1B1A; --mu:#6E6B66;
+  --wood:#A8764A; --wood2:#C99B6C; --wood3:#7B5334;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+.u{font-family:"Unbounded","Inter",sans-serif;letter-spacing:-.01em}
+.wood{background:
+  repeating-linear-gradient(92deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px,rgba(0,0,0,.05) 9px 10px,transparent 10px 23px),
+  repeating-linear-gradient(88deg,rgba(0,0,0,.06) 0 1px,transparent 1px 37px),
+  linear-gradient(100deg,var(--wood2),var(--wood) 45%,var(--wood3))}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mu)}
+.tag:before{content:"";width:26px;height:2px;background:var(--wood)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer;border:0}
+.btn-d{background:var(--graphite);color:#fff}.btn-d:hover{background:var(--wood3);transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--grey2);color:var(--ink);background:transparent}.btn-o:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.sc{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--grey)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mk{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Unbounded";font-weight:700;font-size:13px}
+.logo b{font-family:"Unbounded";font-weight:700;font-size:15px;letter-spacing:.02em;display:block;line-height:1.1}
+.logo small{font-size:11px;color:var(--mu);letter-spacing:.14em;text-transform:uppercase}
+nav.mn{display:flex;gap:6px}
+nav.mn a{font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;color:#4A4844;transition:.2s}
+nav.mn a:hover{background:var(--paper);color:var(--ink)}
+.hd .btn{height:44px;padding:0 20px;font-size:14px}
+.burg{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--grey);background:#fff;cursor:pointer;place-items:center}
+.burg i{display:block;width:18px;height:2px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+.mnav{position:fixed;inset:78px 0 0;background:#fff;z-index:49;padding:30px 24px;display:flex;flex-direction:column;gap:6px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s}
+.mnav.on{transform:none;opacity:1;pointer-events:auto}
+.mnav a{font-family:"Unbounded";font-size:24px;padding:12px 0;border-bottom:1px solid var(--grey)}
+.mnav .btn{margin-top:20px;font-family:"Inter";font-size:15px;border:0}
+
+/* hero */
+.hero{padding:140px 0 90px;background:linear-gradient(180deg,var(--paper),#fff 75%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-12%;top:-20%;width:62%;height:140%;background:var(--grey);opacity:.45;transform:skewX(-14deg);z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-family:"Unbounded";font-weight:600;font-size:clamp(38px,5.4vw,76px);line-height:1.04;letter-spacing:-.03em;margin:22px 0 24px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--wood2),var(--wood3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,1.35vw,19px);color:#4E4C48;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 46px}
+.stats{display:flex;gap:42px;flex-wrap:wrap}
+.stats div b{font-family:"Unbounded";font-size:clamp(26px,2.6vw,36px);font-weight:600;display:block;line-height:1}
+.stats div span{font-size:13px;color:var(--mu)}
+.pylon{width:min(380px,100%);margin:0 auto;filter:drop-shadow(0 40px 50px rgba(40,30,20,.22))}
+.led{font-family:"Unbounded";font-weight:600}
+
+/* sections */
+section{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+.sh h2{font-family:"Unbounded";font-weight:600;font-size:clamp(30px,3.8vw,54px);line-height:1.08;letter-spacing:-.025em;max-width:760px;margin-top:16px}
+.sh p{max-width:380px;color:var(--mu)}
+
+/* services — як у референсі: велике зображення + список послуг */
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding:56px 0;border-top:1px solid var(--grey)}
+.grp:last-child{border-bottom:1px solid var(--grey)}
+.grp:nth-child(even) .vis{order:2}
+.vis{border-radius:var(--r);aspect-ratio:5/4;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--paper)}
+.vis.g2{background:var(--grey)}
+.vis.wd{background:none}
+.vis svg{width:78%;height:auto}
+.vis .no{position:absolute;left:24px;top:20px;font-family:"Unbounded";font-size:13px;color:var(--stone);letter-spacing:.1em}
+.grp h3{font-family:"Unbounded";font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.02em;margin-bottom:26px}
+.sv{list-style:none}
+.sv li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--grey)}
+.sv li:first-child{border-top:0;padding-top:0}
+.sv li i{width:10px;height:10px;border-radius:3px;margin-top:8px}
+.sv b{display:block;font-size:17px;font-weight:600;margin-bottom:2px}
+.sv span{color:var(--mu);font-size:15px}
+
+/* process */
+.proc{background:var(--graphite);color:#fff;border-radius:36px;margin:0 16px;padding:110px 0}
+.proc .tag{color:#B5B2AB}
+.proc .sh p{color:#B5B2AB}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.st{border-radius:var(--r);padding:30px 26px 32px;background:#383735;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column}
+.st .n{font-family:"Unbounded";font-size:48px;font-weight:600;color:transparent;-webkit-text-stroke:1.2px var(--wood2);line-height:1;margin-bottom:auto}
+.st b{font-family:"Unbounded";font-weight:500;font-size:19px;display:block;margin:28px 0 8px}
+.st span{color:#BDBAB3;font-size:14.5px}
+.st.w{background:none}
+.st.w .n{-webkit-text-stroke:1.2px #fff}
+.st.w span{color:#F1E6DA}
+
+/* materials */
+.mat{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.mat .big{border-radius:var(--r);padding:44px;color:#fff;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.mat .big h3{font-family:"Unbounded";font-weight:600;font-size:clamp(26px,2.8vw,40px);line-height:1.1;margin-bottom:14px}
+.mat .big p{max-width:440px;color:#FBF3EA}
+.mat .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mc{border-radius:var(--r);background:var(--paper);padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:198px}
+.mc:nth-child(2),.mc:nth-child(3){background:var(--grey)}
+.mc .sw{width:44px;height:44px;border-radius:12px}
+.mc b{font-family:"Unbounded";font-weight:500;font-size:17px;display:block;margin-bottom:4px}
+.mc span{font-size:14px;color:var(--mu)}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:18px}
+.wk{border-radius:var(--r);overflow:hidden;position:relative;background:var(--grey);display:grid;place-items:center}
+.wk:nth-child(1){grid-row:span 2}
+.wk .ph{color:var(--stone);text-align:center;font-size:14px;padding:20px}
+.wk .ph svg{width:46px;margin:0 auto 10px;opacity:.6}
+.wk .cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+
+/* faq */
+.faq{max-width:900px}
+.faq details{border-top:1px solid var(--grey)}
+.faq details:last-child{border-bottom:1px solid var(--grey)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:"Unbounded";font-size:22px;color:var(--wood);transition:transform .3s;line-height:1}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{padding:0 0 26px;color:var(--mu);max-width:760px}
+
+/* contact */
+.ct{border-radius:36px;margin:0 16px;padding:100px 0;background:var(--paper);position:relative;overflow:hidden}
+.ct .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;position:relative}
+.ct h2{font-family:"Unbounded";font-weight:600;font-size:clamp(34px,4.4vw,64px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 22px}
+.ct h2 em{font-style:normal;color:var(--wood)}
+.ct p{color:var(--mu);max-width:420px}
+.cinfo{margin-top:36px;display:grid;gap:14px}
+.cinfo a,.cinfo div{display:flex;align-items:center;gap:14px;font-weight:600;font-size:17px}
+.cinfo i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.cinfo i svg{width:18px;height:18px}
+form.fm{background:#fff;border-radius:28px;padding:34px;display:grid;gap:12px;box-shadow:0 30px 60px -30px rgba(60,45,30,.25)}
+.fm h3{font-family:"Unbounded";font-weight:500;font-size:22px;margin-bottom:6px}
+.fm input,.fm select,.fm textarea{width:100%;border:1.5px solid var(--grey);background:var(--paper);border-radius:14px;padding:15px 16px;font:inherit;font-size:15px;outline:none;transition:border-color .2s;color:var(--ink)}
+.fm textarea{min-height:96px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--wood)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--grey);font-size:13.5px;font-weight:500;transition:.2s}
+.chips input:checked+span{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.fm .btn{width:100%;margin-top:6px}
+.fm small{color:var(--mu);font-size:12.5px;text-align:center}
+.fm .ok{display:none;color:#2F8A4E;font-weight:600;text-align:center}
+
+footer{padding:70px 0 40px}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+.ft .big{font-family:"Unbounded";font-weight:700;font-size:clamp(40px,9vw,140px);line-height:.9;letter-spacing:-.04em;color:var(--grey)}
+.ft p{color:var(--mu);font-size:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  nav.mn,.hd .btn{display:none}.burg{display:grid}
+  .hero .wrap,.grp,.mat,.ct .wrap{grid-template-columns:1fr}
+  .grp:nth-child(even) .vis{order:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .pylon{width:min(300px,80%)}
+}
+@media(max-width:640px){
+  section{padding:80px 0}
+  .hero{padding:110px 0 60px}
+  .hero:after{display:none}
+  .stats{gap:26px}
+  .steps,.mat .cards{grid-template-columns:1fr}
+  .proc,.ct{margin:0 8px;border-radius:26px;padding:76px 0}
+  .works{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .wk:nth-child(1){grid-row:span 1;grid-column:span 2}
+  .mat .big{padding:30px;min-height:340px}
+  form.fm{padding:24px}
+  .wrap{width:calc(100% - 36px)}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="wrap hd">
+  <a href="#" class="logo"><span class="mk wood">УП</span><span><b>УРА ПРЕСТИЖ</b><small>АЗС бренд</small></span></a>
+  <nav class="mn"><a href="#services">Послуги</a><a href="#process">Як працюємо</a><a href="#materials">Матеріали</a><a href="#works">Роботи</a><a href="#faq">Питання</a></nav>
+  <a href="#contact" class="btn btn-d">Прорахувати проєкт</a>
+  <button class="burg" id="burg" aria-label="Меню"><i></i></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="#services">Послуги</a><a href="#process">Як працюємо</a><a href="#materials">Матеріали</a><a href="#works">Роботи</a><a href="#faq">Питання</a><a href="#contact" class="btn btn-d">Прорахувати проєкт</a></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Брендування автозаправних станцій</span>
+      <h1>АЗС, яку <em>впізнають</em> з дороги</h1>
+      <p class="lead">Стели з LED-табло цін, навіси, паливні колонки, магазин і навігація — проєктуємо, виготовляємо на власному виробництві та монтуємо під ключ.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-d">Прорахувати вартість <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#services" class="btn btn-o">Що ми робимо</a>
+      </div>
+      <div class="stats">
+        <div><b data-n="20">20+</b><span>років на ринку реклами</span></div>
+        <div><b>1</b><span>підрядник від ідеї до монтажу</span></div>
+        <div><b>24/7</b><span>сервіс і гарантія</span></div>
+      </div>
+    </div>
+
+    <div class="rv">
+      <svg class="pylon" viewBox="0 0 320 560" aria-label="Стела АЗС з табло цін">
+        <defs>
+          <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#C99B6C"/><stop offset=".5" stop-color="#A8764A"/><stop offset="1" stop-color="#7B5334"/></linearGradient>
+          <pattern id="grain" width="14" height="560" patternUnits="userSpaceOnUse"><rect width="14" height="560" fill="url(#wd)"/><path d="M3 0v560M9 0v560" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/><path d="M6 0v560" stroke="rgba(0,0,0,.08)" stroke-width=".8"/></pattern>
+          <linearGradient id="al" x1="0" x2="1"><stop offset="0" stop-color="#F4F3F0"/><stop offset=".6" stop-color="#DAD8D3"/><stop offset="1" stop-color="#BEBBB5"/></linearGradient>
+          <linearGradient id="st" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9A978F"/><stop offset="1" stop-color="#77746D"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="56" y="10" width="208" height="500" rx="10" fill="url(#al)"/>
+        <rect x="56" y="10" width="40" height="500" rx="10" fill="url(#grain)"/>
+        <rect x="224" y="10" width="40" height="500" rx="10" fill="url(#grain)"/>
+        <rect x="96" y="10" width="128" height="500" fill="url(#al)"/>
+        <!-- logo -->
+        <rect x="104" y="34" width="112" height="96" rx="12" fill="#2E2D2B"/>
+        <circle cx="160" cy="70" r="20" fill="none" stroke="#C99B6C" stroke-width="4"/>
+        <path d="M152 70h16M160 62v16" stroke="#C99B6C" stroke-width="4" stroke-linecap="round"/>
+        <text x="160" y="116" text-anchor="middle" font-family="Unbounded" font-weight="600" font-size="10" fill="#fff" letter-spacing=".5">ВАШ БРЕНД</text>
+        <!-- price board -->
+        <rect x="104" y="148" width="112" height="300" rx="10" fill="#1E1E1D"/>
+        <g font-family="Unbounded" font-weight="600">
+          <g id="rows"></g>
+        </g>
+        <rect x="104" y="462" width="112" height="28" rx="6" fill="#2E2D2B"/>
+        <text x="160" y="481" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.5" fill="#C9C6BF" letter-spacing=".4">КАВА · МАГАЗИН · WC</text>
+        <rect x="40" y="508" width="240" height="44" rx="8" fill="url(#st)"/>
+        <rect x="40" y="508" width="240" height="6" rx="3" fill="#B2AFA8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">Послуги</span><h2>Усе для впізнаваної АЗС — в одних руках</h2></div><p>Беремо на себе весь зовнішній і внутрішній брендинг станції: від першого ескізу до монтажу й сервісу.</p></div>
+
+    <div class="grp rv">
+      <div class="vis"><span class="no">01</span>
+        <svg viewBox="0 0 300 240"><rect x="92" y="14" width="116" height="200" rx="8" fill="#E7E5E0"/><rect x="92" y="14" width="18" height="200" rx="8" fill="#A8764A"/><rect x="190" y="14" width="18" height="200" rx="8" fill="#A8764A"/><rect x="118" y="26" width="64" height="34" rx="6" fill="#2E2D2B"/><circle cx="150" cy="43" r="9" fill="none" stroke="#C99B6C" stroke-width="2.5"/><rect x="118" y="68" width="64" height="124" rx="6" fill="#1E1E1D"/><g font-family="Unbounded" font-weight="600"><g fill="#F2C46D" font-size="7"><text x="124" y="90">А-95</text><text x="124" y="118">А-92</text><text x="124" y="146">ДП</text><text x="124" y="174">ГАЗ</text></g><g fill="#fff" font-size="11" text-anchor="end"><text x="177" y="102">54.99</text><text x="177" y="130">51.99</text><text x="177" y="158">52.49</text><text x="177" y="186">28.69</text></g></g><rect x="80" y="212" width="140" height="16" rx="4" fill="#8C8983"/></svg>
+      </div>
+      <div><h3>Стели та табло цін</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Стели-пілони</b><span>Одно- та двосторонні стели будь-якої висоти з підсвіткою.</span></div></li>
+        <li><i class="wood"></i><div><b>LED-табло цін</b><span>Яскраві цифри, видно вдень і вночі, зміна цін з пульта або телефону.</span></div></li>
+        <li><i class="wood"></i><div><b>Облицювання деревом і композитом</b><span>Стела у вашому фірмовому стилі: дерево, алюміній, нержавійка.</span></div></li>
+        <li><i class="wood"></i><div><b>Модернізація старих стел</b><span>Нове облицювання й табло на наявному каркасі — швидше й дешевше.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis g2"><span class="no">02</span>
+        <svg viewBox="0 0 300 240"><rect x="20" y="40" width="260" height="34" rx="4" fill="#A8764A"/><rect x="20" y="40" width="260" height="6" fill="#C99B6C"/><rect x="20" y="74" width="260" height="10" fill="#C9C6BF"/><rect x="118" y="50" width="64" height="16" rx="3" fill="#fff"/><g fill="#F7F1E6" opacity=".9"><circle cx="60" cy="88" r="3"/><circle cx="110" cy="88" r="3"/><circle cx="190" cy="88" r="3"/><circle cx="240" cy="88" r="3"/></g><rect x="60" y="84" width="12" height="130" fill="#B9B7B1"/><rect x="228" y="84" width="12" height="130" fill="#B9B7B1"/><rect x="128" y="150" width="44" height="64" rx="4" fill="#2E2D2B"/><rect x="134" y="158" width="32" height="18" rx="2" fill="#F2C46D"/><rect x="10" y="214" width="280" height="8" rx="4" fill="#8C8983"/><path d="M60 100 L40 214 M240 100 L260 214" stroke="#fff" stroke-width="18" opacity=".25"/></svg>
+      </div>
+      <div><h3>Навіси та фасади</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Брендування фризу навісу</b><span>Фриз у кольорах бренду з підсвіткою по периметру.</span></div></li>
+        <li><i class="wood"></i><div><b>Стелі навісу</b><span>Алюмінієві касетні та реєчні стелі — рівні, довговічні, легко обслуговувати.</span></div></li>
+        <li><i class="wood"></i><div><b>Світильники для АЗС</b><span>Енергоощадні LED-світильники під навіс — світла й безпечна зона заправки.</span></div></li>
+        <li><i class="wood"></i><div><b>LED-ціни на фризі</b><span>Табло цін прямо на навісі — видно з обох боків дороги.</span></div></li>
+        <li><i class="wood"></i><div><b>Облицювання колон і фасадів</b><span>Колони навісу й будівля в алюмінії або під дерево — завершений вигляд станції.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis wd wood"><span class="no" style="color:#F7EBDD">03</span>
+        <svg viewBox="0 0 300 240"><rect x="100" y="20" width="100" height="196" rx="10" fill="#F5F4F1"/><rect x="100" y="20" width="100" height="40" rx="10" fill="#2E2D2B"/><text x="150" y="46" text-anchor="middle" font-family="Unbounded" font-size="12" font-weight="600" fill="#C99B6C">№ 3</text><rect x="116" y="74" width="68" height="34" rx="4" fill="#1E1E1D"/><text x="150" y="96" text-anchor="middle" font-family="Unbounded" font-size="12" fill="#F2C46D">0 250.00</text><rect x="116" y="118" width="68" height="44" rx="4" fill="#E7E5E0"/><g fill="#A8764A"><rect x="122" y="124" width="16" height="14" rx="3"/><rect x="142" y="124" width="16" height="14" rx="3"/><rect x="162" y="124" width="16" height="14" rx="3"/></g><rect x="200" y="96" width="22" height="70" rx="6" fill="#2E2D2B"/><path d="M222 110 q24 10 10 60" stroke="#2E2D2B" stroke-width="5" fill="none"/><rect x="90" y="214" width="120" height="10" rx="4" fill="#7B5334"/></svg>
+      </div>
+      <div><h3>Острівці та паливні колонки</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Брендування ТРК</b><span>Обклеювання або облицювання колонок у стилі станції.</span></div></li>
+        <li><i class="wood"></i><div><b>Номери та вказівники палива</b><span>Великі номери колонок і позначки видів палива — без плутанини.</span></div></li>
+        <li><i class="wood"></i><div><b>Острівці та відбійники</b><span>Облицювання паливних острівців і захисні відбійники колонок.</span></div></li>
+        <li><i class="wood"></i><div><b>Інформаційні наліпки</b><span>Правила безпеки, оплата, QR-коди — стійкі до бензину й сонця.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis"><span class="no">04</span>
+        <svg viewBox="0 0 300 240"><rect x="30" y="56" width="240" height="160" rx="6" fill="#E7E5E0"/><rect x="30" y="56" width="240" height="40" rx="6" fill="#A8764A"/><text x="150" y="82" text-anchor="middle" font-family="Unbounded" font-size="14" font-weight="600" fill="#fff" letter-spacing="2">МАГАЗИН · КАВА</text><rect x="50" y="112" width="120" height="104" fill="#fff"/><rect x="58" y="120" width="104" height="60" fill="#DDE3E6"/><rect x="186" y="112" width="64" height="104" fill="#2E2D2B"/><circle cx="238" cy="166" r="3" fill="#C99B6C"/><rect x="66" y="188" width="88" height="20" rx="3" fill="#C99B6C"/><path d="M80 128h60M80 140h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="20" y="214" width="260" height="8" rx="4" fill="#8C8983"/></svg>
+      </div>
+      <div><h3>Магазин і кафе на АЗС</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Вивіски магазину</b><span>Світлові вивіски та лайтбокси, які видно з паливної зони.</span></div></li>
+        <li><i class="wood"></i><div><b>Інтер'єрне оформлення</b><span>Деревʼяні панелі, фірмові стіни, оформлення каси та зони кави.</span></div></li>
+        <li><i class="wood"></i><div><b>Меню-борди</b><span>Світлові меню над касою та стійкою кафе, легко оновлювати.</span></div></li>
+        <li><i class="wood"></i><div><b>Навігація всередині</b><span>Таблички WC, кава, оплата, виходи — зрозуміло з першого погляду.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis g2"><span class="no">05</span>
+        <svg viewBox="0 0 300 240"><rect x="142" y="40" width="10" height="180" fill="#8C8983"/><path d="M60 52h132l20 20-20 20H60z" fill="#2E2D2B"/><text x="74" y="78" font-family="Unbounded" font-size="12" font-weight="600" fill="#fff">В'ЇЗД</text><path d="M232 106H100l-20 20 20 20h132z" fill="#A8764A"/><text x="110" y="132" font-family="Unbounded" font-size="12" font-weight="600" fill="#fff">ВИЇЗД</text><path d="M60 160h132l20 20-20 20H60z" fill="#F5F4F1" stroke="#C9C6BF" stroke-width="2"/><text x="74" y="186" font-family="Unbounded" font-size="12" font-weight="600" fill="#2E2D2B">ГАЗ · АДБЛЮ</text><rect x="120" y="216" width="54" height="8" rx="4" fill="#77746D"/></svg>
+      </div>
+      <div><h3>Навігація та безпека</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Вказівники в'їзду й виїзду</b><span>Зрозумілий рух територією — менше хаосу біля колонок.</span></div></li>
+        <li><i class="wood"></i><div><b>Таблички безпеки</b><span>Знаки за нормами пожежної безпеки, з довговічних матеріалів.</span></div></li>
+        <li><i class="wood"></i><div><b>Дорожні білборди</b><span>Попереджувальні щити «АЗС через 500 м» на підʼїздах.</span></div></li>
+        <li><i class="wood"></i><div><b>Малі архітектурні форми</b><span>Модулі підкачки шин, фірмові урни, кришки технічних шаф — в одному стилі зі станцією.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis g2" style="background:#2E2D2B"><span class="no" style="color:#8C8983">06</span>
+        <svg viewBox="0 0 300 240"><rect x="30" y="40" width="240" height="120" rx="8" fill="#1B1B1A" stroke="#3A3937" stroke-width="2"/><g opacity=".9"><rect x="44" y="54" width="212" height="92" rx="4" fill="url(#ledg)"/></g><defs><linearGradient id="ledg" x1="0" x2="1"><stop offset="0" stop-color="#C99B6C"/><stop offset=".5" stop-color="#F2C46D"/><stop offset="1" stop-color="#A8764A"/></linearGradient><pattern id="pix" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="rgba(0,0,0,.35)"/></pattern></defs><rect x="44" y="54" width="212" height="92" rx="4" fill="url(#pix)"/><text x="150" y="108" text-anchor="middle" font-family="Unbounded" font-size="20" font-weight="600" fill="#1B1B1A">−10% НА КАВУ</text><rect x="144" y="160" width="12" height="54" fill="#8C8983"/><path d="M40 200 h80" stroke="#F2C46D" stroke-width="4" stroke-linecap="round" filter="url(#glow2)"/><path d="M180 200 h80" stroke="#F2C46D" stroke-width="4" stroke-linecap="round"/><defs><filter id="glow2"><feGaussianBlur stdDeviation="2"/></filter></defs><rect x="110" y="212" width="80" height="10" rx="4" fill="#6E6B66"/></svg>
+      </div>
+      <div><h3>LED-екрани, підсвітка та логотипи</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>LED-екрани та медіафасади</b><span>Реклама акцій і кави прямо на стелі чи фасаді — змінюєте контент самі.</span></div></li>
+        <li><i class="wood"></i><div><b>Контурна LED-підсвітка</b><span>Світлові лінії по навісу й будівлі — станцію помітно здалеку вночі.</span></div></li>
+        <li><i class="wood"></i><div><b>Вакуумно-формовані логотипи</b><span>Об'ємні світлові логотипи бренду для стел і фризів.</span></div></li>
+        <li><i class="wood"></i><div><b>Літери з нержавійки</b><span>Об'ємні літери та бренд-зони, що не тьмяніють роками.</span></div></li>
+      </ul></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="vis"><span class="no">07</span>
+        <svg viewBox="0 0 300 240"><rect x="40" y="30" width="220" height="150" rx="10" fill="#fff" stroke="#C9C6BF" stroke-width="2"/><path d="M40 60h220" stroke="#E7E5E0" stroke-width="2"/><circle cx="58" cy="45" r="4" fill="#C9C6BF"/><circle cx="72" cy="45" r="4" fill="#C9C6BF"/><path d="M90 150 l50 -30 l50 30 l-50 26z" fill="#A8764A"/><path d="M90 150 v-36 l50 -28 v34z" fill="#C99B6C"/><path d="M190 150 v-36 l-50 -28 v34z" fill="#7B5334"/><path d="M60 80h50M60 92h34" stroke="#C9C6BF" stroke-width="4" stroke-linecap="round"/><rect x="120" y="196" width="60" height="10" rx="5" fill="#2E2D2B"/><path d="M150 180v16" stroke="#2E2D2B" stroke-width="6"/></svg>
+      </div>
+      <div><h3>Проєкт, виробництво, монтаж</h3><ul class="sv">
+        <li><i class="wood"></i><div><b>Дизайн-проєкт і 3D-візуалізація</b><span>Бачите станцію в новому стилі ще до виготовлення.</span></div></li>
+        <li><i class="wood"></i><div><b>Власне виробництво</b><span>Контролюємо якість і терміни — без посередників.</span></div></li>
+        <li><i class="wood"></i><div><b>Монтаж без зупинки роботи</b><span>Плануємо роботи так, щоб станція продовжувала обслуговувати клієнтів.</span></div></li>
+        <li><i class="wood"></i><div><b>Сервіс і гарантія</b><span>Обслуговування підсвітки й табло, швидкий виїзд у разі поломки.</span></div></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="proc">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">Як працюємо</span><h2>Від заміру до запуску — 4 кроки</h2></div><p>Один менеджер веде проєкт від початку до кінця, ви завжди знаєте, на якому етапі робота.</p></div>
+    <div class="steps">
+      <div class="st rv"><span class="n">01</span><b>Замір і бриф</b><span>Виїжджаємо на станцію, робимо заміри, обговорюємо задачі й бюджет.</span></div>
+      <div class="st rv"><span class="n">02</span><b>Дизайн і 3D</b><span>Готуємо проєкт усієї станції та кошторис — погоджуємо кожну деталь.</span></div>
+      <div class="st rv"><span class="n">03</span><b>Виробництво</b><span>Виготовляємо конструкції на власному виробництві в погоджені терміни.</span></div>
+      <div class="st w wood rv"><span class="n">04</span><b>Монтаж і сервіс</b><span>Монтуємо, підключаємо підсвітку й табло, далі — гарантія та сервіс.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">Матеріали</span><h2>Тепло дерева, надійність металу</h2></div><p>Поєднуємо натуральні фактури з технологічними матеріалами — станція виглядає дорого й служить роками.</p></div>
+    <div class="mat">
+      <div class="big wood rv"><h3>Деревʼяні та «під дерево» облицювання</h3><p>Термодеревина, HPL-панелі та алюміній із текстурою дерева — не бояться дощу, морозу й ультрафіолету.</p></div>
+      <div class="cards">
+        <div class="mc rv"><span class="sw" style="background:linear-gradient(135deg,#F4F3F0,#BEBBB5)"></span><div><b>Алюміній</b><span>Гнеться в радіуси й 3D-форми, не горить, служить роками.</span></div></div>
+        <div class="mc rv"><span class="sw" style="background:linear-gradient(135deg,#E9E9E7,#8C8983)"></span><div><b>Нержавіюча сталь</b><span>Літери й деталі, що не тьмяніють.</span></div></div>
+        <div class="mc rv"><span class="sw" style="background:#1E1E1D;box-shadow:inset 0 0 0 6px #1E1E1D,inset 0 0 0 9px #F2C46D"></span><div><b>LED-модулі</b><span>Яскраве й економне підсвічування.</span></div></div>
+        <div class="mc rv"><span class="sw wood"></span><div><b>Фарбування RAL</b><span>Точні кольори вашого бренду.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">Роботи</span><h2>Наші проєкти</h2></div><p>Тут будуть фото реалізованих АЗС — стели, навіси, колонки та магазини.</p></div>
+    <div class="works">
+      <div class="wk rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Фото стели</div><span class="cap">Стела з табло цін</span></div>
+      <div class="wk rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Фото навісу</div><span class="cap">Брендування навісу</span></div>
+      <div class="wk rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Фото ТРК</div><span class="cap">Паливні колонки</span></div>
+      <div class="wk rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Фото станції вночі</div><span class="cap">АЗС під ключ</span></div>
+      <div class="wk rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Фото магазину</div><span class="cap">Магазин і кафе</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">Питання</span><h2>Часті запитання</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Скільки коштує брендування АЗС?</summary><p>Вартість залежить від розміру станції та переліку робіт. Після заміру ми готуємо кошторис із розбивкою по кожній позиції — ви бачите, за що платите.</p></details>
+      <details><summary>Які терміни виготовлення та монтажу?</summary><p>Стела з табло — в середньому 3–5 тижнів, повний ребрендинг станції — від 6 тижнів. Точні терміни фіксуємо в договорі.</p></details>
+      <details><summary>Чи доведеться закривати станцію під час робіт?</summary><p>Ні. Монтаж плануємо поетапно й у зручний час, щоб АЗС продовжувала працювати.</p></details>
+      <details><summary>Чому алюміній, а не композитні панелі?</summary><p>Алюміній служить значно довше, не горить і не підтримує горіння. Його можна згинати у складні та радіусні форми, а пошкоджену панель — випрямити й перефарбувати. Композит дешевший на старті, але при пошкодженні його доводиться повністю замінювати.</p></details>
+      <details><summary>У які кольори можна пофарбувати конструкції?</summary><p>У будь-який колір за каталогом RAL — точно у фірмові кольори вашого бренду. Деревʼяні фактури підбираємо за зразками.</p></details>
+      <details><summary>Ви працюєте з мережами АЗС?</summary><p>Так, робимо як окремі станції, так і ребрендинг мережі за єдиним стандартом.</p></details>
+      <details><summary>Чи даєте гарантію?</summary><p>Так, на конструкції, підсвітку й табло. Після запуску забезпечуємо сервісне обслуговування.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="ct">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Контакти</span>
+      <h2>Обговоримо вашу <em>станцію?</em></h2>
+      <p>Залиште заявку — менеджер зателефонує, уточнить деталі та підготує попередній розрахунок.</p>
+      <div class="cinfo">
+        <a href="tel:+380674128434"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>+38 (067) 412-84-34</a>
+        <a href="https://t.me/+380674128434" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.2 15c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></i>Написати в Telegram</a>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Житомир · працюємо по всій Україні</div>
+      </div>
+    </div>
+    <form class="fm rv" id="fm" novalidate>
+      <h3>Заявка на прорахунок</h3>
+      <input id="fName" placeholder="Ваше ім'я" autocomplete="name">
+      <input id="fPhone" type="tel" placeholder="Телефон" autocomplete="tel">
+      <div class="chips" id="fWhat">
+        <label><input type="checkbox" value="Стела"><span>Стела</span></label>
+        <label><input type="checkbox" value="Табло цін"><span>Табло цін</span></label>
+        <label><input type="checkbox" value="Навіс"><span>Навіс</span></label>
+        <label><input type="checkbox" value="ТРК"><span>ТРК</span></label>
+        <label><input type="checkbox" value="Магазин"><span>Магазин</span></label>
+        <label><input type="checkbox" value="АЗС під ключ"><span>АЗС під ключ</span></label>
+      </div>
+      <textarea id="fMsg" placeholder="Місто, кількість станцій, побажання"></textarea>
+      <button class="btn btn-d" type="submit">Надіслати заявку</button>
+      <p class="ok" id="fOk">Дякуємо! Ми зв'яжемося з вами найближчим часом.</p>
+      <small>Натискаючи кнопку, ви погоджуєтесь на обробку даних для зворотного зв'язку.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <div class="big">АЗС БРЕНД</div>
+    <div><p>© УРА Престиж, <span id="yr"></span></p><p>Рекламна агенція · Житомир</p></div>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const TG_PHONE = "+380674128434";
+
+/* хедер і меню */
+const hdr = $("#hdr");
+addEventListener("scroll", () => hdr.classList.toggle("sc", scrollY > 20), { passive: true });
+$("#burg").onclick = () => $("#mnav").classList.toggle("on");
+$$("#mnav a").forEach(a => a.onclick = () => $("#mnav").classList.remove("on"));
+
+/* табло цін на стелі */
+const FUEL = [["А-95", 54.99], ["А-92", 51.99], ["ДП", 52.49], ["ГАЗ", 28.69]];
+const rows = $("#rows");
+rows.innerHTML = FUEL.map(([n], i) => {
+  const y = 186 + i * 70;
+  return `<text x="114" y="${y}" font-size="13" fill="#F2C46D">${n}</text>
+          <text x="206" y="${y + 30}" font-size="26" fill="#fff" text-anchor="end" filter="url(#glow)" class="pv" data-i="${i}">00.00</text>
+          <rect x="112" y="${y + 40}" width="96" height="1" fill="#3A3937"/>`;
+}).join("");
+let t0 = null;
+function tick(ts) {
+  if (!t0) t0 = ts;
+  const k = Math.min(1, (ts - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+  $$(".pv").forEach(el => { el.textContent = (FUEL[el.dataset.i][1] * e).toFixed(2); });
+  if (k < 1) requestAnimationFrame(tick);
+}
+setTimeout(() => requestAnimationFrame(tick), 500);
+
+/* поява блоків */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".rv").forEach(el => io.observe(el));
+
+/* заявка → Telegram */
+$("#fm").onsubmit = e => {
+  e.preventDefault();
+  const n = $("#fName").value.trim(), p = $("#fPhone").value.trim();
+  if (n.length < 2) return $("#fName").focus();
+  if (p.replace(/\D/g, "").length < 10) return $("#fPhone").focus();
+  const what = $$("#fWhat input:checked").map(x => x.value).join(", ");
+  const text = `Заявка з сайту АЗС бренд\nІм'я: ${n}\nТелефон: ${p}` + (what ? `\nЦікавить: ${what}` : "") + ($("#fMsg").value.trim() ? `\nКоментар: ${$("#fMsg").value.trim()}` : "");
+  try { navigator.clipboard && navigator.clipboard.writeText(text); } catch (err) {}
+  $("#fOk").style.display = "block";
+  window.open(`https://t.me/${TG_PHONE}?text=${encodeURIComponent(text)}`, "_blank");
+};
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
