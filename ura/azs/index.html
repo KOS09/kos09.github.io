@@ -85,7 +85,7 @@ section{padding:120px 0}
 
 /* services — як у референсі: велике зображення + список послуг */
 /* послуги — картки, що накладаються одна на одну при прокрутці */
-.grp{position:sticky;top:104px;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,64px);align-items:center;padding:26px;margin-bottom:40px;border-radius:30px;background:#ECEAE5;border:1px solid #E2DFD9;transform-origin:50% 0;will-change:transform;min-height:min(560px,calc(100vh - 140px))}
+.grp{position:sticky;top:88px;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,64px);align-items:center;padding:26px;margin-bottom:40px;border-radius:30px;background:#ECEAE5;border:1px solid #E2DFD9;transform-origin:50% 0;will-change:transform;min-height:min(540px,calc(100vh - 160px))}
 .grp>div:last-child{padding-right:clamp(0px,2vw,24px)}
 .grp.dk{background:var(--graphite);border-color:var(--graphite);color:#fff}
 .grp.dk .sv span{color:#BDBAB3}.grp.dk .sv li{border-color:#45433F}
@@ -450,7 +450,7 @@ $("#clg").innerHTML = CL_CLASS.map((c, i) => {
 
 /* картки послуг: попередня трохи зменшується й темнішає, коли на неї наїжджає наступна */
 const grps = $$(".grp");
-grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); g.style.top = (104 + i * 14) + "px"; });
+grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); g.style.top = (88 + i * 10) + "px"; });
 function stackFx() {
   if (innerWidth <= 1000) return;
   grps.forEach((g, i) => {
