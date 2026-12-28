@@ -74,7 +74,7 @@ nav.mn a:hover{background:var(--paper);color:var(--ink)}
 .hero p.lead{font-size:clamp(16px,1.35vw,19px);color:#4E4C48;max-width:540px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 46px}
 .stats{display:flex;gap:42px;flex-wrap:wrap}
-.stats div b{font-family:"Unbounded";font-size:clamp(26px,2.6vw,36px);font-weight:600;display:block;line-height:1}
+.stats div b{font-family:"Inter",sans-serif;font-size:clamp(28px,2.8vw,38px);font-weight:700;letter-spacing:-.02em;display:block;line-height:1.05}
 .stats div span{font-size:13px;color:var(--mu)}
 
 /* sections */
@@ -91,7 +91,7 @@ section{padding:120px 0}
 .vis.g2{background:var(--grey)}
 .vis.wd{background:none}
 .vis svg{width:78%;height:auto}
-.vis .no{position:absolute;left:24px;top:20px;font-family:"Unbounded";font-size:13px;color:var(--stone);letter-spacing:.1em}
+.vis .no{position:absolute;left:24px;top:20px;font-family:"Inter",sans-serif;font-weight:600;font-size:13px;color:var(--stone);letter-spacing:.1em}
 .grp h3{font-family:"Unbounded";font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.02em;margin-bottom:26px}
 .sv{list-style:none}
 .sv li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--grey)}
@@ -106,11 +106,11 @@ section{padding:120px 0}
 .proc .sh p{color:#B5B2AB}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .st{border-radius:var(--r);padding:30px 26px 32px;background:#383735;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column}
-.st .n{font-family:"Unbounded";font-size:48px;font-weight:600;color:transparent;-webkit-text-stroke:1.2px var(--wood2);line-height:1;margin-bottom:auto}
+.st .n{font-family:"Inter",sans-serif;font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--wood2);line-height:1;margin-bottom:auto;display:inline-flex;align-items:center;gap:12px}.st .n:after{content:"";width:40px;height:1.5px;background:currentColor;opacity:.6}
 .st b{font-family:"Unbounded";font-weight:500;font-size:19px;display:block;margin:28px 0 8px}
 .st span{color:#BDBAB3;font-size:14.5px}
-.st.w{background:none}
-.st.w .n{-webkit-text-stroke:1.2px #fff}
+.st.w .n{color:#fff}
+.st.w{background:repeating-linear-gradient(92deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px,rgba(0,0,0,.05) 9px 10px,transparent 10px 23px),repeating-linear-gradient(88deg,rgba(0,0,0,.06) 0 1px,transparent 1px 37px),linear-gradient(100deg,var(--wood2),var(--wood) 45%,var(--wood3))}
 .st.w span{color:#F1E6DA}
 
 /* materials */
@@ -329,10 +329,10 @@ footer{padding:70px 0 40px}
   <div class="wrap">
     <div class="sh rv"><div><span class="tag">Як працюємо</span><h2>Від заміру до запуску — 4 кроки</h2></div><p>Один менеджер веде проєкт від початку до кінця, ви завжди знаєте, на якому етапі робота.</p></div>
     <div class="steps">
-      <div class="st rv"><span class="n">01</span><b>Замір і бриф</b><span>Виїжджаємо на станцію, робимо заміри, обговорюємо задачі й бюджет.</span></div>
-      <div class="st rv"><span class="n">02</span><b>Дизайн і 3D</b><span>Готуємо проєкт усієї станції та кошторис — погоджуємо кожну деталь.</span></div>
-      <div class="st rv"><span class="n">03</span><b>Виробництво</b><span>Виготовляємо конструкції на власному виробництві в погоджені терміни.</span></div>
-      <div class="st w wood rv"><span class="n">04</span><b>Монтаж і сервіс</b><span>Монтуємо, підключаємо підсвітку й табло, далі — гарантія та сервіс.</span></div>
+      <div class="st rv"><span class="n">КРОК 01</span><b>Замір і бриф</b><span>Виїжджаємо на станцію, робимо заміри, обговорюємо задачі й бюджет.</span></div>
+      <div class="st rv"><span class="n">КРОК 02</span><b>Дизайн і 3D</b><span>Готуємо проєкт усієї станції та кошторис — погоджуємо кожну деталь.</span></div>
+      <div class="st rv"><span class="n">КРОК 03</span><b>Виробництво</b><span>Виготовляємо конструкції на власному виробництві в погоджені терміни.</span></div>
+      <div class="st w wood rv"><span class="n">КРОК 04</span><b>Монтаж і сервіс</b><span>Монтуємо, підключаємо підсвітку й табло, далі — гарантія та сервіс.</span></div>
     </div>
   </div>
 </section>
