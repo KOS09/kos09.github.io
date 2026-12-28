@@ -183,8 +183,14 @@ footer{padding:70px 0 40px}
   .grp,.mat,.ct .wrap{grid-template-columns:1fr}
   .clg{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
   .hero:before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.93) 45%,rgba(255,255,255,.97))}
-  .grp{position:relative;top:auto;min-height:0;padding:18px 18px 26px;margin-bottom:18px;transform:none!important;filter:none!important}
-  .grp>div:last-child{padding:6px 6px 0}
+  .grp{min-height:0;padding:14px 14px 20px;margin-bottom:22px;gap:16px;border-radius:24px}
+  .grp>div:last-child{padding:4px 6px 0}
+  .grp .vis{aspect-ratio:16/9;border-radius:16px}
+  .grp .vis svg{width:auto;height:88%}
+  .grp h3{font-size:22px;margin-bottom:14px}
+  .sv li{padding:10px 0;gap:10px;grid-template-columns:18px 1fr}
+  .sv li i{margin-top:6px;width:8px;height:8px}
+  .sv b{font-size:15px}.sv span{font-size:13.5px;line-height:1.45}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
@@ -450,9 +456,8 @@ $("#clg").innerHTML = CL_CLASS.map((c, i) => {
 
 /* картки послуг: попередня трохи зменшується й темнішає, коли на неї наїжджає наступна */
 const grps = $$(".grp");
-grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); g.style.top = (88 + i * 10) + "px"; });
+grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); g.style.top = ((innerWidth <= 1000 ? 84 : 88) + i * (innerWidth <= 1000 ? 6 : 10)) + "px"; });
 function stackFx() {
-  if (innerWidth <= 1000) return;
   grps.forEach((g, i) => {
     const nx = grps[i + 1]; if (!nx) return;
     const k = Math.min(1, Math.max(0, 1 - (nx.getBoundingClientRect().top - g.getBoundingClientRect().top) / (g.offsetHeight || 1)));
