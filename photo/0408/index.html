@@ -244,7 +244,8 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .slots button:hover:not(:disabled){border-color:#9A968F}
 .slots button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .slots button:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
-.lg{display:flex;gap:18px;margin-top:14px;font-size:13px;color:var(--mu)}
+.slots button.short:disabled{opacity:.55;text-decoration:none;border-style:dashed;color:var(--mu)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--mu)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;border:1.5px solid #B8B4AE}
 .lg i.s{background:var(--tx);border-color:var(--tx)}
 .ex{display:grid;gap:8px;margin-top:30px}
@@ -454,7 +455,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
     <div>
       <p class="st-h"><b>01</b>День</p><div class="dw"><button type="button" class="da l" id="dPrev" aria-label="Попередні дні">‹</button><div class="days" id="bDays"></div><button type="button" class="da r" id="dNext" aria-label="Наступні дні">›</button></div>
       <p class="st-h"><b>02</b>Початок</p><div class="slots" id="bSlots"></div>
-      <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span></div>
+      <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span><span><i style="border-style:dashed;opacity:.7"></i>менше години до броні</span></div>
       <p class="st-h" style="margin-top:30px"><b>03</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
       <p class="st-h" style="margin-top:30px"><b>04</b>Кількість людей</p>
       <div class="ppl"><button type="button" id="pM" aria-label="Менше">−</button><b id="pN">2</b><button type="button" id="pP" aria-label="Більше">+</button><span id="pH"></span></div>
@@ -698,9 +699,9 @@ const fits = (st, m) => { if (st + m > C.close * 60) return false; for (let k = 
 function renderSlots() {
   let out = "";
   for (let t = C.open * 60; t + 60 <= C.close * 60; t += STEP) {
-    const dis = busyAt(B.day, t) || isPast(t) || !fits(t, 60);
+    const busy = busyAt(B.day, t) || isPast(t), short = !busy && !fits(t, 60);
     const inSel = B.start != null && t > B.start && t < B.start + B.dur;
-    out += `<button type="button" data-t="${t}"${dis ? " disabled" : ""} class="${B.start === t ? "on" : inSel ? "in" : ""}">${hm(t)}</button>`;
+    out += `<button type="button" data-t="${t}"${busy || short ? " disabled" : ""}${short ? ' title="Менше години до наступної броні"' : ""} class="${short ? "short" : B.start === t ? "on" : inSel ? "in" : ""}">${hm(t)}</button>`;
   }
   $("#bSlots").innerHTML = out;
 }
