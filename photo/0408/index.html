@@ -455,7 +455,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
     <div>
       <p class="st-h"><b>01</b>День</p><div class="dw"><button type="button" class="da l" id="dPrev" aria-label="Попередні дні">‹</button><div class="days" id="bDays"></div><button type="button" class="da r" id="dNext" aria-label="Наступні дні">›</button></div>
       <p class="st-h"><b>02</b>Початок</p><div class="slots" id="bSlots"></div>
-      <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span><span><i style="border-style:dashed;opacity:.7"></i>менше години до броні</span></div>
+      <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span></div>
       <p class="st-h" style="margin-top:30px"><b>03</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
       <p class="st-h" style="margin-top:30px"><b>04</b>Кількість людей</p>
       <div class="ppl"><button type="button" id="pM" aria-label="Менше">−</button><b id="pN">2</b><button type="button" id="pP" aria-label="Більше">+</button><span id="pH"></span></div>
@@ -677,7 +677,7 @@ function hScroll() {
 addEventListener("resize", hSize); addEventListener("load", hSize); hSize();
 
 /* ---------- бронювання ---------- */
-const STEP = 30, DUR = C.prices.filter(p => p[0] >= 60).map(p => p[0]).concat([240]);
+const STEP = 30, DUR = C.prices.map(p => p[0]).concat([240]), MIN_DUR = DUR[0];
 const price = m => { const f = C.prices.find(p => p[0] === m); if (f) return f[1]; const last = C.prices[C.prices.length - 1]; return last[1] + (m - last[0]) / 30 * C.extraHalfHour; };
 const B = { day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2, pp: (C.pay && C.pay.percent) || 50 };
 const PAYON = !!(C.pay && (C.pay.card || C.pay.jar));
@@ -698,8 +698,8 @@ const isPast = t => { if (B.day !== 0) return false; const n = new Date(); retur
 const fits = (st, m) => { if (st + m > C.close * 60) return false; for (let k = st; k < st + m; k += STEP) if (busyAt(B.day, k) || isPast(k)) return false; return true; };
 function renderSlots() {
   let out = "";
-  for (let t = C.open * 60; t + 60 <= C.close * 60; t += STEP) {
-    const busy = busyAt(B.day, t) || isPast(t), short = !busy && !fits(t, 60);
+  for (let t = C.open * 60; t + MIN_DUR <= C.close * 60; t += STEP) {
+    const busy = busyAt(B.day, t) || isPast(t), short = !busy && !fits(t, MIN_DUR);
     const inSel = B.start != null && t > B.start && t < B.start + B.dur;
     out += `<button type="button" data-t="${t}"${busy || short ? " disabled" : ""}${short ? ' title="Менше години до наступної броні"' : ""} class="${short ? "short" : B.start === t ? "on" : inSel ? "in" : ""}">${hm(t)}</button>`;
   }
@@ -708,7 +708,7 @@ function renderSlots() {
 function total() { return price(B.dur) + Math.max(0, B.ppl - C.freePeople) * C.extraPerson; }
 function sync() {
   if (PAYON) { $("#ppW").hidden = false; $$("#bPP button").forEach(b => { const pc = +b.dataset.p; b.textContent = `${pc}% · ${money(Math.round(total() * pc / 100))}`; b.classList.toggle("on", pc === B.pp); }); }
-  if (B.start != null && !fits(B.start, B.dur)) { const ok = DUR.filter(m => fits(B.start, m)); B.dur = ok.length ? ok[ok.length - 1] : 60; }
+  if (B.start != null && !fits(B.start, B.dur)) { const ok = DUR.filter(m => fits(B.start, m)); B.dur = ok.length ? ok[ok.length - 1] : MIN_DUR; }
   $$("#bDays button").forEach(b => b.classList.toggle("on", +b.dataset.i === B.day));
   $$("#bDur button").forEach(b => { const m = +b.dataset.m; b.disabled = B.start != null && !fits(B.start, m); b.classList.toggle("on", m === B.dur); });
   const maxOk = B.start != null ? DUR.filter(m => fits(B.start, m)) : [];

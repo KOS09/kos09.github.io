@@ -87,7 +87,7 @@ function doPost(e) {
     const date = String(d.date || ''), start = parseInt(d.start, 10), dur = parseInt(d.dur, 10);
     const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
     if (!isDate_(date) || date < today || date > addDays_(today, DAYS_AHEAD)) return json_({ ok: false, error: 'date' });
-    if (!(start >= OPEN * 60) || start % STEP || !(dur >= 60) || dur % STEP || dur > MAX_MINUTES || start + dur > CLOSE * 60)
+    if (!(start >= OPEN * 60) || start % STEP || !(dur >= 30) || dur % STEP || dur > MAX_MINUTES || start + dur > CLOSE * 60)
       return json_({ ok: false, error: 'time' });
     if (date === today) { const n = new Date(), now = +Utilities.formatDate(n, TZ, 'H') * 60 + +Utilities.formatDate(n, TZ, 'm'); if (start <= now) return json_({ ok: false, error: 'time' }); }
     const ppl = Math.max(1, Math.min(MAX_PEOPLE, parseInt(d.ppl, 10) || 1));
