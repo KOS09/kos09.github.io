@@ -185,12 +185,14 @@ footer{padding:70px 0 40px}
   .hero:before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.93) 45%,rgba(255,255,255,.97))}
   .grp{min-height:0;padding:14px 14px 20px;margin-bottom:22px;gap:16px;border-radius:24px}
   .grp>div:last-child{padding:4px 6px 0}
-  .grp .vis{aspect-ratio:16/9;border-radius:16px}
+  .grp .vis{aspect-ratio:5/2;border-radius:16px}
+  .grp .vis .no{top:12px;left:16px}
   .grp .vis svg{width:auto;height:88%}
-  .grp h3{font-size:22px;margin-bottom:14px}
-  .sv li{padding:10px 0;gap:10px;grid-template-columns:18px 1fr}
+  .grp h3{font-size:20px;margin-bottom:10px}
+  .sv li{padding:8px 0;gap:8px;grid-template-columns:14px 1fr}
   .sv li i{margin-top:6px;width:8px;height:8px}
-  .sv b{font-size:15px}.sv span{font-size:13.5px;line-height:1.45}
+  .sv b{font-size:14.5px;line-height:1.3}.sv span{display:block;font-size:13px;line-height:1.4}
+  .grp.nost{position:relative;top:auto!important;transform:none!important;filter:none!important}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
@@ -456,7 +458,16 @@ $("#clg").innerHTML = CL_CLASS.map((c, i) => {
 
 /* картки послуг: попередня трохи зменшується й темнішає, коли на неї наїжджає наступна */
 const grps = $$(".grp");
-grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); g.style.top = ((innerWidth <= 1000 ? 84 : 88) + i * (innerWidth <= 1000 ? 6 : 10)) + "px"; });
+grps.forEach((g, i) => { if (i % 2) g.classList.add("dk"); });
+function stackSetup() {
+  const mob = innerWidth <= 1000, vh = window.visualViewport ? visualViewport.height : innerHeight;
+  grps.forEach((g, i) => {
+    const t = (mob ? 84 : 88) + i * (mob ? 6 : 10);
+    g.style.top = t + "px";
+    g.classList.toggle("nost", g.offsetHeight > vh - t - 8);   // картка не влазить в екран — не прилипає, щоб було видно низ
+  });
+}
+stackSetup(); addEventListener("resize", stackSetup);
 function stackFx() {
   grps.forEach((g, i) => {
     const nx = grps[i + 1]; if (!nx) return;
