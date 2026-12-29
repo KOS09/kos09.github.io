@@ -56,17 +56,16 @@ nav.mn a:hover{background:var(--paper);color:var(--ink)}
 
 /* hero з колажем на фоні */
 .hero{min-height:100vh;min-height:100svh;padding:130px 0 80px;position:relative;overflow:hidden;display:flex;align-items:center;background:var(--paper)}
-.clg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:12px;padding:12px;transform:rotate(-4deg) scale(1.1);transform-origin:70% 50%}
-.clg .t{border-radius:18px;overflow:hidden;position:relative;background:var(--grey)}
-.clg .t img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
-.clg .t.ph{display:grid;place-items:center}
-.clg .t.ph svg{width:30%;max-width:70px;opacity:.55}
-.clg .t:nth-child(3n){background:var(--grey2)}
-
-.clg .t.dk{background:var(--graphite)}
-.clg .a{grid-row:span 2}.clg .b{grid-column:span 2}.clg .c{grid-column:span 2;grid-row:span 2}
+.clg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.clg .p{position:absolute;width:clamp(200px,24vw,380px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--grey);border:8px solid #fff;box-shadow:0 30px 60px -20px rgba(40,30,20,.35);opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.18);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.clg .p.on{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}
+.clg .p.off{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.94)}
+.clg .p img{width:100%;height:100%;object-fit:cover}
+.clg .p.ph{display:grid;place-items:center}
+.clg .p.ph svg{width:24%;opacity:.5}
+.clg .p.g2{background:var(--grey2)}.clg .p.wood{background:repeating-linear-gradient(92deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px,rgba(0,0,0,.05) 9px 10px,transparent 10px 23px),linear-gradient(100deg,var(--wood2),var(--wood) 45%,var(--wood3))}.clg .p.dk{background:var(--graphite);color:#fff}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.92) 38%,rgba(255,255,255,.55) 62%,rgba(255,255,255,.15) 100%),linear-gradient(0deg,rgba(255,255,255,.9),transparent 30%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.93) 36%,rgba(255,255,255,.35) 52%,rgba(255,255,255,0) 66%)}
 .hero .wrap{position:relative;z-index:2}
 .hero .wrap>div{max-width:640px}
 .hero h1{font-family:"Unbounded";font-weight:600;font-size:clamp(38px,5.4vw,76px);line-height:1.04;letter-spacing:-.03em;margin:22px 0 24px}
@@ -181,7 +180,7 @@ footer{padding:70px 0 40px}
 @media(max-width:1000px){
   nav.mn,.hd .btn{display:none}.burg{display:grid}
   .grp,.mat,.ct .wrap{grid-template-columns:1fr}
-  .clg{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
+  .clg .p{width:44vw;border-width:5px;border-radius:12px}
   .hero:before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.93) 45%,rgba(255,255,255,.97))}
   .grp{min-height:0;padding:14px 14px 20px;margin-bottom:22px;gap:16px;border-radius:24px}
   .grp>div:last-child{padding:4px 6px 0}
@@ -446,15 +445,29 @@ $$("#mnav a").forEach(a => a.onclick = () => $("#mnav").classList.remove("on"));
 
 
 /* колаж на першому екрані: вставте шляхи до фото (img/1.jpg …) — порожньо = заглушки */
-const COLLAGE = [];
-const CL_CLASS = ["a", "", "b", "", "", "c", "", "a", "", "b", "", ""];
+const COLLAGE = [];   // шляхи до фото: ["img/1.jpg", "img/2.jpg", ...] — порожньо = заглушки
+const TONES = ["", "wood", "g2", "dk", "", "wood", "g2", "dk"];
 const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
-const TONES = ["", "wood", "", "dk", "", "", "wood", "", "dk", "", "", "wood"];
-$("#clg").innerHTML = CL_CLASS.map((c, i) => {
-  const src = COLLAGE[i % (COLLAGE.length || 1)];
-  return COLLAGE.length ? `<div class="t ${c}"><img src="${src}" alt="" loading="${i < 6 ? "eager" : "lazy"}" style="animation-delay:-${i * 2}s"></div>`
-    : `<div class="t ph ${c} ${TONES[i]}" style="color:${TONES[i] ? "#fff" : "#6E6B66"}">${PH}</div>`;
-}).join("");
+(() => {
+  const box = $("#clg"), MAX = 7; let n = 0;
+  const spot = () => innerWidth <= 1000
+    ? [12 + Math.random() * 76, 12 + Math.random() * 76]
+    : [52 + Math.random() * 36, 20 + Math.random() * 62];
+  function add() {
+    const el = document.createElement("div"), k = n % (COLLAGE.length || TONES.length), [x, y] = spot();
+    el.className = "p" + (COLLAGE.length ? "" : " ph " + TONES[k]);
+    el.style.cssText = `left:${x}%;top:${y}%;--r:${(Math.random() * 16 - 8).toFixed(1)}deg;z-index:${n}`;
+    el.innerHTML = COLLAGE.length ? `<img src="${COLLAGE[k]}" alt="">` : PH;
+    if (!COLLAGE.length && (TONES[k] === "wood" || TONES[k] === "dk")) el.style.color = "#fff";
+    if (TONES[k] === "wood" && !COLLAGE.length) el.classList.add("wood");
+    box.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
+    const ps = box.querySelectorAll(".p:not(.off)");
+    if (ps.length > MAX) { const old = ps[0]; old.classList.add("off"); setTimeout(() => old.remove(), 900); }
+    n++;
+  }
+  for (let i = 0; i < 3; i++) setTimeout(add, i * 350);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!document.hidden) add(); }, 1500);
+})();
 
 /* картки послуг: попередня трохи зменшується й темнішає, коли на неї наїжджає наступна */
 const grps = $$(".grp");
