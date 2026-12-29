@@ -14,6 +14,9 @@
  *     URL, що закінчується на /exec, вставте в CONFIG.backendUrl на сайті.
  *  5б) Запустіть setupTelegramButtons — з'являться кнопки «Підтвердити / Скасувати» під заявками.
  *     (Після цього findChatId не працює; id групи можна дізнатись командою /id у групі.)
+ *  5в) GOOGLE КАЛЕНДАР (за бажанням): запустіть setupCalendar → дозвольте доступ до календаря.
+ *     Календар за замовчуванням — основний календар власника скрипта. Інший календар:
+ *     Властивості скрипта → CAL_ID = id календаря (Налаштування календаря → «Ідентифікатор календаря»).
  *  6) Після ЗМІНИ коду: Розгорнути → Керувати розгортаннями → ✏ → Версія: нова → Розгорнути.
  *
  * ЯК ЦЕ ПРАЦЮЄ ДЛЯ АДМІНІСТРАТОРА:
@@ -22,6 +25,9 @@
  *    (Можна й вручну: статус у таблиці «підтверджено» / «скасовано».)
  *  • Бронь з Instagram чи телефону: додайте рядок вручну — Дата (2026-12-31), Початок (14:00), Кінець (16:00),
  *    Статус «підтверджено». Закрити час/день — так само, в «Ім'я» напишіть «Закрито».
+ *  • КАЛЕНДАР: підтверджена бронь сама з'являється подією в Google Календарі, скасована — зникає.
+ *    Будь-яка ваша подія в цьому календарі (зйомка, вихідний, «Закрито») закриває цей час на сайті.
+ *    Подія «на весь день» закриває весь день. Щоб подія НЕ закривала час — почніть її назву з «#».
  *  • Сайт отримує тільки зайняті проміжки часу — без імен і телефонів.
  */
 
@@ -36,7 +42,8 @@ const MAX_PEOPLE = 10;                     // максимум людей на �
 const MAX_MINUTES = 240;
 const DAYS_AHEAD = 60;
 const NOTIFY_EMAIL = '';
-const PREPAY_PERCENT = 50;                // передоплата за замовчуванням, % (клієнт на сайті обирає 50 або 100)                    // копія заявок на пошту; порожньо = без листів
+const PREPAY_PERCENT = 50;                // передоплата за замовчуванням, % (клієнт на сайті обирає 50 або 100)
+const USE_CALENDAR = true;                // Google Календар: броні → події, події → зайнятий час на сайті
 
 /* ---------- далі без потреби не чіпати ---------- */
 
@@ -45,8 +52,8 @@ const TZ = 'Europe/Kiev';
 const STEP = 30;
 const STATUSES = ['нова', 'підтверджено', 'скасовано', 'завершено'];
 const BUSY_STATUSES = ['підтверджено', 'завершено', ''];   // зайнятим на сайті вважається лише підтверджене (і рядки без статусу)
-const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram', 'Коментар', 'Передоплата'];
-const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12, NOTE: 13, PAY: 14 };
+const HEADERS = ['Створено', 'Статус', 'Дата', 'Початок', 'Кінець', 'Тривалість', 'Людей', "Ім'я", 'Телефон', 'Сума, грн', 'Джерело', 'ID', 'Telegram', 'Коментар', 'Передоплата', 'Подія календаря'];
+const COL = { CREATED: 0, STATUS: 1, DATE: 2, START: 3, END: 4, DUR: 5, PPL: 6, NAME: 7, PHONE: 8, SUM: 9, SOURCE: 10, ID: 11, TG: 12, NOTE: 13, PAY: 14, EVENT: 15 };
 
 function setup() {
   const sh = sheet_();
@@ -166,6 +173,7 @@ function busy_() {
     if (a == null || b == null || b <= a) return;
     (out[date] = out[date] || []).push([a, b]);
   });
+  calBusy_(today, out);
   Object.keys(out).forEach(k => out[k].sort((x, y) => x[0] - y[0]));
   return out;
 }
@@ -253,6 +261,7 @@ function handleTelegram_(e) {
       const ids = sh.getRange(2, COL.ID + 1, last - 1, 1).getDisplayValues();
       for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) {
         sh.getRange(i + 2, COL.STATUS + 1).setValue(status);
+        try { syncRow_(sh, i + 2); } catch (err) { console.error(err); }
         try { targets = JSON.parse(sh.getRange(i + 2, COL.TG + 1).getDisplayValue() || '[]'); } catch (err) {}
         found = true; break;
       }
@@ -262,7 +271,7 @@ function handleTelegram_(e) {
 
   if (!found) { tg_('answerCallbackQuery', { callback_query_id: cb.id, text: 'Заявку не знайдено в таблиці', show_alert: true }); return; }
   const who = cb.from.first_name || cb.from.username || '';
-  const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО — час закрито на сайті' : '❌ СКАСОВАНО';
+  const mark = status === 'підтверджено' ? '✅ ПІДТВЕРДЖЕНО — час закрито на сайті' + (cal_() ? ', подію додано в календар' : '') : '❌ СКАСОВАНО';
   const time = Utilities.formatDate(new Date(), TZ, 'dd.MM HH:mm');
   const base = String(cb.message.text || '').split('\n\n—')[0];
   // оновлюємо це повідомлення в усіх чатах (особистий + група)
@@ -307,6 +316,87 @@ function testTelegram() {
   notify_(r, false);
   console.log('Надіслано. Якщо не прийшло — перевірте TG_TOKEN і TG_CHAT.');
 }
+
+/* ---------- Google Календар ---------- */
+
+function cal_() {
+  if (!USE_CALENDAR) return null;
+  const id = PropertiesService.getScriptProperties().getProperty('CAL_ID');
+  try { return id ? CalendarApp.getCalendarById(id) : CalendarApp.getDefaultCalendar(); } catch (e) { console.error(e); return null; }
+}
+
+// Усі події календаря на найближчі DAYS_AHEAD днів → зайняті проміжки
+function calBusy_(today, out) {
+  const cal = cal_(); if (!cal) return;
+  const end = addDays_(today, DAYS_AHEAD + 1);
+  const from = new Date(today + 'T00:00:00' + tzOffset_(today)), to = new Date(end + 'T00:00:00' + tzOffset_(end));
+  const ctz = Session.getScriptTimeZone();   // дати подій «на весь день» Google віддає в часовому поясі скрипта
+  cal.getEvents(from, to).forEach(ev => {
+    if (/^\s*#/.test(ev.getTitle())) return;
+    let s, e;
+    if (ev.isAllDayEvent()) { s = ev.getAllDayStartDate(); e = ev.getAllDayEndDate(); }
+    else { s = ev.getStartTime(); e = ev.getEndTime(); }
+    const z = ev.isAllDayEvent() ? ctz : TZ;
+    let day = Utilities.formatDate(s, z, 'yyyy-MM-dd');
+    const lastDay = Utilities.formatDate(new Date(e.getTime() - 1000), z, 'yyyy-MM-dd');
+    for (let n = 0; day <= lastDay && n < 400; n++, day = addDays_(day, 1)) {
+      if (day < today) continue;
+      let a = 0, b = 24 * 60;
+      if (!ev.isAllDayEvent()) {
+        if (day === Utilities.formatDate(s, TZ, 'yyyy-MM-dd')) a = +Utilities.formatDate(s, TZ, 'H') * 60 + +Utilities.formatDate(s, TZ, 'm');
+        if (day === Utilities.formatDate(e, TZ, 'yyyy-MM-dd')) b = +Utilities.formatDate(e, TZ, 'H') * 60 + +Utilities.formatDate(e, TZ, 'm');
+      }
+      if (b > a) (out[day] = out[day] || []).push([a, b]);
+    }
+  });
+}
+
+// Рядок таблиці → подія: «підтверджено» — створити, «скасовано» — видалити
+function syncRow_(sh, rowNum) {
+  const cal = cal_(); if (!cal) return;
+  if (sh.getRange(1, COL.EVENT + 1).getValue() !== HEADERS[COL.EVENT]) sh.getRange(1, COL.EVENT + 1).setValue(HEADERS[COL.EVENT]).setFontWeight('bold').setBackground('#f3e4e1');
+  const r = sh.getRange(rowNum, 1, 1, HEADERS.length).getDisplayValues()[0];
+  const status = String(r[COL.STATUS]).trim().toLowerCase(), evId = String(r[COL.EVENT] || '').trim();
+  const evCell = sh.getRange(rowNum, COL.EVENT + 1);
+  if (status === 'підтверджено' && !evId) {
+    const date = normDate_(r[COL.DATE]), a = toMin_(r[COL.START]), b = toMin_(r[COL.END]);
+    if (!date || a == null || b == null || b <= a) return;
+    if (/^закрито/i.test(String(r[COL.NAME]).trim())) return;   // «Закрито» і так блокує через таблицю
+    const at = m => new Date(`${date}T${('0' + Math.floor(m / 60)).slice(-2)}:${('0' + m % 60).slice(-2)}:00${tzOffset_(date)}`);
+    const title = `📸 ${r[COL.NAME]}` + (r[COL.PPL] ? ` · ${r[COL.PPL]} люд.` : '');
+    const desc = [`Телефон: ${r[COL.PHONE]}`, r[COL.SUM] ? `Сума: ${r[COL.SUM]} грн` : '', r[COL.PAY] ? `Передоплата: ${r[COL.PAY]}` : '',
+      r[COL.NOTE] ? `Коментар: ${r[COL.NOTE]}` : '', `Джерело: ${r[COL.SOURCE] || 'вручну'}`, r[COL.ID] ? `ID заявки: ${r[COL.ID]}` : '']
+      .filter(Boolean).join('\n');
+    const ev = cal.createEvent(title, at(a), at(b), { description: desc });
+    evCell.setValue(ev.getId());
+  } else if (status === 'скасовано' && evId) {
+    try { const ev = cal.getEventById(evId); if (ev) ev.deleteEvent(); } catch (e) { console.error(e); }
+    evCell.setValue('');
+  }
+}
+
+// Підтягує ручні зміни статусу в таблиці (запускається тригером кожні 10 хв)
+function syncCalendar() {
+  if (!cal_()) return;
+  const sh = sheet_(), last = sh.getLastRow(); if (last < 2) return;
+  const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  sh.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues().forEach((r, i) => {
+    const st = String(r[COL.STATUS]).trim().toLowerCase(), date = normDate_(r[COL.DATE]);
+    if (!date || date < today) return;
+    if ((st === 'підтверджено' && !r[COL.EVENT]) || (st === 'скасовано' && r[COL.EVENT])) { try { syncRow_(sh, i + 2); } catch (e) { console.error(e); } }
+  });
+}
+
+// Запустіть один раз (крок 5в): перевіряє доступ і ставить автосинхронізацію
+function setupCalendar() {
+  const cal = cal_(); if (!cal) throw new Error('Календар не знайдено. Перевірте USE_CALENDAR і CAL_ID');
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'syncCalendar').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('syncCalendar').timeBased().everyMinutes(10).create();
+  syncCalendar();
+  console.log(`Готово: календар «${cal.getName()}» підключено. Зайнятих днів на сайті: ${Object.keys(busy_()).length}`);
+}
+
+function tzOffset_(date) { const o = Utilities.formatDate(new Date(date + 'T12:00:00Z'), TZ, 'XXX'); return o === 'Z' ? '+00:00' : o; }
 
 /* ---------- утиліти ---------- */
 
