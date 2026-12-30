@@ -416,7 +416,8 @@ body:after,#intro,#flash,.vf,.foc{display:none!important}
 .big{color:#EEF0F8!important;font-size:120px!important}
 /* hero */
 .hero{background:radial-gradient(120% 90% at 50% 30%,#26318F 0%,#1A2378 45%,#11174F 100%);color:#fff}
-.hero-bg{display:none}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,rgba(11,33,119,.82) 0%,rgba(11,33,119,.55) 55%,rgba(4,10,48,.75) 100%)}
 .hc{top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px}
 .hc h1{font-size:clamp(64px,min(13vw,19vh),210px)!important;line-height:.95!important;letter-spacing:.02em!important}
 .hc h1 .ln:first-child>span{letter-spacing:.06em}
@@ -435,9 +436,9 @@ body:after,#intro,#flash,.vf,.foc{display:none!important}
 .hero{background:radial-gradient(110% 85% at 50% 35%,#13308F 0%,#0B2177 50%,#071557 100%)!important}
 .hlogo{display:block;width:min(560px,78vw);height:auto;margin:0 auto 6px}
 .hk{display:none!important}
-.logo{background:url(img/logo-n.png) left center/contain no-repeat;width:110px;height:44px;font-size:0!important}
+.logo{background:url(img/logo-n.svg) left center/contain no-repeat;width:110px;height:44px;font-size:0!important}
 .logo:after,.logo span{display:none}
-#hdr:not(.sc) .logo{background-image:url(img/logo-w.png)}
+#hdr:not(.sc) .logo{background-image:url(img/logo-w.svg)}
 .hall .pic .nw{position:absolute;left:18px;top:18px;z-index:2;background:#fff;color:var(--navy);font:600 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border-radius:2px}
 .nwi{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-left:6px;vertical-align:middle}
 .chips.hl button{min-width:0}
@@ -577,8 +578,8 @@ const CONFIG = {
   address: "Аркадійське плато, 5/3",
   mapQuery: "Одеса, Аркадійське плато 5/3",
   hours: "щодня 09:00 – 21:00",
-  heroImage: "",
-  h1: ["<img class='hlogo' src='img/logo-w.png' alt='BISOU photo studio'>", "<span class='it'>200 м² для вашого кадру</span>"],
+  heroImage: "img/hero.jpg",
+  h1: ["<img class='hlogo' src='img/logo-w.svg' alt='BISOU photo studio'>", "<span class='it'>200 м² для вашого кадру</span>"],
   lead: "Фотостудія в Аркадії: 4 локації — fashion, office, home і white, професійне світло Godox, проєктор і гобо-маски. Оберіть локацію й вільний час — і забронюйте онлайн.",
   about: "200 м² і чотири різні інтер'єри в одному місці — від темного fashion-фону до світлої white-зали. Світло, проєктор і реквізит уже на місці, а одяг для зйомки можна взяти в нашій rentroom.",
   halls: [
