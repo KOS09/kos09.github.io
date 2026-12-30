@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230B0B0C'/><circle cx='32' cy='32' r='15' fill='none' stroke='%23F3EFE8' stroke-width='5'/><circle cx='32' cy='32' r='5' fill='%231F2C8F'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 @property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
 :root{--bg:#FFFFFF;--bg2:#F5F4F2;--line:#E4E1DC;--tx:#0B0B0C;--mu:#6F6B66;--acc:#1F2C8F;--ease:cubic-bezier(.2,.7,.2,1);--ease2:cubic-bezier(.7,0,.2,1)}
@@ -394,7 +394,43 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 .pay .paid{height:50px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;cursor:pointer}.pay .paid:disabled{opacity:.7}
 .ppw{margin:-4px 0 18px}.ppl-h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:8px}#bPP{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bPP button{justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
-.hero .it{color:#9AA6FF}
+
+/* ===== BISOU: класичний стиль ===== */
+@media (max-width:640px){.hk{letter-spacing:.3em;font-size:11px;white-space:nowrap}.hk:before,.hk:after{width:20px}.hero .cta{flex-direction:column;width:100%;max-width:300px}.hero .cta .btn{width:100%}}
+#mbar a{border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+:root{--bg:#FFFFFF;--bg2:#F6F5F1;--line:#E6E3DC;--tx:#14163A;--mu:#6E6F80;--acc:#1F2C8F;--navy:#1A2378}
+body:after,#intro,#flash,.vf,.foc{display:none!important}
+.d,.logo,.hall h3,.sum h3,.rules h3,.okm h3,.end h2,.big,.tick span{font-family:"Cormorant Garamond",Georgia,serif!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+.d .it,.sh h2 .it,.hs-top h2 .it,.end h2 .it,.hc h1 .it{font-style:italic!important;text-transform:none!important}
+.ft b,.pc .p,.ppl b,.prow b,.days button b,.tot b,.pay-h b,.hs-cnt,.hall .num,.rules li:before{font-family:"Inter",sans-serif!important;font-weight:500!important;letter-spacing:-.02em!important}
+.ft b{font-size:clamp(34px,3.4vw,52px)!important}.pc .p{font-size:clamp(34px,3.4vw,48px)!important}.prow b{font-size:24px!important}.tot b{font-size:30px!important}
+.logo{font-size:26px!important;letter-spacing:.08em!important;font-weight:600!important}.logo i{display:none}
+.logo:after{content:"✦";font-size:13px;color:var(--acc);margin-left:-4px}
+.btn{border-radius:2px;height:52px;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.lab{letter-spacing:.3em;font-weight:500}.lab:before{width:28px;height:1px;border-radius:0}
+.sh h2,.hs-top h2{font-size:clamp(44px,5.6vw,88px)!important;line-height:1!important}
+.hall h3{font-size:clamp(28px,2.6vw,40px)!important}
+.tick span{font-size:clamp(24px,2.8vw,38px)!important}.tick span:nth-child(even){font-style:italic!important;font-size:clamp(24px,2.8vw,38px)!important}
+.tick span:after{content:"✦";width:auto;height:auto;background:none;color:var(--acc);font-size:.6em;border-radius:0}
+.gi,.pic,.pc,.sum,.rules,.hall .pic{border-radius:4px!important}
+.big{color:#EEF0F8!important;font-size:120px!important}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 30%,#26318F 0%,#1A2378 45%,#11174F 100%);color:#fff}
+.hero-bg{display:none}
+.hc{top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px}
+.hc h1{font-size:clamp(64px,min(13vw,19vh),210px)!important;line-height:.95!important;letter-spacing:.02em!important}
+.hc h1 .ln:first-child>span{letter-spacing:.06em}
+.hc h1 .it{color:#fff!important;font-size:.42em!important;letter-spacing:.01em}
+.hk{font:500 12px/1 "Inter",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:30px;display:flex;align-items:center;gap:16px}
+.hk:before,.hk:after{content:"";width:40px;height:1px;background:rgba(255,255,255,.4)}
+.hrow{flex-direction:column;align-items:center;justify-content:center;margin-top:30px;gap:34px}
+.hrow p{color:rgba(255,255,255,.75)!important;max-width:560px}
+.hero .btn-r{background:#fff;color:var(--navy)}
+.hero .btn-o{border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+.hstar{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(1px 1px at 18% 24%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 82% 30%,rgba(255,255,255,.5),transparent),
+ radial-gradient(1.5px 1.5px at 70% 78%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 30% 70%,rgba(255,255,255,.35),transparent)}
+.hscroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(rgba(255,255,255,.6),transparent);z-index:3}
 </style>
 </head>
 <body class="lock">
@@ -418,7 +454,9 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
     <div class="hud br"><span id="shots">0 кадрів</span><span class="bat"></span></div>
   </div>
   <div class="foc" id="foc"><span></span></div>
+  <div class="hstar"></div><div class="hscroll"></div>
   <div class="hc w">
+    <div class="hk fade">Photo studio · Odesa</div>
     <h1 class="d"><span class="ln"><span id="h1a"></span></span><span class="ln"><span id="h1b"></span></span></h1>
     <div class="hrow fade"><p id="lead"></p><div class="cta"><a class="btn btn-r" href="#book">Забронювати час</a><a class="btn btn-o" href="#halls">Дивитися локації</a></div></div>
   </div>
@@ -528,7 +566,7 @@ const CONFIG = {
   mapQuery: "Одеса, Аркадійське плато 5/3",
   hours: "щодня 09:00 – 21:00",
   heroImage: "",
-  h1: ["BISOU.", "200 м² <span class='it'>для кадру.</span>"],
+  h1: ["BISOU", "<span class='it'>200 м² для вашого кадру</span>"],
   lead: "Фотостудія в Аркадії: 4 локації — fashion, office, home і white, професійне світло, проєктор і гобо-маски. Оберіть вільний час і забронюйте онлайн за хвилину.",
   about: "200 м² і чотири різні інтер'єри в одному місці — від темного fashion-фону до світлої white-зали. Світло, проєктор і реквізит уже на місці, а одяг для зйомки можна взяти в нашій rentroom.",
   halls: [
@@ -573,7 +611,7 @@ const cyc = (c, lx, prop = true, px) => `<div class="cyc" style="--c1:${c[0]};--
     setTimeout(() => $("#intro").classList.add("gone"), 1200);
   };
   let seen = false; try { seen = sessionStorage.getItem("ps-intro"); sessionStorage.setItem("ps-intro", 1); } catch (e) {}
-  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { $("#intro").classList.add("gone"); document.body.classList.remove("lock"); requestAnimationFrame(() => document.body.classList.add("ld")); }
+  if (true) { $("#intro").classList.add("gone"); document.body.classList.remove("lock"); requestAnimationFrame(() => document.body.classList.add("ld")); }
   else setTimeout(open, 1500);
   setTimeout(() => { if (!$("#intro").classList.contains("gone")) open(); }, 3500);
 })();
