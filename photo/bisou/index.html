@@ -164,7 +164,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
 .eq span:hover{border-color:var(--acc);color:var(--tx)}
 
 /* ---------- галерея ---------- */
-.gal{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(110px,10.5vw,150px);grid-template-areas:"a b c d" "a b c d" "a b c d"}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(110px,10.5vw,150px);grid-template-areas:"a b b c" "a b b c" "a d e c" "f d e g" "f h h g" "f h h g"}
 .gal .gi{margin:0}.gal .gi img{width:100%;height:100%;object-fit:cover}
 .gi{break-inside:avoid;margin-bottom:14px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in}
 .gi .cyc,.gi img{display:block;width:100%;position:relative}
@@ -307,7 +307,7 @@ nav.mn a{font-size:14px;padding:8px 13px;border-radius:999px;color:#55524E;trans
   .pk{grid-template-columns:1fr}
   .book{grid-template-columns:1fr}
   .sum{position:static}
-  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(64px,19vw,120px);grid-template-areas:"a b" "a b" "a b" "c d" "c d" "c d"}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(64px,19vw,120px);grid-template-areas:"h h" "h h" "a c" "a c" "a c" "b b" "b b" "d e" "d e" "d e" "f g" "f g" "f g"}
 }
 @media(max-width:820px){
   /* зали — звичайний свайп */
@@ -396,7 +396,7 @@ body:not(.mo) header:not(.sc) .burg i,body:not(.mo) header:not(.sc) .burg:before
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade,.hc .ln>span{opacity:1;transform:none}#intro{display:none}}
 
 /* ===== BISOU: класичний стиль ===== */
-@media (max-width:640px){.hk{letter-spacing:.3em;font-size:11px;white-space:nowrap}.hk:before,.hk:after{width:20px}.hero .cta{flex-direction:column;width:100%;max-width:300px}.hero .cta .btn{width:100%}}
+@media (max-width:640px){.hk{letter-spacing:.3em;font-size:11px;white-space:nowrap}.hk:before,.hk:after{width:20px}.hero .cta{flex-direction:column;width:100%;max-width:300px}.hero .cta .btn{width:100%;height:52px;flex:none}}
 #mbar a{border-radius:2px!important;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
 :root{--bg:#FFFFFF;--bg2:#F6F5F1;--line:#E6E3DC;--tx:#14163A;--mu:#6E6F80;--acc:#1F2C8F;--navy:#1A2378}
 body:after,#intro,#flash,.vf,.foc{display:none!important}
@@ -431,6 +431,17 @@ body:after,#intro,#flash,.vf,.foc{display:none!important}
  radial-gradient(1px 1px at 18% 24%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 82% 30%,rgba(255,255,255,.5),transparent),
  radial-gradient(1.5px 1.5px at 70% 78%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 30% 70%,rgba(255,255,255,.35),transparent)}
 .hscroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(rgba(255,255,255,.6),transparent);z-index:3}
+
+.hero{background:radial-gradient(110% 85% at 50% 35%,#13308F 0%,#0B2177 50%,#071557 100%)!important}
+.hlogo{display:block;width:min(560px,78vw);height:auto;margin:0 auto 6px}
+.hk{display:none!important}
+.logo{background:url(img/logo-n.png) left center/contain no-repeat;width:110px;height:44px;font-size:0!important}
+.logo:after,.logo span{display:none}
+#hdr:not(.sc) .logo{background-image:url(img/logo-w.png)}
+.hall .pic .nw{position:absolute;left:18px;top:18px;z-index:2;background:#fff;color:var(--navy);font:600 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border-radius:2px}
+.nwi{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-left:6px;vertical-align:middle}
+.chips.hl button{min-width:0}
+.days button.on b,.days button.on small{color:#fff!important}
 </style>
 </head>
 <body class="lock">
@@ -488,21 +499,22 @@ body:after,#intro,#flash,.vf,.foc{display:none!important}
 </section>
 
 <section class="sec w" id="book">
-  <div class="sh"><div><span class="lab rv">Онлайн</span><h2 class="d rv">Бронювання <span class="it">за хвилину</span></h2></div><p class="rv">Оберіть день, час і тривалість.</p></div>
+  <div class="sh"><div><span class="lab rv">Онлайн</span><h2 class="d rv">Бронювання <span class="it">за хвилину</span></h2></div><p class="rv">Оберіть локацію, день і час.</p></div>
   <div class="book rv">
     <div>
-      <p class="st-h"><b>01</b>День</p><div class="dw"><button type="button" class="da l" id="dPrev" aria-label="Попередні дні">‹</button><div class="days" id="bDays"></div><button type="button" class="da r" id="dNext" aria-label="Наступні дні">›</button></div>
-      <p class="st-h"><b>02</b>Початок</p><div class="slots" id="bSlots"></div>
+      <p class="st-h"><b>01</b>Локація</p><div class="chips hl" id="bHall"></div>
+      <p class="st-h" style="margin-top:30px"><b>02</b>День</p><div class="dw"><button type="button" class="da l" id="dPrev" aria-label="Попередні дні">‹</button><div class="days" id="bDays"></div><button type="button" class="da r" id="dNext" aria-label="Наступні дні">›</button></div>
+      <p class="st-h"><b>03</b>Початок</p><div class="slots" id="bSlots"></div>
       <div class="lg"><span><i class="s"></i>ваш час</span><span><i style="opacity:.3"></i>зайнято</span></div>
-      <p class="st-h" style="margin-top:30px"><b>03</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
-      <p class="st-h" style="margin-top:30px"><b>04</b>Кількість людей</p>
+      <p class="st-h" style="margin-top:30px"><b>04</b>Тривалість</p><div class="chips" id="bDur"></div><p class="durn" id="durN"></p>
+      <p class="st-h" style="margin-top:30px"><b>05</b>Кількість людей</p>
       <div class="ppl"><button type="button" id="pM" aria-label="Менше">−</button><b id="pN">2</b><button type="button" id="pP" aria-label="Більше">+</button><span id="pH"></span></div>
     </div>
     <form class="sum" id="bForm" novalidate>
       <div id="sDone" hidden></div>
       <div id="sForm">
       <h3>Ваша бронь</h3>
-      <dl><dt>Дата</dt><dd id="sDay">—</dd><dt>Час</dt><dd id="sTime">оберіть початок</dd><dt>Тривалість</dt><dd id="sDur">—</dd><dt>Людей</dt><dd id="sPpl">—</dd></dl>
+      <dl><dt>Локація</dt><dd id="sHall">—</dd><dt>Дата</dt><dd id="sDay">—</dd><dt>Час</dt><dd id="sTime">оберіть початок</dd><dt>Тривалість</dt><dd id="sDur">—</dd><dt>Людей</dt><dd id="sPpl">—</dd></dl>
       <div class="tot"><span>Разом</span><b id="sTot">0 ₴</b></div>
       <div class="ppw" id="ppW" hidden><p class="ppl-h">Передоплата</p><div class="chips" id="bPP"><button type="button" data-p="50"></button><button type="button" data-p="100"></button></div></div>
       <div class="fld"><input id="bName" placeholder="Ваше ім'я" autocomplete="name"></div>
@@ -566,32 +578,36 @@ const CONFIG = {
   mapQuery: "Одеса, Аркадійське плато 5/3",
   hours: "щодня 09:00 – 21:00",
   heroImage: "",
-  h1: ["BISOU", "<span class='it'>200 м² для вашого кадру</span>"],
-  lead: "Фотостудія в Аркадії: 4 локації — fashion, office, home і white, професійне світло, проєктор і гобо-маски. Оберіть вільний час і забронюйте онлайн за хвилину.",
+  h1: ["<img class='hlogo' src='img/logo-w.png' alt='BISOU photo studio'>", "<span class='it'>200 м² для вашого кадру</span>"],
+  lead: "Фотостудія в Аркадії: 4 локації — fashion, office, home і white, професійне світло Godox, проєктор і гобо-маски. Оберіть локацію й вільний час — і забронюйте онлайн.",
   about: "200 м² і чотири різні інтер'єри в одному місці — від темного fashion-фону до світлої white-зали. Світло, проєктор і реквізит уже на місці, а одяг для зйомки можна взяти в нашій rentroom.",
   halls: [
-    { n: "Fashion", d: "Темний фон і м'які текстури — для fashion, beauty та контрастних портретів.", size: "локація 1", feats: ["Темний фон", "Студійне світло"], img: "img/fashion.jpg", c: ["#2A2A2E", "#202023", "#18181A"], lx: "40%" },
-    { n: "Office", d: "Робочий стіл, постери, лампа й ретро-деталі — для бізнес-портретів і контенту для брендів.", size: "локація 2", feats: ["Інтер'єр кабінету"], img: "img/office.jpg", c: ["#5B6170", "#4C515E", "#3D414C"], lx: "60%" },
-    { n: "Home", d: "Затишний домашній інтер'єр — для лайфстайл-зйомок, сімейних і парних фотосесій.", size: "локація 3", feats: ["Домашній затишок"], img: "", c: ["#C9B29A", "#B59C83", "#9E866E"], lx: "30%" },
-    { n: "White", d: "Чистий білий простір і денне світло — для каталогів, портретів і мінімалізму.", size: "локація 4", feats: ["Білий фон", "Денне світло"], img: "img/white.jpg", c: ["#ECE9E4", "#E2DED7", "#D4CFC6"], lx: "70%" }
+    { n: "Fashion", price: 1400, tag: "new", d: "Стіна з натурального дерева, велике вікно й м'яке природне світло — для fashion, портретів і контенту брендів.", feats: ["Дерев'яна стіна", "Денне світло"], img: "img/fashion.jpg", pos: "50% 45%" },
+    { n: "Office", price: 1200, d: "Металеві шафки, хромована стіна, ретро-комп'ютер і стіл з паперами — для бізнес-портретів, кліпів і креативних історій.", feats: ["Шафки", "Металева стіна"], img: "img/office-desk.jpg", pos: "50% 60%" },
+    { n: "Home", price: 1200, d: "Програвач вінілу, крісло-мішок, постери й ліжко в теплому світлі — для лайфстайлу, парних і домашніх зйомок.", feats: ["Тепле світло", "Вініл і ретро"], img: "img/home-shelf.jpg", pos: "50% 55%" },
+    { n: "White", price: 1000, d: "Біла зала з професійним світлом Godox, софтбоксами й журавлем — для каталогів, портретів і предметної зйомки.", feats: ["Світло Godox", "Журавель"], img: "img/white-studio.jpg", pos: "50% 60%" }
   ],
-  feats: [["200", "м² простору", "Чотири локації в одній студії — усі ваші на час броні."], ["4", "локації", "Fashion, office, home і white."], ["09–21", "щодня", "Працюємо без вихідних — оберіть зручний час онлайн."], ["+", "rentroom", "Оренда одягу для зйомки — @bisou.rentroom."]],
+  feats: [["200", "м² простору", "Чотири окремі локації в одній студії в Аркадії."], ["від 1000", "₴ за годину", "Fashion, office, home і white — оберіть свою."], ["09–21", "щодня", "Працюємо без вихідних — оберіть зручний час онлайн."], ["+", "rentroom", "Оренда одягу для зйомки — @bisou.rentroom."]],
   equipment: ["4 локації", "Студійне світло", "Проєктор", "Гобо-маски", "Реквізит", "Оренда одягу", "Гримерне місце", "Wi-Fi"],
   gallery: [
     { img: "img/white.jpg", a: "a" },
-    { img: "img/fashion.jpg", a: "b" },
-    { img: "img/office.jpg", a: "c" },
-    { img: "img/light.jpg", a: "d" }
+    { img: "img/home-vinyl.jpg", a: "b" },
+    { img: "img/office-metal.jpg", a: "c" },
+    { img: "img/home-chair.jpg", a: "d" },
+    { img: "img/white-light.jpg", a: "e" },
+    { img: "img/home-bed.jpg", a: "f" },
+    { img: "img/office-lockers.jpg", a: "g" },
+    { img: "img/light.jpg", a: "h", pos: "50% 40%" }
   ],
-  /* ціни: [тривалість у хвилинах, ціна] — ДЕМО, уточнити в студії */
-  prices: [[60, 900], [90, 1300], [120, 1700], [180, 2400]],
-  extraHalfHour: 400,
+  /* тривалості броні, хв; ціна = ціна локації за годину × час */
+  prices: [[60], [90], [120], [180]],
+  extraHalfHour: 0,
   freePeople: 6, extraPerson: 100, maxPeople: 15,
-  included: ["Усі 4 локації", "Студійне світло", "Проєктор і гобо-маски", "Реквізит"],
-  priceNote: "Мінімальна бронь — 1 година. Ціни на сайті демонстраційні.",
+  included: ["Обрана локація на весь час", "Студійне світло", "Проєктор і гобо-маски", "Реквізит локації"],
+  priceNote: "Ціна — за годину оренди обраної локації. Мінімальна бронь — 1 година.",
   open: 9, close: 21,
   rules: ["Переодягання, макіяж і підготовка — в орендований час.", "Чисте змінне взуття обов'язкове — на білому фоні лише в бахілах.", "Світло й проєктор налаштовує адміністратор або ваш фотограф.", "Конфеті, блискітки, дим і вогонь — лише за погодженням.", "Бронь — за передоплатою 50%. Перенесення чи скасування — не пізніше ніж за 48 год.", "До 6 людей без доплати, кожна наступна людина +100 ₴."],
-  faq: [["Що входить у вартість?", "Усі 4 локації, студійне світло, проєктор, гобо-маски і реквізит. Ви платите тільки за час."], ["Як забронювати?", "Оберіть день, тривалість і час прямо на сайті — заявка прийде адміністратору в Telegram. Бронь підтверджується передоплатою."], ["Чи можна орендувати одяг?", "Так, у нашій rentroom — @bisou.rentroom. Підберемо образ під вашу зйомку."], ["Скільки людей можна взяти?", "До 6 людей без доплати, кожна наступна людина — +100 ₴."], ["Чи можна перенести зйомку?", "Так, якщо попередити не пізніше ніж за 48 годин до броні."], ["Де ви знаходитесь?", "Одеса, Аркадія, Аркадійське плато, 5/3."]]
+  faq: [["Скільки коштує оренда?", "Fashion — 1400 ₴/год, Office і Home — 1200 ₴/год, White — 1000 ₴/год. Світло, проєктор, гобо-маски й реквізит локації вже входять у вартість."], ["Як забронювати?", "Оберіть день, тривалість і час прямо на сайті — заявка прийде адміністратору в Telegram. Бронь підтверджується передоплатою."], ["Чи можна орендувати одяг?", "Так, у нашій rentroom — @bisou.rentroom. Підберемо образ під вашу зйомку."], ["Скільки людей можна взяти?", "До 6 людей без доплати, кожна наступна людина — +100 ₴."], ["Чи можна перенести зйомку?", "Так, якщо попередити не пізніше ніж за 48 годин до броні."], ["Де ви знаходитесь?", "Одеса, Аркадія, Аркадійське плато, 5/3."]]
 };
 /* ======================================================== */
 
@@ -618,14 +634,14 @@ const cyc = (c, lx, prop = true, px) => `<div class="cyc" style="--c1:${c[0]};--
 
 /* ---------- контент ---------- */
 document.title = `${C.name} — фотостудія в Одесі · онлайн-бронювання`;
-$('meta[name="description"]').content = `${C.name} — фотостудія у місті ${C.city}, ${C.address}. Усі локації, фони, світло й реквізит у вартості. Оренда від ${C.prices[1][1]} ₴/год, онлайн-бронювання.`;
+$('meta[name="description"]').content = `${C.name} — фотостудія у місті ${C.city}, ${C.address}. Усі локації, фони, світло й реквізит у вартості. Оренда від ${Math.min(...C.halls.map(h => h.price))} ₴/год, онлайн-бронювання.`;
 $("#lgName").textContent = C.name;
-$("#heroBg").innerHTML = C.heroImage ? `<img src="${C.heroImage}" alt="${C.name}">` : cyc(C.halls[0].c, "84%", true, "68%");
+$("#heroBg").innerHTML = C.heroImage ? `<img src="${C.heroImage}" alt="${C.name}">` : "";
 $("#h1a").innerHTML = C.h1[0]; $("#h1b").innerHTML = C.h1[1];
 $("#lead").textContent = C.lead; $("#aboutP").textContent = C.about;
 
 /* зали */
-$("#track").innerHTML = C.halls.map((h, i) => `<article class="hall"><div class="pic">${h.img ? `<img src="${h.img}" alt="${h.n}" loading="lazy">` : cyc(h.c, h.lx)}<div class="pr">${h.price ? h.price + " ₴ / год" : "у вартості"}</div></div>
+$("#track").innerHTML = C.halls.map((h, i) => `<article class="hall"><div class="pic">${h.img ? `<img src="${h.img}" alt="${h.n}" loading="lazy"${h.pos ? ` style="object-position:${h.pos}"` : ""}>` : cyc(h.c, h.lx)}${h.tag ? `<div class="nw">${h.tag}</div>` : ""}<div class="pr">${h.price ? money(h.price) + " / год" : "у вартості"}</div></div>
 <div class="meta"><div><span class="num">${String(i + 1).padStart(2, "0")} —</span><h3>${h.n}</h3></div><a class="btn btn-a bk" href="#book" data-hall="${i}">Забронювати</a></div></article>`).join("") +
   `<article class="hall hend"><a class="pic" href="#book"><div><h3 class="d" style="font-size:clamp(26px,3vw,42px)">Обрати<br><span class="it" style="color:var(--acc)">свій зал</span> →</h3></div></a></article>`;
 $("#hcT").textContent = String(C.halls.length).padStart(2, "0");
@@ -645,7 +661,7 @@ $("#lb").onclick = () => $("#lb").classList.remove("on");
 /* пакети */
 const durTxt = m => m < 60 ? m + " хв" : (m / 60 + "").replace(".", ",") + " год";
 $("#pk").classList.add("prt");
-$("#pk").innerHTML = `<div class="pc rv"><div class="nm">Оренда студії</div>${C.prices.map(([m, pr]) => `<div class="prow"><span>${durTxt(m)}</span><b>${pr} ₴</b></div>`).join("")}<a class="btn btn-r" href="#book" style="margin-top:20px">Забронювати</a></div>
+$("#pk").innerHTML = `<div class="pc rv"><div class="nm">Оренда локацій · за годину</div>${C.halls.map((h, i) => `<div class="prow"><span>${h.n}${h.tag ? ` <em class="nwi">${h.tag}</em>` : ""}</span><b>${money(h.price)}</b></div>`).join("")}<a class="btn btn-r" href="#book" style="margin-top:20px">Забронювати</a></div>
 <div class="pc hot rv"><div class="nm">У ціну включено <em>0 ₴</em></div><ul>${C.included.map(x => `<li>${x}</li>`).join("")}</ul><p style="font-size:15px;opacity:.7;margin-bottom:22px">До ${C.freePeople} людей без доплати, далі +${C.extraPerson} ₴ за кожного (максимум ${C.maxPeople}).<br>Працюємо ${C.hours}.</p><a class="btn" href="#book">Обрати час</a></div>`;
 $("#priceNote").textContent = C.priceNote;
 
@@ -706,20 +722,22 @@ addEventListener("resize", hSize); addEventListener("load", hSize); hSize();
 
 /* ---------- бронювання ---------- */
 const STEP = 30, DUR = C.prices.map(p => p[0]).concat([240]), MIN_DUR = DUR[0];
-const price = m => { const f = C.prices.find(p => p[0] === m); if (f) return f[1]; const last = C.prices[C.prices.length - 1]; return last[1] + (m - last[0]) / 30 * C.extraHalfHour; };
-const B = { day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2, pp: (C.pay && C.pay.percent) || 50 };
+const price = m => Math.round(C.halls[B.hall].price * m / 60);
+const B = { hall: 0, day: new Date().getHours() >= C.close - 2 ? 1 : 0, dur: 60, start: null, ppl: 2, pp: (C.pay && C.pay.percent) || 50 };
 const PAYON = !!(C.pay && (C.pay.card || C.pay.jar));
 const days = Array.from({ length: 60 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
 const DN = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"], MN = ["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"];
 const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 $("#bDays").innerHTML = days.map((d, i) => `<button type="button" data-i="${i}"><small>${i === 0 ? "Сьог" : DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("");
-$("#bDur").innerHTML = DUR.map(m => `<button type="button" data-m="${m}">${durTxt(m)} · ${price(m)} ₴</button>`).join("");
+const renderDur = () => { $("#bDur").innerHTML = DUR.map(m => `<button type="button" data-m="${m}">${durTxt(m)} · ${money(price(m))}</button>`).join(""); };
+renderDur();
+$("#bHall").innerHTML = C.halls.map((h, i) => `<button type="button" data-h="${i}">${h.n} · ${money(h.price)}</button>`).join("");
 /* демо-зайнятість (по 30 хв): у реальному сайті підтягується з Google Таблиці */
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 let BUSY = null;   // { "2026-12-26": [[600,720], ...] } з Google Таблиці
 const busyAt = (d, t) => {
   if (C.backendUrl) return !BUSY ? false : (BUSY[iso(days[d])] || []).some(([a, b]) => t >= a && t < b);
-  const h = Math.floor(t / 60), x = Math.sin((d + 3) * 31 + h * 7.3) * 1e4; return (x - Math.floor(x)) < .25;
+  const h = Math.floor(t / 60), x = Math.sin((d + 3 + B.hall * 17) * 31 + h * 7.3) * 1e4; return (x - Math.floor(x)) < .25;
 };
 const loadBusy = () => fetch(C.backendUrl).then(r => r.json()).then(j => { if (j.ok) { BUSY = j.busy || {}; sync(); } }).catch(() => {});
 const isPast = t => { if (B.day !== 0) return false; const n = new Date(); return t <= n.getHours() * 60 + n.getMinutes(); };
@@ -737,6 +755,7 @@ function total() { return price(B.dur) + Math.max(0, B.ppl - C.freePeople) * C.e
 function sync() {
   if (PAYON) { $("#ppW").hidden = false; $$("#bPP button").forEach(b => { const pc = +b.dataset.p; b.textContent = `${pc}% · ${money(Math.round(total() * pc / 100))}`; b.classList.toggle("on", pc === B.pp); }); }
   if (B.start != null && !fits(B.start, B.dur)) { const ok = DUR.filter(m => fits(B.start, m)); B.dur = ok.length ? ok[ok.length - 1] : MIN_DUR; }
+  renderDur(); $$("#bHall button").forEach(b => b.classList.toggle("on", +b.dataset.h === B.hall)); $("#sHall").textContent = C.halls[B.hall].n;
   $$("#bDays button").forEach(b => b.classList.toggle("on", +b.dataset.i === B.day));
   $$("#bDur button").forEach(b => { const m = +b.dataset.m; b.disabled = B.start != null && !fits(B.start, m); b.classList.toggle("on", m === B.dur); });
   const maxOk = B.start != null ? DUR.filter(m => fits(B.start, m)) : [];
@@ -752,6 +771,8 @@ function sync() {
   $("#pP").disabled = B.ppl >= (C.maxPeople || 10);
   $("#sTot").textContent = money(total());
 }
+$("#bHall").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.hall = +b.dataset.h; B.start = null; sync(); };
+document.addEventListener("click", e => { const a = e.target.closest("[data-hall]"); if (a) { B.hall = +a.dataset.hall; B.start = null; sync(); } });
 $("#bDays").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.day = +b.dataset.i; B.start = null; sync(); };
 $("#bPP").onclick = e => { const b = e.target.closest("button"); if (!b) return; B.pp = +b.dataset.p; sync(); };
 $("#bDur").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; B.dur = +b.dataset.m; sync(); };
@@ -814,9 +835,9 @@ $("#bCh").onclick = e => {
   if (B.start == null) { m.textContent = "Оберіть час початку зйомки."; return; }
   if (!n || ph.replace(/\D/g, "").length < 9) { m.textContent = "Вкажіть ім'я та номер телефону."; return; }
   flash();
-  const txt = `Бронювання ${C.name}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
+  const txt = `Бронювання ${C.name}\nЛокація: ${C.halls[B.hall].n}\nДата: ${$("#sDay").textContent}\nЧас: ${$("#sTime").textContent} (${durTxt(B.dur)})\nЛюдей: ${B.ppl}\nСума: ${money(total())}\n${n}, ${ph}`;
   const k = btn.dataset.ch;
-  const info = () => [["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]].concat(PAYON ? [["Передоплата", `${B.pp}% · ${money(Math.round(total() * B.pp / 100))}`]] : []);
+  const info = () => [["Локація", C.halls[B.hall].n], ["Дата", $("#sDay").textContent], ["Час", $("#sTime").textContent], ["Тривалість", durTxt(B.dur)], ["Людей", B.ppl], ["Разом", money(total())]].concat(PAYON ? [["Передоплата", `${B.pp}% · ${money(Math.round(total() * B.pp / 100))}`]] : []);
   if (k === "bk" && !C.backendUrl) {
     flash(); m.textContent = "";
     const d0 = info(); showOk(n, true, d0); showDone(n, true, d0); $("#bName").value = ""; $("#bPhone").value = ""; $("#bNote").value = "";
